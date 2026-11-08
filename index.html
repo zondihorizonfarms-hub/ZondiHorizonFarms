@@ -131,6 +131,109 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#f
   background:var(--card);font-size:13px;font-weight:640;color:var(--ink-2);cursor:pointer}
 .segs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .usec{display:none}.usec.on{display:block}
+[hidden]{display:none!important}
+.segs.tabgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:10px}
+.segs.tabgrid button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:8px 4px 7px;border-radius:14px;font-size:11.5px;line-height:1.2;text-align:center;min-width:0;white-space:normal}
+.segs.tabgrid .ti-ic{font-size:19px;line-height:1}
+.segs.tabgrid button.on{box-shadow:0 4px 12px rgba(47,92,51,.25)}
+.segs.tabgrid .badge{position:absolute;top:-5px;right:-3px}
+.tcount{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--gold);color:#fff;
+  font-size:10.5px;font-weight:800;display:none;align-items:center;justify-content:center}
+.tcount.late{background:var(--red)}
+.tcount.show{display:flex}
+#recTabs{grid-template-columns:repeat(3,minmax(0,1fr))}#buyTabs{grid-template-columns:repeat(2,minmax(0,1fr))}#resTabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (min-width:700px){ .segs.tabgrid,#recTabs,#resTabs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))} }
+:root{--c-a:#3b7d2f;--c-b:#d0812e}
+.ch-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin:-2px 0 6px}
+.ch-legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw.a{background:var(--c-a)}.sw.b{background:var(--c-b)}.sw.b-line{height:2px;width:16px;border-radius:2px;background:var(--c-b)}
+.ch-wrap{position:relative}
+.ch-wrap svg{display:block;overflow:visible;touch-action:pan-y}
+.ch-grid{stroke:var(--line);stroke-width:1}
+.ch-ax{font-size:10.5px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.ch-val{font-size:11px;font-weight:700;fill:var(--ink)}
+.ch-a{fill:var(--c-a)}.ch-b{fill:var(--c-b)}
+.ch-b-line{fill:none;stroke:var(--c-b);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ch-cross{stroke:var(--ink-3);stroke-width:1}
+.ch-tip{position:absolute;top:0;width:140px;background:var(--ink);color:#fff;border-radius:10px;padding:7px 9px;font-size:12px;line-height:1.4;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.ch-tip span{color:#f3c79a}
+.ch-table summary{font-size:12.5px;color:var(--accent);font-weight:650;margin-top:8px}
+.chips#aChips button{text-align:left;font-weight:500;line-height:1.4;padding:8px 12px;border-radius:12px}
+.dx-go{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px;
+  background:var(--card);padding:8px 0 0}
+.dx-go[hidden]{display:none}
+@media (min-width:1024px){ .dx-go{bottom:16px} }
+.more-alerts{display:block;width:100%;border:1.5px dashed var(--line);background:none;border-radius:12px;padding:8px;margin:-2px 0 10px;
+  font:inherit;font-size:13px;font-weight:650;color:var(--ink-2);cursor:pointer}
+.lookup{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}
+.lookup a{display:flex;gap:8px;align-items:center;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:650;font-size:13px;background:var(--card)}
+.lookup a span{font-size:16px}
+.answer h2{text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink);line-height:1.35}
+.md p,.md li{font-size:14.5px;line-height:1.6}.md ul,.md ol{padding-left:20px;margin:6px 0}.md h4{margin:12px 0 4px;font-size:14.5px}
+.answer h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:16px 0 6px}
+.srcs{font-size:12.5px;padding-left:20px;line-height:1.6}.srcs a{color:var(--blue);overflow-wrap:anywhere}
+details.hist-q,details.note{border-bottom:1px solid var(--line);padding:10px 0}
+details summary{cursor:pointer;font-size:14px;line-height:1.4;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:8px}
+details.note.pinned{background:var(--gold-soft);border-radius:12px;padding:10px;border:none;margin-bottom:6px}
+details.note.donen summary b{text-decoration:line-through;color:var(--ink-3)}
+details .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+details .acts .edb,.bankrow .acts .edb{margin-left:0}
+.signs{display:flex;flex-wrap:wrap;gap:6px}
+.sign{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink-2)}
+.sign.on{background:var(--red-soft);border-color:var(--red);color:var(--red);font-weight:650}
+.dx{border-bottom:1px solid var(--line);padding:12px 0}.dx:last-of-type{border-bottom:none}
+.dx-top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.dx-bar{height:6px;border-radius:99px;background:var(--line);margin:8px 0 4px;overflow:hidden}.dx-bar i{display:block;height:100%;background:var(--accent)}
+.dx p{font-size:14px;line-height:1.55;margin:6px 0}.dx a{color:var(--accent);font-weight:650;font-size:13px}
+.calc-out .big{font-size:18px}
+.edb.wa{background:#e7f6ec;border-color:#bfe3cb;color:#1c7a3e;text-decoration:none}
+a.edb{text-decoration:none;display:inline-block}
+.xsec{display:none}.xsec.on{display:block}
+.photo-pick{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line);border-radius:14px;padding:16px;
+  font-weight:650;color:var(--accent);cursor:pointer;background:var(--card);text-transform:none;letter-spacing:0;font-size:14px}
+.photo-pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.photo-prev img{display:block;max-height:180px;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
+.viewer-card img{display:block;width:100%;border-radius:12px}
+.bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bank-grid>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.bank-grid>div.warn{background:var(--gold-soft);border-color:#f0e0bb}
+.bank-grid .k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:700}
+.bank-grid b{display:block;font-size:19px;margin:2px 0;font-variant-numeric:tabular-nums}
+.bank-grid .s{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.35}
+.rec.bankrow{align-items:flex-start}
+.rec.bankrow .d{padding-top:2px}
+.bankrow .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bankrow .acts .edb{margin-left:0}
+.modal.ask{z-index:150}
+.ask .modal-card{max-width:440px}
+.ask-text{font-size:14px;line-height:1.55;color:var(--ink-2);margin:-2px 0 12px;white-space:pre-line}
+@media (min-width:700px){ .ask .modal-card{border-radius:20px} }
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:110;width:52px;height:52px;border-radius:17px;transition:transform .25s,opacity .25s;
+  border:none;background:var(--accent);color:#fff;font-size:28px;line-height:1;box-shadow:0 8px 24px rgba(31,23,11,.28);cursor:pointer}
+.fab:active{transform:scale(.95)}
+.fab.away{transform:translateY(90px);opacity:0;pointer-events:none}
+@media (min-width:1024px){ .fab{bottom:24px;right:24px} }
+main{padding-bottom:72px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:13px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card);cursor:pointer;font:inherit}
+.qgrid button:hover{border-color:var(--accent)}
+.qgrid .ic{font-size:22px}.qgrid b{font-size:14px}.qgrid small{font-size:11.5px;color:var(--ink-3);line-height:1.3}
+.today{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.today button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:9px 6px;text-align:center;cursor:pointer;font:inherit;min-width:0}
+.today button .v{display:block;font-size:17px;font-weight:750;line-height:1.2}
+.today button .k{display:block;font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.today button.good{border-color:#c8e2d4;background:var(--accent-soft)}
+.today button.warn{border-color:#f0e0bb;background:var(--gold-soft)}
+.today button.bad{border-color:#f0cfc7;background:var(--red-soft)}
+#kpiBox .line b{white-space:nowrap}
+#todayStrip{grid-column:1 / -1}
+.chips.quick button{font-size:12.5px}
+.seeall{display:block;margin-top:10px;font-size:13px;font-weight:650;color:var(--accent);text-decoration:none}
 .modal{position:fixed;inset:0;z-index:130;background:rgba(31,23,11,.45);display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
 .modal-card{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;
@@ -207,6 +310,8 @@ nav button{background:none;border:none;padding:8px 2px 7px;cursor:pointer;color:
   display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;font-weight:640;position:relative}
 nav button .ic{font-size:18px;line-height:1}
 nav button.on{color:var(--accent)}
+nav button .ic{display:grid;place-items:center;width:46px;height:28px;border-radius:99px;margin:0 auto 2px;transition:background .2s}
+nav button.on .ic{background:var(--accent-soft)}
 .badge{position:absolute;top:4px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;
   border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;
   display:grid;place-items:center}
@@ -328,6 +433,15 @@ nav#bottom .badge{top:3px}
 .chk .who{font-size:11.5px;color:var(--accent);font-weight:600;margin-top:4px}
 .chk .when{font-size:11.5px;font-weight:700;color:var(--ink-3);flex:none;padding-top:5px;min-width:40px;text-align:right}
 .chk.locked-row{cursor:default}
+.tsub{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 2px;font-weight:750}
+.tsub span{background:var(--line);color:var(--ink-2);border-radius:99px;padding:1px 8px;font-size:11px;letter-spacing:0}
+.chk.compact{padding:8px 2px}
+.chk.compact .box{width:22px;height:22px;border-radius:7px;font-size:12px}
+.chk.compact .t{font-size:13.5px}
+.chk .back{color:var(--ink-3);font-weight:600}
+.chk.late .box{border-color:var(--red)}
+.upcoming .chk{opacity:.62}
+.alldone{padding:14px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:650;font-size:14px;margin:6px 0}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 2px}
 .prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
 .due{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;flex:none}
@@ -336,6 +450,34 @@ nav#bottom .badge{top:3px}
 .due.late{background:var(--red-soft);color:var(--red)}
 .due.none{background:var(--blue-soft);color:var(--blue)}
 
+/* ---- weigh-ins ---- */
+.w-top{display:flex;align-items:center;gap:14px}
+.w-big{flex:1;min-width:0;display:flex;flex-direction:column}
+.w-big .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700}
+.w-big b{font-size:34px;font-weight:750;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.w-big b small{font-size:15px;font-weight:650;color:var(--ink-2)}
+.w-big .s{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.w-big .pill{align-self:flex-start}
+.w-ring{position:relative;width:84px;height:84px;flex:none}
+.w-ring .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.w-ring .lbl b{font-size:19px;line-height:1}.w-ring .lbl span{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.w-trend{margin-top:8px;font-size:13px;line-height:1.45;padding:9px 11px;border-radius:12px;background:var(--bg)}
+.w-trend.up b{color:var(--accent)}.w-trend.down b{color:var(--red)}
+.w-watch{display:flex;flex-wrap:wrap;gap:6px}
+.w-watch span{display:inline-flex;flex-direction:column;align-items:center;min-width:58px;padding:6px 8px;border-radius:12px;background:var(--gold-soft);font-size:11.5px;color:#7a570d}
+.w-watch span b{font-size:15px;color:var(--ink)}
+.w-sort{font-size:12.5px;color:var(--ink-3);margin:8px 0 2px}.w-sort a{color:var(--ink-2);font-weight:650;text-decoration:none}.w-sort a.on{color:var(--accent);text-decoration:underline}
+.w-row{cursor:pointer}.w-row .d{width:56px}
+.w-live{margin-top:12px;padding:11px 12px;border-radius:14px;background:var(--accent-soft)}
+.w-live-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px}
+.w-live-top span{font-size:12px;color:var(--ink-3)}
+.w-live-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink-2)}
+.w-done{margin-top:6px;font-weight:700;color:var(--accent);animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.wins{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.wins span{font-size:12.5px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink-2);animation:pop .35s ease both}
+.wins span:nth-child(2){animation-delay:.05s}.wins span:nth-child(3){animation-delay:.1s}.wins span:nth-child(4){animation-delay:.15s}
+.wins b{color:var(--ink)}
 /* ---- knowledge & help ---- */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chips button{border:1.5px solid var(--line);background:#fcfbf8;border-radius:99px;padding:6px 11px;
@@ -450,6 +592,8 @@ nav#bottom .badge{top:3px}
 </head>
 <body>
 
+
+
 <div id="splash"><img alt="Zondi Horizon Farms" src="data:image/jpeg;base64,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"><div class="ld"></div></div>
 
 <div id="gate">
@@ -553,6 +697,8 @@ nav#bottom .badge{top:3px}
 
 <!-- ============ HOME ============ -->
 <section class="view on" id="v-home">
+  <div id="todayStrip"></div>
+  <div id="sellHome"></div>
   <div id="alerts"></div>
 
   <div class="card hero">
@@ -574,10 +720,16 @@ nav#bottom .badge{top:3px}
   </div>
 
   <div class="grid">
-    <div class="tile"><div class="k">Eggs today</div><div class="v" id="kEggs">—</div><div class="s" id="kEggsSub">—</div></div>
+    <div class="tile"><div class="k">Sales this month</div><div class="v" id="kEggs">—</div><div class="s" id="kEggsSub">—</div></div>
     <div class="tile"><div class="k" data-tip="lay">Lay rate</div><div class="v" id="kLay">—</div><div class="s" id="kLaySub">—</div></div>
     <div class="tile"><div class="k" data-tip="unsold">Unsold stock</div><div class="v" id="kStock">—</div><div class="s" id="kStockSub">—</div></div>
     <div class="tile"><div class="k">Birds</div><div class="v" id="kBirds">—</div><div class="s" id="kBirdsSub">—</div></div>
+  </div>
+
+  <div class="card chart-card">
+    <h2>Eggs a day — last 30 days</h2>
+    <div id="eggChart"></div>
+    <div id="last7" hidden></div>
   </div>
 
   <div class="card">
@@ -610,10 +762,6 @@ nav#bottom .badge{top:3px}
     <div id="batchBox"></div>
   </div>
 
-  <div class="card">
-    <h2>Last 7 days</h2>
-    <div id="last7"><p class="muted">Nothing recorded yet.</p></div>
-  </div>
 
   <div class="card">
     <h2>What to do now</h2>
@@ -623,16 +771,17 @@ nav#bottom .badge{top:3px}
 
 <!-- ============ RECORD ============ -->
 <section class="view has-sub" id="v-rec">
-  <div class="segs" id="recTabs">
-    <button class="on" data-r="today">🥚 Today</button>
-    <button data-r="sales">💰 Sales</button>
-    <button data-r="weights">⚖️ Weights</button>
-    <button data-r="health">🩺 Health</button>
-    <button data-r="feed">🌾 Feed &amp; water</button>
-    <button data-r="visitors">🚪 Visitors</button>
+  <div class="segs tabgrid" id="recTabs">
+    <button class="on" data-r="today"><span class="ti-ic">🥚</span>Today</button>
+    <button data-r="sales"><span class="ti-ic">💰</span>Sales</button>
+    <button data-r="weights"><span class="ti-ic">⚖️</span>Weights</button>
+    <button data-r="health"><span class="ti-ic">🩺</span>Health</button>
+    <button data-r="feed"><span class="ti-ic">🌾</span>Feed, water</button>
+    <button data-r="visitors"><span class="ti-ic">🚪</span>Visitors</button>
   </div>
 
   <div class="rsec on" id="r-today">
+    <div id="todayDone"></div>
     <div class="card">
       <h2>Daily production</h2>
       <div class="field"><label>Date</label><input type="date" id="tDate"></div>
@@ -653,7 +802,7 @@ nav#bottom .badge{top:3px}
       <div class="sp"></div>
       <p class="muted center">Leave feed blank and it uses the burn rate (<span id="autoFeed">—</span> kg).</p>
     </div>
-    <div class="card"><h2>Recent days</h2><div id="listToday"></div></div>
+    <div class="card"><h2>Recent days</h2><div id="listToday"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
   </div>
 
   <div class="rsec" id="r-sales">
@@ -679,6 +828,11 @@ nav#bottom .badge{top:3px}
             <button onclick="bump('sSingles',1)">+</button>
           </div></div>
       </div>
+      <div class="chips quick" style="margin:-2px 0 10px">
+        <button type="button" onclick="quickSale(1,0)">1 tray</button><button type="button" onclick="quickSale(2,0)">2 trays</button>
+        <button type="button" onclick="quickSale(0,12)">12 eggs</button><button type="button" onclick="quickSale(0,6)">6 eggs</button>
+        <button type="button" onclick="quickSale(0,3)">3 eggs</button>
+      </div>
       <div class="f2">
         <div class="field"><label>Amount (R)</label><input type="number" id="sAmt" step="0.5" inputmode="decimal"></div>
         <div class="field"><label>Paid by</label>
@@ -691,27 +845,29 @@ nav#bottom .badge{top:3px}
       <div class="sp"></div>
       <p class="muted center" id="saleHint">—</p>
     </div>
-    <div class="card"><h2>Recent sales</h2><div id="listSales"></div></div>
+    <div class="card"><h2>Recent sales</h2><div id="listSales"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
+    <div id="sellSales"></div>
     <div class="card"><h2>Customer book</h2><div id="custBox"></div></div>
   </div>
 
   <div class="rsec" id="r-weights">
     <div class="card">
-      <h2>Bird weights</h2>
-      <p class="muted" style="margin:0 0 10px">First weekend of the month. Weigh 10 birds per batch —
-        same birds each time if you can.</p>
+      <h2>Weigh the birds</h2>
+      <p class="muted" style="margin:0 0 10px">First weekend of the month, before the morning feed. Same tagged birds each time.
+        Typing it in later? Set the date to the day they were <b>weighed</b>.</p>
       <div class="f2">
-        <div class="field"><label>Date</label><input type="date" id="wDate"></div>
+        <div class="field"><label>Weighed on</label><input type="date" id="wDate"></div>
         <div class="field"><label>Batch</label><select id="wBatch"></select></div>
       </div>
       <div class="f2">
-        <div class="field"><label data-tip="tag">Tag number</label><input type="text" id="wTag" inputmode="numeric" placeholder="006"></div>
-        <div class="field"><label data-tip="weight">Weight (kg)</label><input type="number" id="wKg" step="0.01" inputmode="decimal" placeholder="1.85"></div>
+        <div class="field"><label data-tip="tag">Tag number</label><input type="text" id="wTag" inputmode="numeric" placeholder="006" enterkeyhint="next"></div>
+        <div class="field"><label data-tip="weight">Weight (kg)</label><input type="number" id="wKg" step="0.01" inputmode="decimal" placeholder="1.85" enterkeyhint="done"></div>
       </div>
       <div id="wVerdict"></div>
       <button class="btn" onclick="saveWeight()">Add weight</button>
+      <div id="wLive"></div>
     </div>
-    <div class="card"><h2>This month's weights</h2><div id="listWeights"></div></div>
+    <div id="wBox" class="span-grid"></div>
   </div>
 
   <div class="rsec" id="r-health">
@@ -739,7 +895,7 @@ nav#bottom .badge{top:3px}
       <div id="hWarn"></div>
       <button class="btn" onclick="saveHealth()">Save record</button>
     </div>
-    <div class="card"><h2>Recent health records</h2><div id="listHealth"></div></div>
+    <div class="card"><h2>Recent health records</h2><div id="listHealth"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
   </div>
 
   <div class="rsec" id="r-feed">
@@ -765,8 +921,8 @@ nav#bottom .badge{top:3px}
         <select id="waSrc"><option>tank fill</option><option>municipal</option><option>delivery</option><option>borehole</option></select></div>
       <button class="btn ghost" onclick="saveWater()">Log water</button>
     </div>
-    <div class="card"><h2>Feed history</h2><div id="listFeed"></div></div>
-    <div class="card"><h2>Water history</h2><div id="listWater"></div></div>
+    <div class="card"><h2>Feed history</h2><div id="listFeed"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
+    <div class="card"><h2>Water history</h2><div id="listWater"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
   </div>
 
   <div class="rsec" id="r-visitors">
@@ -789,20 +945,21 @@ nav#bottom .badge{top:3px}
       <div id="vWarn"></div>
       <button class="btn" onclick="saveVisitor()">Sign them in</button>
     </div>
-    <div class="card"><h2>Recent visitors</h2><div id="listVisitors"></div></div>
+    <div class="card"><h2>Recent visitors</h2><div id="listVisitors"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
   </div>
 </section>
 
 <!-- ============ MONEY ============ -->
 <!-- ============ BOOKS ============ -->
 <section class="view has-sub" id="v-money">
-  <div class="segs" id="bookTabs">
-    <button class="on" data-b="days">📜 Every entry</button>
-    <button data-b="pl">📘 Profit &amp; loss</button>
-    <button data-b="price">💰 Price</button>
-    <button data-b="ledger">🧾 Ledger</button>
-    <button data-b="recon">✅ Reconcile</button>
-    <button data-b="audit">🔍 Audit trail<span class="badge sb-audit" style="display:none;position:static;margin-left:6px"></span></button>
+  <div class="segs tabgrid" id="bookTabs">
+    <button class="on" data-b="days"><span class="ti-ic">📜</span>Every entry</button>
+    <button data-b="bank"><span class="ti-ic">🏦</span>Banking<span class="badge sb-bank" style="display:none"></span></button>
+    <button data-b="ledger"><span class="ti-ic">🧾</span>Ledger</button>
+    <button data-b="pl"><span class="ti-ic">📘</span>Profit &amp; loss</button>
+    <button data-b="recon"><span class="ti-ic">✅</span>Reconcile</button>
+    <button data-b="price"><span class="ti-ic">💰</span>Price</button>
+    <button data-b="audit"><span class="ti-ic">🔍</span>Audit<span class="badge sb-audit" style="display:none"></span></button>
   </div>
 
   <!-- ---- P&L ---- -->
@@ -828,6 +985,7 @@ nav#bottom .badge{top:3px}
   </div>
 
   <div class="bsec" id="b-pl">
+    <div class="card chart-card"><h2>Money in and out — last six months</h2><div id="plChart"></div></div>
     <div class="card">
       <h2>The company, month by month</h2>
       <p class="muted" style="margin:0 0 10px">Every rand in and out since the farm started.
@@ -949,6 +1107,61 @@ nav#bottom .badge{top:3px}
   </div>
 
   <!-- ---- reconcile ---- -->
+  <div class="bsec" id="b-bank">
+    <div class="card bank-sum" id="bankSum"></div>
+
+    <div class="card write-only" id="depCard">
+      <h2 data-tip="deposit">Record a deposit</h2>
+      <p class="muted" style="margin:-4px 0 10px">Every Friday or Sunday: count the cash against the sales, bank it, and record it here with a photo of the slip.</p>
+      <div class="f2">
+        <div class="field"><label>Date banked</label><input type="date" id="dDate"></div>
+        <div class="field"><label>Amount (R)</label><input type="number" id="dAmt" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div id="dHint" style="margin:-4px 0 10px"></div>
+      <div class="f2">
+        <div class="field"><label>How</label><select id="dMethod">
+          <option>Cash deposit at the bank</option><option>ATM cash deposit</option><option>EFT / transfer</option>
+          <option>Cash send</option><option>Other</option></select></div>
+        <div class="field"><label>Reference</label><input type="text" id="dRef" placeholder="slip or transaction no."></div>
+      </div>
+      <div class="field"><label>Photo of the slip</label>
+        <label class="photo-pick"><input type="file" id="dPhoto" accept="image/*,application/pdf" onchange="pickPhoto('dep', this)">
+          <span id="dPhotoTxt">📷 Take or choose a photo</span></label>
+        <div class="photo-prev" id="dPrev"></div></div>
+      <div class="field"><label>Note</label><input type="text" id="dNote" placeholder="e.g. cash from 26 Sep to 2 Oct"></div>
+      <button class="btn" id="dSave" onclick="saveDeposit()">Save deposit</button>
+    </div>
+
+    <div class="card write-only" id="rcpCard">
+      <h2 data-tip="receipt">Post a receipt</h2>
+      <p class="muted" style="margin:-4px 0 10px">Anything bought for the farm — feed, medicine, hardware, transport. Photo first; the amount and what it was for.</p>
+      <div class="field"><label>Photo of the receipt</label>
+        <label class="photo-pick"><input type="file" id="cPhoto" accept="image/*,application/pdf" onchange="pickPhoto('rcp', this)">
+          <span id="cPhotoTxt">📷 Take or choose a photo</span></label>
+        <div class="photo-prev" id="cPrev"></div></div>
+      <div class="f2">
+        <div class="field"><label>Date on the receipt</label><input type="date" id="cDate"></div>
+        <div class="field"><label>Amount (R)</label><input type="number" id="cAmt" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="field"><label>What it was for</label><input type="text" id="cWhat" placeholder="e.g. 2 bags layer mash"></div>
+      <div class="f2">
+        <div class="field"><label>Where</label><input type="text" id="cSup" list="supNames2" placeholder="shop or supplier"><datalist id="supNames2"></datalist></div>
+        <div class="field"><label>Kind</label><select id="cCat">
+          <option>feed</option><option>health</option><option>transport</option><option>packaging</option><option>water</option>
+          <option>equipment</option><option>housing</option><option>payroll</option><option>other</option></select></div>
+      </div>
+      <label class="money-only-row" id="cLedgerRow" style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:0 0 10px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600">
+        <input type="checkbox" id="cLedger" checked style="width:auto"> Put it in the ledger now</label>
+      <button class="btn" id="cSave" onclick="saveReceipt()">Post receipt</button>
+    </div>
+
+    <div class="card"><h2>Deposits <span class="pill" id="depPill">—</span></h2><div id="depList"></div></div>
+    <div class="card"><h2>Receipts <span class="pill" id="rcpPill">—</span></h2>
+      <div class="segs chipsegs" id="rcpFilter"><button class="on" data-f="waiting">Waiting for the ledger</button>
+        <button data-f="booked">In the ledger</button><button data-f="all">All</button></div>
+      <div id="rcpList"></div></div>
+  </div>
+
   <div class="bsec" id="b-audit">
     <div class="card">
       <h2 data-tip="audit">Audit trail <span class="pill" id="audPill">—</span></h2>
@@ -1005,14 +1218,14 @@ nav#bottom .badge{top:3px}
 
 <!-- ============ TASKS ============ -->
 <section class="view has-sub" id="v-tasks">
-  <div class="segs" id="taskTabs">
-    <button class="on" data-t="daily">☀️ Today</button>
-    <button data-t="weekly">📅 This week</button>
-    <button data-t="monthly">🗓️ This month</button>
-    <button data-t="health">💉 Health</button>
-    <button data-t="batch">🐔 Batch</button>
-    <button data-t="build">🏗️ Build</button>
-    <button data-t="equip">🔧 Equipment</button>
+  <div class="segs tabgrid" id="taskTabs">
+    <button class="on" data-t="daily"><span class="ti-ic">☀️</span>Today<span class="tcount" id="tc-daily"></span></button>
+    <button data-t="weekly"><span class="ti-ic">📅</span>Week<span class="tcount" id="tc-weekly"></span></button>
+    <button data-t="monthly"><span class="ti-ic">🗓️</span>Month<span class="tcount" id="tc-monthly"></span></button>
+    <button data-t="health"><span class="ti-ic">💉</span>Health<span class="tcount" id="tc-health"></span></button>
+    <button data-t="batch"><span class="ti-ic">🐔</span>Batch</button>
+    <button data-t="build"><span class="ti-ic">🏗️</span>Build</button>
+    <button data-t="equip"><span class="ti-ic">🔧</span>Equipment<span class="tcount" id="tc-equip"></span></button>
   </div>
   <div class="tsec" id="t-build"></div>
   <div class="tsec" id="t-equip"></div>
@@ -1024,6 +1237,86 @@ nav#bottom .badge{top:3px}
 </section>
 
 <!-- ============ KNOWLEDGE ============ -->
+<!-- ============ RESEARCH ============ -->
+<section class="view has-sub" id="v-research">
+  <div class="segs tabgrid" id="resTabs">
+    <button class="on" data-x="ask"><span class="ti-ic">🔍</span>Search</button>
+    <button data-x="dx"><span class="ti-ic">🩺</span>Symptoms</button>
+    <button data-x="calc"><span class="ti-ic">🧮</span>Calculate</button>
+    <button data-x="prices"><span class="ti-ic">🏷️</span>Prices</button>
+    <button data-x="notes"><span class="ti-ic">📝</span>Notes</button>
+  </div>
+
+  <div class="xsec on" id="x-ask">
+    <div class="card">
+      <h2>Search a farming question</h2>
+      <p class="muted" style="margin:-4px 0 10px" id="askIntro"></p>
+      <div class="field"><textarea id="aQ" rows="3" placeholder="e.g. Our Batch 2 is 18 weeks old — how fast should lay climb, and what should we change in feed and light?"></textarea></div>
+      <div class="chips" id="aChips" style="margin:0 0 10px"></div>
+      <button class="btn" id="aGo" onclick="askQuestion()">Search</button>
+    </div>
+    <div id="aOut"></div>
+  </div>
+
+  <div class="xsec" id="x-dx">
+    <div class="card">
+      <h2>What are you seeing?</h2>
+      <p class="muted" style="margin:-4px 0 10px">Tick every sign you see. The checker lists what usually causes them, how urgent it is, and what to do first.
+        It is a guide for what to check and who to call — only a vet can diagnose.</p>
+      <div id="dxSigns"></div>
+      <div class="dx-go" id="dxGo" hidden><button class="btn sm" onclick="$('dxOut').scrollIntoView({behavior:'smooth'})">See the likely causes ↓</button>
+        <button class="btn sm ghost" onclick="dxClear()">Clear</button></div>
+    </div>
+    <div id="dxOut"></div>
+  </div>
+
+  <div class="xsec" id="x-calc">
+    <div class="card calc" id="calcFeed"></div>
+    <div class="card calc" id="calcPrice"></div>
+    <div class="card calc" id="calcGrow"></div>
+    <div class="card calc" id="calcWater"></div>
+  </div>
+
+  <div class="xsec" id="x-prices">
+    <div class="card" id="priceSum"></div>
+    <div class="card write-only">
+      <h2>Record a price you saw</h2>
+      <p class="muted" style="margin:-4px 0 10px">Shops, spazas, markets, other farms. Ten prices tell you more about what to charge than any guess.</p>
+      <div class="f2">
+        <div class="field"><label>Where</label><input type="text" id="mpWhere" placeholder="e.g. Shoprite Lenasia"></div>
+        <div class="field"><label>Date</label><input type="date" id="mpDate"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label>What</label><select id="mpWhat">
+          <option value="30|Tray of 30 large">Tray of 30 large</option><option value="30|Tray of 30 mixed">Tray of 30 mixed / medium</option>
+          <option value="18|18 eggs">18 eggs</option><option value="12|Dozen large">Dozen large</option><option value="6|6 eggs">6 eggs</option>
+          <option value="1|Single egg">Single egg</option></select></div>
+        <div class="field"><label>Price (R)</label><input type="number" id="mpPrice" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="field"><label>Note</label><input type="text" id="mpNote" placeholder="brand, free range or cage, on special?"></div>
+      <button class="btn" onclick="savePrice()">Save price</button>
+    </div>
+    <div class="card"><h2>Prices recorded <span class="pill" id="mpPill">—</span></h2><div id="mpList"></div></div>
+  </div>
+
+  <div class="xsec" id="x-notes">
+    <div class="card write-only">
+      <h2>Add a research note</h2>
+      <p class="muted" style="margin:-4px 0 10px">An idea, a supplier, a video worth watching, something the vet said. Everyone sees it.</p>
+      <div class="field"><label>Title</label><input type="text" id="nTitle" placeholder="e.g. Cheaper layer mash at Farm &amp; City"></div>
+      <div class="field"><label>Details</label><textarea id="nBody" rows="3"></textarea></div>
+      <div class="f2">
+        <div class="field"><label>Link</label><input type="url" id="nLink" placeholder="https://"></div>
+        <div class="field"><label>Tags</label><input type="text" id="nTags" placeholder="feed, price, health"></div>
+      </div>
+      <button class="btn" onclick="saveNote()">Save note</button>
+    </div>
+    <div class="card"><h2>Research notes <span class="pill" id="nPill">—</span></h2>
+      <div class="field"><input type="text" id="nQ" placeholder="Search notes and saved answers" oninput="renderNotes()"></div>
+      <div id="nList"></div></div>
+  </div>
+</section>
+
 <section class="view has-sub" id="v-kb">
   <div class="card kb-top">
     <h2>Layer farming knowledge <span class="pill g" id="kbCount">—</span></h2>
@@ -1049,9 +1342,9 @@ nav#bottom .badge{top:3px}
 <!-- ============ TEAM ============ -->
 <!-- ============ BUYING LIST & SUPPLIERS ============ -->
 <section class="view has-sub" id="v-buy">
-  <div class="segs" id="buyTabs">
-    <button class="on" data-u="list">🛒 Buying list</button>
-    <button data-u="sup">🏪 Suppliers</button>
+  <div class="segs tabgrid" id="buyTabs">
+    <button class="on" data-u="list"><span class="ti-ic">🛒</span>Buying list</button>
+    <button data-u="sup"><span class="ti-ic">🏪</span>Suppliers</button>
   </div>
 
   <div class="usec on" id="u-list">
@@ -1065,6 +1358,7 @@ nav#bottom .badge{top:3px}
         <button data-f="quoted">Quotes</button>
         <button data-f="bought">Have it</button>
         <button data-f="all">Everything</button>
+        <button data-f="removed">Removed</button>
       </div>
     </div>
     <div id="buyList"></div>
@@ -1100,6 +1394,7 @@ nav#bottom .badge{top:3px}
         <button data-f="used">Used</button>
         <button data-f="quoted">Quoted</button>
         <button data-f="option">Options</button>
+        <button data-f="removed">Removed</button>
       </div>
     </div>
     <div id="supList"></div>
@@ -1273,6 +1568,7 @@ nav#bottom .badge{top:3px}
   <button data-v="money"><span class="ic">📘</span>Books</button>
   <button data-v="buy"><span class="ic">🛒</span>Buying</button>
   <div class="side-sep"></div>
+  <button data-v="research"><span class="ic">🔎</span>Research</button>
   <button data-v="kb"><span class="ic">📚</span>Knowledge</button>
   <button data-v="help"><span class="ic">❓</span>Help</button>
   <button data-v="team" class="adm"><span class="ic">👥</span>Team<span class="badge sb-team" style="display:none"></span></button>
@@ -1292,6 +1588,7 @@ nav#bottom .badge{top:3px}
   <div class="sheet-card">
     <div class="sheet-grip"></div>
     <button data-v="buy"><span class="ic">🛒</span><span class="st"><b>Buying &amp; suppliers</b><small>The buying list from day one, quotes, and every supplier — and why</small></span></button>
+    <button data-v="research"><span class="ic">🔎</span><span class="st"><b>Research</b><small>Search a question, check symptoms, calculators, prices, shared notes</small></span></button>
     <button data-v="kb"><span class="ic">📚</span><span class="st"><b>Knowledge</b><small>Everything layers — health, feed, housing, the law</small></span></button>
     <button data-v="help"><span class="ic">❓</span><span class="st"><b>Help</b><small>How to use the app, and answers to common problems</small></span></button>
     <button data-v="team" class="adm"><span class="ic">👥</span><span class="st"><b>Team</b><small>People, roles and invite codes</small></span><span class="badge sb-team" style="display:none"></span></button>
@@ -1312,6 +1609,29 @@ nav#bottom .badge{top:3px}
   </div>
 </div>
 
+<button id="fab" class="fab" onclick="openQuick()" aria-label="Record something">＋</button>
+<div id="quick" class="modal" onclick="if(event.target===this)closeQuick()">
+  <div class="modal-card">
+    <div class="modal-head"><b>Record something</b><button class="x" onclick="closeQuick()" aria-label="Close">✕</button></div>
+    <div class="qgrid" id="quickGrid"></div>
+  </div>
+</div>
+
+<div id="ask" class="modal ask" onclick="if(event.target===this)askDone(null)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="modal-head"><b id="askTitle"></b></div>
+    <div id="askText" class="ask-text"></div>
+    <div id="askFields"></div>
+    <div class="btn-row"><button class="btn ghost" id="askCancel" onclick="askDone(null)">Cancel</button>
+      <button class="btn" id="askOk" onclick="askDone(true)">OK</button></div>
+  </div>
+</div>
+
+<div id="viewer" class="modal" onclick="if(event.target===this)closeViewer()">
+  <div class="modal-card viewer-card"><div class="modal-head"><b>Receipt</b><button class="x" onclick="closeViewer()" aria-label="Close">✕</button></div>
+    <div id="viewBody"></div></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="kb.js"></script>
@@ -1321,7 +1641,7 @@ nav#bottom .badge{top:3px}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.6.1';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -1371,9 +1691,9 @@ const DEF = {
     nd_interval:60, deworm_interval:75, mite_interval:30, weigh_interval:30
   },
   records:[], sales:[], weights:[], health:[], feed:[], water:[], customers:[],
-  expenses:[], recon:[], checks:[], visitors:[], purchases:[], suppliers:[], audit:[],
+  expenses:[], recon:[], checks:[], visitors:[], purchases:[], suppliers:[], audit:[], banking:[], research:[], prices:[],
   q:{ records:[], sales:[], weights:[], health:[], feed:[], water:[], expenses:[], recon:[], checks:[], visitors:[],
-      purchases:[], suppliers:[], edits:[], reviews:[] },
+      purchases:[], suppliers:[], edits:[], reviews:[], banking:[], research:[], prices:[] },
   settingsDirty:false, lastSync:0, pending:0
 };
 
@@ -1402,12 +1722,16 @@ function save(){
 
 /* ---------- small helpers ---------- */
 const $ = id => document.getElementById(id);
-const R  = n => 'R' + Math.round(n).toLocaleString('en-ZA');
-const R2 = n => 'R' + (Math.round(n*100)/100).toFixed(2);
-const today = () => new Date().toISOString().slice(0,10);
+const grp = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const R  = n => (n < 0 ? '−R' : 'R') + grp(String(Math.abs(Math.round(n))));
+const R2 = n => { const v = Math.round(n*100)/100, p = Math.abs(v).toFixed(2).split('.'); return (v < 0 ? '−R' : 'R') + grp(p[0]) + '.' + p[1]; };
+/* Local calendar day. toISOString() is UTC, which in South Africa (UTC+2) gave yesterday's
+   date before 2 am and made every addD() land one day early. */
+const ymd = t => t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+const today = () => ymd(new Date());
 const d2 = s => new Date(String(s) + 'T00:00:00');
 const days = (a,b) => Math.round((d2(b) - d2(a)) / 864e5);
-const addD = (s,n) => { const t = d2(s); t.setDate(t.getDate()+n); return t.toISOString().slice(0,10); };
+const addD = (s,n) => { const t = d2(s); t.setDate(t.getDate()+n); return ymd(t); };
 const fmtD = s => { try { return d2(s).toLocaleDateString('en-ZA',{day:'numeric',month:'short'}); }
                     catch(e){ return String(s); } };
 const num = v => { const n = Number(v); return isNaN(n) ? 0 : n; };
@@ -1425,6 +1749,11 @@ function batches(){
        return Array.isArray(b) ? b : []; }
   catch(e){ return []; }
 }
+function batchOf(v){
+  const bs = batches(), k = String(v || '').trim().toLowerCase();
+  return bs.find(b => String(b.id).toLowerCase() === k) || bs.find(b => String(b.name).toLowerCase() === k) || null;
+}
+function batchName(v){ const b = batchOf(v); return b ? b.name : String(v || ''); }
 function setBatches(list){ S.settings.batches = JSON.stringify(list); S.settingsDirty = true; }
 
 /* ---------- Hy-Line Brown reference curves ----------
@@ -1470,6 +1799,211 @@ function verdictFor(ageW, kg){
 function batchAge(b, on){
   const d = days(b.arrived, on || today());
   return Math.max(0, num(b.ageAtArrival) + d/7);
+}
+
+/* =====================================================================
+   WEIGH-INS — every weighing day becomes one report: average against the
+   Hy-Line band for the birds' age ON THAT DAY, evenness (uniformity), the
+   spread, the change since last time, and which birds to watch.
+   A bird 1–2% under the bottom of the band is "a little light", not a
+   failure: the label says how far off it is, and the colour follows.
+   ===================================================================== */
+const W_TIER = {
+  on:    { t:'On target',      s:'on',    cls:'g', col:'#3b7d2f' },
+  light: { t:'A little light', s:'light', cls:'y', col:'#d0812e' },
+  under: { t:'Underweight',    s:'under', cls:'r', col:'#c0442f' },
+  heavy: { t:'A little heavy', s:'heavy', cls:'b', col:'#2c5f8a' },
+  over:  { t:'Heavy',          s:'heavy', cls:'b', col:'#1f4665' }
+};
+const W_ORDER = ['under','light','on','heavy','over'];
+function wTier(kg, lo, hi){
+  if(kg >= lo - 0.0005 && kg <= hi + 0.0005) return 'on';
+  if(kg < lo) return (lo - kg) / lo <= 0.05 ? 'light' : 'under';
+  return (kg - hi) / hi <= 0.05 ? 'heavy' : 'over';
+}
+function wInfo(w){
+  const b = batchOf(w.batch), age = b ? batchAge(b, w.date) : 0, [lo, hi] = b ? weightBand(age) : [0, 99];
+  return { b, age, lo, hi, tier: b ? wTier(num(w.kg), lo, hi) : 'on' };
+}
+const tagN = t => { const n = parseInt(String(t).replace(/\D/g, ''), 10); return isNaN(n) ? 1e9 : n; };
+const tagTxt = t => { const x = String(t || '').trim(); return /^\d+$/.test(x) ? x.padStart(3, '0') : x; };
+const gKg = g => (g >= 0 ? '+' : '−') + Math.abs(Math.round(g * 1000)) + ' g';
+function wSessions(bid){
+  const g = {};
+  S.weights.forEach(w => {
+    const b = batchOf(w.batch), id = b ? b.id : String(w.batch || '?');
+    if(bid && id !== bid) return;
+    const k = w.date + '|' + id;
+    (g[k] = g[k] || { key:k, date:String(w.date), b, bid:id, list:[] }).list.push(w);
+  });
+  return Object.values(g).map(s => {
+    const kgs = s.list.map(w => num(w.kg)), n = kgs.length;
+    const avg = kgs.reduce((a, x) => a + x, 0) / n;
+    const even = kgs.filter(x => Math.abs(x - avg) <= avg * 0.1).length / n * 100;
+    const age = s.b ? batchAge(s.b, s.date) : 0, [lo, hi] = s.b ? weightBand(age) : [0, 0];
+    const tiers = { under:0, light:0, on:0, heavy:0, over:0 };
+    s.list.forEach(w => tiers[s.b ? wTier(num(w.kg), lo, hi) : 'on']++);
+    return { ...s, n, avg, even, age, lo, hi, tiers, min:Math.min(...kgs), max:Math.max(...kgs),
+             tier: s.b ? wTier(avg, lo, hi) : 'on', gap: avg < lo ? avg - lo : avg > hi ? avg - hi : 0 };
+  }).sort((a, b) => b.date.localeCompare(a.date) || a.bid.localeCompare(b.bid));
+}
+function wGoal(b){ const c = num(b && b.count); return !c ? 10 : c <= 60 ? c : Math.max(30, Math.ceil(c * 0.2)); }
+function evenWord(e){ return e >= 90 ? ['Excellent', 'g'] : e >= 80 ? ['Good', 'g'] : e >= 70 ? ['Fair', 'y'] : ['Uneven', 'r']; }
+
+/* the spread: one bar per 50 g, coloured by how each bird sits against the band */
+function wHist(s){
+  const step = 0.05, lo0 = Math.floor(Math.min(s.min, s.lo) / step) * step, hi0 = Math.ceil(Math.max(s.max, s.hi) / step + 0.0001) * step;
+  const bins = []; for(let x = lo0; x < hi0 - 1e-6; x += step) bins.push({ x, n:0, tier:'on' });
+  s.list.forEach(w => { const i = Math.min(bins.length - 1, Math.max(0, Math.floor((num(w.kg) - lo0) / step + 1e-6))); bins[i].n++;
+    const t = s.b ? wTier(num(w.kg), s.lo, s.hi) : 'on'; bins[i].c = bins[i].c || {}; bins[i].c[t] = (bins[i].c[t] || 0) + 1; });
+  bins.forEach(b => { if(b.c) b.tier = Object.keys(b.c).sort((x, y) => b.c[y] - b.c[x])[0]; });
+  const W = 320, H = 120, pad = 18, bw = (W - 8) / bins.length, top = Math.max(...bins.map(b => b.n), 1);
+  const xOf = kg => 4 + (kg - lo0) / (hi0 - lo0) * (W - 8);
+  const band = '<rect x="' + xOf(s.lo).toFixed(1) + '" y="0" width="' + (xOf(s.hi) - xOf(s.lo)).toFixed(1) + '" height="' + (H - pad) + '" fill="var(--accent-soft)" rx="4"/>' +
+    '<text x="' + ((xOf(s.lo) + xOf(s.hi)) / 2).toFixed(1) + '" y="11" text-anchor="middle" class="ch-ax" style="fill:var(--accent);font-weight:700">target</text>';
+  const bars = bins.map((b, i) => !b.n ? '' : '<rect x="' + (4 + i * bw + 1.5).toFixed(1) + '" y="' + (H - pad - (b.n / top) * (H - pad - 16)).toFixed(1) +
+    '" width="' + (bw - 3).toFixed(1) + '" height="' + ((b.n / top) * (H - pad - 16)).toFixed(1) + '" rx="3" fill="' + W_TIER[b.tier].col + '"><title>' +
+    b.x.toFixed(2) + '–' + (b.x + step).toFixed(2) + ' kg: ' + b.n + ' bird' + (b.n === 1 ? '' : 's') + '</title></rect>' +
+    '<text x="' + (4 + i * bw + bw / 2).toFixed(1) + '" y="' + (H - pad - (b.n / top) * (H - pad - 16) - 3).toFixed(1) + '" text-anchor="middle" class="ch-val" style="font-size:10px">' + b.n + '</text>').join('');
+  const avgX = xOf(s.avg);
+  const ticks = bins.filter((b, i) => i % 2 === 0).map(b => '<text x="' + xOf(b.x).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" class="ch-ax">' + b.x.toFixed(2) + '</text>').join('');
+  return '<div class="ch-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Spread of weights">' + band + bars +
+    '<line x1="' + avgX.toFixed(1) + '" x2="' + avgX.toFixed(1) + '" y1="14" y2="' + (H - pad) + '" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+    '<text x="' + avgX.toFixed(1) + '" y="' + (H - pad + 0) + '" dy="-2" text-anchor="' + (avgX > W - 50 ? 'end' : 'start') + '" dx="' + (avgX > W - 50 ? -3 : 3) + '" class="ch-ax" style="fill:var(--ink);font-weight:700">avg</text>' +
+    ticks + '</svg></div>';
+}
+
+/* how the average has moved against the band, week by week */
+function wTrend(bid){
+  const ss = wSessions(bid).slice().reverse();
+  if(ss.length < 2 || !ss[0].b) return '';
+  const W = 320, H = 130, L = 34, Rr = 8, T = 10, B = 22;
+  const a0 = Math.floor(ss[0].age) - 1, a1 = Math.ceil(ss[ss.length - 1].age) + 1;
+  const ages = []; for(let a = a0; a <= a1; a += 0.5) ages.push(a);
+  const bands = ages.map(a => [a, ...weightBand(a)]);
+  const yMin = Math.min(...ss.map(s => s.avg), ...bands.map(b => b[1])) - 0.05, yMax = Math.max(...ss.map(s => s.avg), ...bands.map(b => b[2])) + 0.05;
+  const X = a => L + (a - a0) / (a1 - a0) * (W - L - Rr), Y = kg => T + (yMax - kg) / (yMax - yMin) * (H - T - B);
+  const area = 'M' + bands.map(b => X(b[0]).toFixed(1) + ',' + Y(b[2]).toFixed(1)).join('L') + 'L' + bands.slice().reverse().map(b => X(b[0]).toFixed(1) + ',' + Y(b[1]).toFixed(1)).join('L') + 'Z';
+  const line = ss.map((s, i) => (i ? 'L' : 'M') + X(s.age).toFixed(1) + ',' + Y(s.avg).toFixed(1)).join('');
+  const dots = ss.map(s => '<circle cx="' + X(s.age).toFixed(1) + '" cy="' + Y(s.avg).toFixed(1) + '" r="4.5" fill="' + W_TIER[s.tier].col + '" stroke="#fff" stroke-width="1.5"><title>' +
+    fmtD(s.date) + ' · week ' + s.age.toFixed(0) + ' · ' + s.avg.toFixed(2) + ' kg</title></circle>' +
+    '<text x="' + X(s.age).toFixed(1) + '" y="' + (Y(s.avg) - 8).toFixed(1) + '" text-anchor="middle" class="ch-val" style="font-size:10px">' + s.avg.toFixed(2) + '</text>').join('');
+  const gy = []; for(let k = Math.ceil(yMin * 10) / 10; k <= yMax; k += 0.1) gy.push(k);
+  const grid = gy.map(k => '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(k).toFixed(1) + '" y2="' + Y(k).toFixed(1) + '" class="ch-grid"/><text x="' + (L - 4) + '" y="' + (Y(k) + 3).toFixed(1) + '" text-anchor="end" class="ch-ax">' + k.toFixed(1) + '</text>').join('');
+  const xt = []; for(let a = Math.ceil(a0 / 2) * 2; a <= a1; a += 2) xt.push('<text x="' + X(a).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" class="ch-ax">' + a + '</text>');
+  return '<h3 class="tsub">Average against the band, by week of age</h3><div class="ch-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Average weight by week against the Hy-Line band">' +
+    grid + '<path d="' + area + '" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" stroke-opacity=".35"/>' +
+    '<path d="' + line + '" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linejoin="round"/>' + dots + xt.join('') + '</svg></div>' +
+    '<p class="muted" style="margin:2px 0 0">Green band = Hy-Line Brown standard for the age. Week of age along the bottom.</p>';
+}
+
+function wCoach(s, prev){
+  const short = Math.round((s.lo - s.avg) * 1000), over = Math.round((s.avg - s.hi) * 1000);
+  let head, body, tone;
+  if(s.tier === 'on'){ tone = 'green'; head = '🎯 Right on the standard'; body = 'Change nothing — keep feed, water and light exactly as they are.'; }
+  else if(s.tier === 'light'){ tone = 'gold'; head = '🌱 Close — ' + short + ' g short of the band';
+    body = 'Nearly there. Keep feeders topped up so they never run empty, aim for 120–125 g of layer mash per bird a day, and look at the lightest birds below.'; }
+  else if(s.tier === 'under'){ tone = 'red'; head = '⚠️ ' + short + ' g under the band';
+    body = 'The birds need more feed than they are getting. Check how long a bag lasts (about 8 days per 50 birds), that every bird reaches the trough, and the water. Ask the vet if any look unwell.'; }
+  else { tone = 'blue'; head = '⚖️ ' + over + ' g above the band'; body = 'A little heavy is not a worry while lay is good. Do not add extra feed beyond the daily amount.'; }
+  let trend = '';
+  if(prev){
+    const d = s.avg - prev.avg, wk = Math.max(1, Math.round(days(prev.date, s.date) / 7));
+    const closed = prev.gap < 0 && s.gap > prev.gap;
+    trend = '<div class="w-trend ' + (d >= 0 ? 'up' : 'down') + '"><b>' + (d >= 0 ? '▲ ' : '▼ ') + gKg(d) + '</b> since ' + fmtD(prev.date) + ' (' + prev.avg.toFixed(2) + ' kg, ' + wk + ' week' + (wk === 1 ? '' : 's') + ' ago)' +
+      (closed ? ' — the gap to the standard went from ' + Math.round(-prev.gap * 1000) + ' g to ' + (s.gap < 0 ? Math.round(-s.gap * 1000) + ' g' : '<b>zero</b>') + '. Catching up 👏' :
+       d >= 0 ? ' 👍' : ' — find out why before the next weigh-in.') + '</div>';
+  }
+  return '<div class="alert ' + tone + '" style="margin:10px 0 0"><span class="ic"></span><div><b>' + head + '</b><br>' + body + '</div></div>' + trend;
+}
+
+let W_OPEN = '', W_SORT = 'tag';
+function wReport(s, prev, opts){
+  opts = opts || {};
+  const ew = evenWord(s.even), pct = s.lo ? (s.avg / s.lo - 1) * 100 : 0;
+  const ringC = 2 * Math.PI * 34, ringOn = ringC * Math.min(100, s.even) / 100;
+  const watch = s.list.filter(w => { const t = s.b ? wTier(num(w.kg), s.lo, s.hi) : 'on'; return t === 'under' || t === 'light'; })
+    .sort((a, b) => num(a.kg) - num(b.kg)).slice(0, 6);
+  const sorted = s.list.slice().sort(W_SORT === 'kg' ? (a, b) => num(a.kg) - num(b.kg) : (a, b) => tagN(a.tag) - tagN(b.tag));
+  const counts = W_ORDER.filter(k => s.tiers[k]).map(k => '<span class="pill ' + W_TIER[k].cls + '">' + s.tiers[k] + ' ' + W_TIER[k].t.toLowerCase() + '</span>').join(' ');
+  const open = W_OPEN === s.key;
+  return '<div class="card w-rep' + (opts.span ? ' span' : '') + '" id="wr-' + esc(s.key.replace('|', '-')) + '">' +
+    '<h2>⚖️ ' + esc(s.b ? s.b.name : batchName(s.bid)) + ' · ' + fmtD(s.date) + (s.b ? ' <span class="pill b">week ' + s.age.toFixed(0) + '</span>' : '') + '</h2>' +
+    '<div class="w-top"><div class="w-big"><span class="k">Average of ' + s.n + ' bird' + (s.n === 1 ? '' : 's') + '</span><b>' + s.avg.toFixed(2) + '<small> kg</small></b>' +
+      (s.b ? '<span class="s">Target ' + s.lo.toFixed(2) + '–' + s.hi.toFixed(2) + ' kg</span><span class="pill ' + W_TIER[s.tier].cls + '" style="margin-top:6px">' + W_TIER[s.tier].t +
+        (s.tier === 'on' ? '' : s.tier === 'heavy' || s.tier === 'over' ? ' · +' + ((s.avg / s.hi - 1) * 100).toFixed(1) + '%' : ' · −' + Math.abs(pct).toFixed(1) + '%') + '</span>' : '') + '</div>' +
+    '<div class="w-ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="9"/>' +
+      '<circle cx="42" cy="42" r="34" fill="none" stroke="' + (ew[1] === 'g' ? 'var(--accent)' : ew[1] === 'y' ? 'var(--gold)' : 'var(--red)') + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + ringOn.toFixed(1) + ' ' + ringC.toFixed(1) + '" transform="rotate(-90 42 42)"/></svg>' +
+      '<div class="lbl"><b>' + s.even.toFixed(0) + '%</b><span>even</span></div></div></div>' +
+    '<p class="muted" style="margin:8px 0 0"><b style="color:var(--ink)">' + ew[0] + ' evenness.</b> ' + s.even.toFixed(0) + '% of the birds are within 10% of the average (Hy-Line aims for 80%+). ' +
+      'Lightest ' + s.min.toFixed(2) + ' kg · heaviest ' + s.max.toFixed(2) + ' kg.</p>' +
+    '<div style="margin-top:10px">' + wHist(s) + '</div><div class="chips" style="margin-top:4px">' + counts + '</div>' +
+    wCoach(s, prev) +
+    (watch.length ? '<h3 class="tsub">Birds to watch</h3><div class="w-watch">' + watch.map(w => '<span><b>' + esc(tagTxt(w.tag)) + '</b>' + num(w.kg).toFixed(2) + ' kg</span>').join('') + '</div>' +
+      '<p class="muted" style="margin:4px 0 0">Check comb colour, vent and crop. Weigh these same birds first next time.</p>' : '') +
+    (opts.trend ? wTrend(s.bid) : '') +
+    '<button class="more-alerts" style="margin:12px 0 0" onclick="wOpen(\'' + esc(s.key) + '\')">' + (open ? 'Hide the birds ▲' : 'See all ' + s.n + ' birds ▼') + '</button>' +
+    (open ? '<div class="w-sort">Sort: <a href="#" class="' + (W_SORT === 'tag' ? 'on' : '') + '" onclick="W_SORT=\'tag\';renderWeighins();return false">by tag</a> · ' +
+        '<a href="#" class="' + (W_SORT === 'kg' ? 'on' : '') + '" onclick="W_SORT=\'kg\';renderWeighins();return false">lightest first</a>' +
+        (can('write') && s.list.some(w => canEdit('weights', w)) ? ' · <a href="#" onclick="wMove(\'' + esc(s.key) + '\');return false">📅 wrong date?</a>' : '') + '</div>' +
+      sorted.map(w => { const t = s.b ? wTier(num(w.kg), s.lo, s.hi) : 'on';
+        return '<div class="rec"><span class="d">' + esc(tagTxt(w.tag)) + '</span><span class="m"><b>' + num(w.kg).toFixed(2) + ' kg</b> <span class="pill ' + W_TIER[t].cls + '">' + W_TIER[t].t + '</span></span>' + edBtn('weights', w) + '</div>'; }).join('') : '') +
+    '</div>';
+}
+function wOpen(k){ W_OPEN = W_OPEN === k ? '' : k; renderWeighins(); }
+async function wMove(key){
+  const s = wSessions().find(x => x.key === key); if(!s) return;
+  const mine = s.list.filter(w => canEdit('weights', w));
+  const v = await ask({ title:'Move this weigh-in to another day', text:'Use this when the birds were weighed on one day and typed in on another. All ' + mine.length +
+    ' weights move together; each change is kept in the audit trail.', fields:[{ label:'The birds were weighed on', type:'date', value:s.date }], ok:'Move them' });
+  if(!v) return;
+  const d = v[0];
+  if(!d || d === s.date) return toast('Same date — nothing changed');
+  if(d > today()) return toast('That date is in the future');
+  S.q.edits = S.q.edits || [];
+  mine.forEach(w => {
+    const b = batchOf(w.batch), after = { ...w, date:d, batch: b ? b.name : w.batch };
+    if(b) after.verdict = verdictFor(batchAge(b, d), num(w.kg)).v;
+    const e = { aid:uid('a'), table:'weights', id:String(w.id), action:'edit', after, reason:'Wrong date — weighed on ' + fmtD(d) + ', typed in on ' + fmtD(s.date),
+                by:(S.auth.me && S.auth.me.name) || 'me', ts:Date.now() };
+    S.q.edits.push(e); applyEditLocal(e);
+  });
+  W_OPEN = d + '|' + s.bid;
+  save(); renderAll(); syncNow(true);
+  toast(mine.length + ' weights moved to ' + fmtD(d));
+}
+
+/* the Record → Weights screen */
+function renderWeighins(){
+  if(!$('wBox')) return;
+  const all = wSessions();
+  if(!all.length){ $('wBox').innerHTML = '<div class="card"><h2>Weigh-ins</h2><p class="muted">No birds weighed yet. Each weighing day becomes a report here: average against the Hy-Line standard, how even the flock is, and which birds to watch.</p></div>'; renderWeighLive(); return; }
+  const latest = [], seen = {};
+  all.forEach(s => { if(!seen[s.bid]){ seen[s.bid] = 1; latest.push(s); } });
+  const prevOf = s => all.find(x => x.bid === s.bid && x.date < s.date);
+  const openS = W_OPEN && all.find(x => x.key === W_OPEN && latest.indexOf(x) < 0);
+  const older = all.filter(s => latest.indexOf(s) < 0);
+  $('wBox').innerHTML = latest.map(s => wReport(s, prevOf(s), { trend:true })).join('') +
+    (openS ? wReport(openS, prevOf(openS)) : '') +
+    (older.length ? '<div class="card"><h2>Earlier weigh-ins <span class="pill">' + older.length + '</span></h2>' + older.map(s =>
+      '<div class="rec w-row" onclick="wOpen(\'' + esc(s.key) + '\')"><span class="d">' + fmtD(s.date) + '</span><span class="m"><b>' + esc(s.b ? s.b.name : s.bid) + '</b> · ' + s.n + ' birds · <b>' + s.avg.toFixed(2) + ' kg</b>' +
+        (s.b ? ' · week ' + s.age.toFixed(0) : '') + ' · ' + s.even.toFixed(0) + '% even</span><span class="pill ' + W_TIER[s.tier].cls + '">' + W_TIER[s.tier].t + '</span></div>').join('') + '</div>' : '') +
+    '<a href="#" class="seeall" onclick="jumpTo(\'money:days\');return false">📜 See every entry since day one →</a>';
+  renderWeighLive();
+}
+/* while weighing: a running score for the day, so the person can see it build */
+function renderWeighLive(){
+  const box = $('wLive'); if(!box) return;
+  const b = batchOf($('wBatch').value) || batches()[0], d = $('wDate').value || today();
+  if(!b){ box.innerHTML = ''; return; }
+  const s = wSessions(b.id).find(x => x.date === d), goal = wGoal(b), n = s ? s.n : 0;
+  const pctDone = Math.min(100, n / goal * 100);
+  box.innerHTML = '<div class="w-live"><div class="w-live-top"><b>' + (n ? n + ' of ' + goal + ' weighed' : 'Ready when you are') + '</b><span>' + esc(b.name) + ' · ' + fmtD(d) + '</span></div>' +
+    '<div class="prog"><i style="width:' + pctDone.toFixed(0) + '%"></i></div>' +
+    (n ? '<div class="w-live-k"><span>Average <b>' + s.avg.toFixed(2) + ' kg</b></span><span>Evenness <b>' + s.even.toFixed(0) + '%</b></span><span><b class="' + (s.tier === 'on' ? 'pos' : '') + '">' + W_TIER[s.tier].t + '</b></span></div>'
+       : '<div class="muted">Week ' + batchAge(b, d).toFixed(0) + ' target: ' + weightBand(batchAge(b, d)).map(x => x.toFixed(2)).join('–') + ' kg. ' +
+         (num(b.count) <= 60 ? 'With ' + b.count + ' birds, weigh them all.' : 'Weigh at least ' + goal + ' birds from different parts of the cage.') + '</div>') +
+    (n >= goal ? '<div class="w-done">🎉 Weigh-in complete — the report is below.</div>' : '') + '</div>';
 }
 
 /* ---------- derived state ---------- */
@@ -1698,8 +2232,8 @@ async function checkMe(){
     else $('pendSub').textContent = 'Still waiting. The office has your request — check back shortly.';
   }catch(e){ toast(e.message); }
 }
-function signOut(){
-  if(!confirm('Sign out of this phone? Anything not yet synced will be lost.')) return;
+async function signOut(){
+  if(!await ask({ title:'Sign out of this phone?', text:queued() ? queued() + ' record(s) have not synced yet and will be lost.' : 'You will need your number and PIN to sign in again.', ok:'Sign out', danger:true })) return;
   const url = S.url;
   S = JSON.parse(JSON.stringify(DEF)); S.url = url; save();
   showGate('welcome');
@@ -1751,6 +2285,14 @@ function normalise(j){
                   best_for:String(x.best_for||''), status:x.status||'option', why:String(x.why||''),
                   by:x.by||'', ts:num(x.ts) }));
   const pj = v => { if(!v) return null; if(typeof v === 'object') return v; try{ return JSON.parse(v); }catch(e){ return null; } };
+  S.banking  = (j.banking||[]).map(x => ({ rid:String(x.rid), id:String(x.id), kind:x.kind||'deposit', date:String(x.date||'').slice(0,10),
+                  amount:num(x.amount), method:String(x.method||''), reference:String(x.reference||''), category:String(x.category||''),
+                  note:String(x.note||''), file_id:String(x.file_id||''), file_name:String(x.file_name||''), status:String(x.status||'recorded'),
+                  expense_id:String(x.expense_id||''), by:x.by||'', ts:num(x.ts) }));
+  S.research = (j.research||[]).map(x => ({ rid:String(x.rid), id:String(x.id), kind:x.kind||'note', title:String(x.title||''), body:String(x.body||''),
+                  link:String(x.link||''), tags:String(x.tags||''), file_id:String(x.file_id||''), status:String(x.status||'open'), by:x.by||'', ts:num(x.ts) }));
+  S.prices   = (j.prices||[]).map(x => ({ id:String(x.id), date:String(x.date||'').slice(0,10), place:String(x.place||''), what:String(x.what||''),
+                  qty:num(x.qty), price:num(x.price), note:String(x.note||''), by:x.by||'', ts:num(x.ts) }));
   S.audit = (j.audit||[]).map(a => ({ id:String(a.id), table:String(a.table||''), record_id:String(a.record_id||''),
                   action:String(a.action||''), before:pj(a.before), after:pj(a.after), reason:String(a.reason||''),
                   after_signoff:String(a.after_signoff||''), status:String(a.status||''), by:String(a.by||''),
@@ -1861,31 +2403,42 @@ function saveSale(){
 
 function weightPreview(){
   const kg = num($('wKg').value);
-  const b = batches().find(x=>x.id===$('wBatch').value);
+  const b = batchOf($('wBatch').value);
   const box = $('wVerdict');
+  renderWeighLive();
   if(!kg || !b){ box.innerHTML=''; return; }
   if(kg > 10){
     box.innerHTML = '<div class="alert red"><span class="ic">⚠️</span><div><b>' + kg +
       ' kg is not possible.</b> Did you mean ' + (kg/100).toFixed(2) + ' kg? Use a decimal point.</div></div>';
     return;
   }
-  const age = batchAge(b), v = verdictFor(age, kg);
-  const cls = v.v==='OK' ? 'green' : v.v==='UNDER' ? 'red' : 'gold';
-  box.innerHTML = '<div class="alert '+cls+'"><span class="ic">⚖️</span><div><b>' + v.v + '</b> — ' +
-    b.name + ' is week ' + age.toFixed(1) + ', standard ' + v.lo.toFixed(2) + '–' + v.hi.toFixed(2) + ' kg.</div></div>';
+  const d = $('wDate').value || today(), age = batchAge(b, d), [lo, hi] = weightBand(age), t = wTier(kg, lo, hi);
+  const cls = { on:'green', light:'gold', under:'red', heavy:'blue', over:'blue' }[t];
+  const off = t === 'on' ? '' : kg < lo ? ' — ' + Math.round((lo - kg) * 1000) + ' g under' : ' — ' + Math.round((kg - hi) * 1000) + ' g over';
+  box.innerHTML = '<div class="alert '+cls+'"><span class="ic">⚖️</span><div><b>' + W_TIER[t].t + off + '</b><br>' +
+    esc(b.name) + ' is week ' + age.toFixed(1) + ' · target ' + lo.toFixed(2) + '–' + hi.toFixed(2) + ' kg</div></div>';
 }
-function saveWeight(){
+async function saveWeight(){
   if(!can('write')) return toast('Auditors cannot record');
   const kg = num($('wKg').value), tag = $('wTag').value.trim();
-  if(!tag) return toast('Tag number first');
-  if(!kg) return toast('Weight first');
+  if(!tag){ $('wTag').focus(); return toast('Tag number first'); }
+  if(!kg){ $('wKg').focus(); return toast('Weight first'); }
   if(kg > 10) return toast(kg + ' kg is not possible — did you mean ' + (kg/100).toFixed(2) + ' kg?');
-  const b = batches().find(x=>x.id===$('wBatch').value) || batches()[0];
-  const v = verdictFor(batchAge(b), kg);
-  queue('weights', { id:uid('w'), date:$('wDate').value||today(), batch:b?b.name:'',
-    tag:tag.padStart(3,'0'), kg, verdict:v.v, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  if(kg < 0.3) return toast(kg + ' kg is too light for a laying hen — check the scale');
+  const b = batchOf($('wBatch').value) || batches()[0];
+  const d = $('wDate').value || today();
+  if(d > today()) return toast('That date is in the future');
+  const t3 = tagTxt(tag);
+  const dup = S.weights.find(w => w.date === d && tagTxt(w.tag) === t3 && batchOf(w.batch) === b);
+  if(dup && !await ask({ title:'Tag ' + t3 + ' is already weighed today', text:'It was ' + num(dup.kg).toFixed(2) + ' kg. Add a second weight for the same bird?', ok:'Add it anyway' })) return;
+  const v = verdictFor(batchAge(b, d), kg), [lo, hi] = weightBand(batchAge(b, d)), t = wTier(kg, lo, hi);
+  queue('weights', { id:uid('w'), date:d, batch:b?b.name:'',
+    tag:t3, kg, verdict:v.v, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   $('wTag').value=''; $('wKg').value=''; $('wVerdict').innerHTML='';
-  toast('Tag ' + tag.padStart(3,'0') + ' — ' + v.v);
+  $('wTag').focus();
+  const s2 = wSessions(b.id).find(x => x.date === d), goal = wGoal(b);
+  toast((t === 'on' ? '✅ ' : '⚖️ ') + 'Tag ' + t3 + ' · ' + kg.toFixed(2) + ' kg · ' + W_TIER[t].t + (s2 ? ' · ' + s2.n + '/' + goal : ''));
+  if(s2 && s2.n === goal) setTimeout(() => toast('🎉 All ' + goal + ' weighed — average ' + s2.avg.toFixed(2) + ' kg, ' + s2.even.toFixed(0) + '% even'), 2400);
 }
 
 function healthPreview(){
@@ -1945,8 +2498,8 @@ function renderHome(){
     : 'Target met. Everything above this is profit.';
 
   /* tiles */
-  $('kEggs').textContent = c.eggsToday || '—';
-  $('kEggsSub').textContent = c.avg7 ? c.avg7.toFixed(0) + '/day this week' : 'not recorded yet';
+  $('kEggs').textContent = R(c.monRand);
+  $('kEggsSub').textContent = c.monEggs.toLocaleString('en-ZA') + ' eggs sold' + (c.monEggs ? ' · ' + R2(c.monRand / c.monEggs) + ' each' : '');
   $('kLay').textContent = c.layPct ? c.layPct.toFixed(0) + '%' : '—';
   const expPct = c.birds ? c.expectEggs/c.birds*100 : 0;
   $('kLaySub').textContent = 'breed standard ' + expPct.toFixed(0) + '%';
@@ -1980,14 +2533,9 @@ function renderHome(){
         (num(b.count)*stN('grams_per_bird')/1000).toFixed(1) + ' kg/day</span></span>' +
         '<b><span class="pill b">not here yet</span></b></div>';
     }
-    const wts = S.weights.filter(w => w.batch === b.name)
-      .sort((x,y)=>String(y.date).localeCompare(String(x.date))).slice(0,10);
-    const avg = wts.length ? wts.reduce((a,w)=>a+w.kg,0)/wts.length : 0;
-    const band = weightBand(b.age);
-    const cond = !avg ? '<span class="pill b">not weighed</span>'
-      : avg < band[0] ? '<span class="pill r">under ' + avg.toFixed(2) + ' kg</span>'
-      : avg > band[1] ? '<span class="pill y">over ' + avg.toFixed(2) + ' kg</span>'
-      : '<span class="pill g">on weight ' + avg.toFixed(2) + ' kg</span>';
+    const ws = wSessions(b.id)[0];
+    const cond = !ws ? '<span class="pill b">not weighed</span>'
+      : '<span class="pill ' + W_TIER[ws.tier].cls + '">' + ws.avg.toFixed(2) + ' kg · ' + W_TIER[ws.tier].t.toLowerCase() + '</span>';
     return '<div class="line" style="padding:8px 0"><span><b>' + esc(b.name) + '</b> · ' + b.count +
       ' birds<br><span class="muted">week ' + b.age.toFixed(1) + ' · should lay ' + b.rate.toFixed(0) +
       '% ≈ ' + Math.round(b.expect) + ' eggs</span></span><b>' + cond + '</b></div>';
@@ -2005,6 +2553,7 @@ function renderHome(){
   renderActions(c);
 }
 
+let ALERTS_ALL = false;
 function renderAlerts(c){
   const A = [];
   if(c.withdraw) A.push(['red','🚫','<b>Do not sell eggs.</b> Withdrawal period after ' +
@@ -2014,7 +2563,7 @@ function renderAlerts(c){
     A.push(['gold','🚚','<b>' + c.nextArrival.count + ' birds expected ' + fmtD(c.nextArrival.arrived) +
       '.</b> The day they land the burn rate goes from ' + c.dailyKg.toFixed(1) + ' to <b>' +
       c.dailyKgAfter.toFixed(1) + ' kg a day</b> — today\'s ' + c.onHand.toFixed(0) + ' kg becomes ' +
-      Math.floor(c.coverAfter) + ' days of cover, not ' + Math.floor(c.cover) + '. ' +
+      Math.floor(c.coverAfter) + (Math.floor(c.coverAfter) === 1 ? ' day' : ' days') + ' of cover, not ' + Math.floor(c.cover) + '. ' +
       (bagsNeeded > 0 ? 'Have about <b>' + bagsNeeded + ' bags</b> on site before they arrive.'
                       : 'Feed on site is enough to start.')]);
   }
@@ -2034,14 +2583,15 @@ function renderAlerts(c){
   if(c.stock >= 90) A.push(['gold','🥚','<b>' + c.stock + ' eggs unsold</b> — ' +
     R(c.stock*stN('tray_price')/stN('tray_size')) + ' sitting in stock. Eggs lose grade fast in this heat.']);
 
-  const lightBatches = c.perBatch.filter(b => {
-    const wts = S.weights.filter(w => w.batch===b.name);
-    if(!wts.length) return false;
-    const avg = wts.slice(-10).reduce((a,w)=>a+w.kg,0)/Math.min(10,wts.length);
-    return avg < weightBand(b.age)[0];
+  c.perBatch.forEach(b => {
+    const ss = wSessions(b.id), s = ss[0], prev = ss[1];
+    if(!s || s.tier === 'on' || s.tier === 'heavy') return;
+    const g = Math.round((s.lo - s.avg) * 1000), up = prev && s.avg > prev.avg;
+    if(s.tier === 'under') A.push(['red','⚖️','<b>' + esc(b.name) + ' is ' + g + ' g under the standard</b> (' + s.avg.toFixed(2) + ' kg on ' + fmtD(s.date) + '). ' +
+      'High lay on light birds is borrowed, not earned. Feed to appetite and check a bag lasts about 8 days per 50 birds. <a href="#" onclick="jumpTo(\'rec:weights\');return false">See the weigh-in</a>']);
+    else A.push(['gold','🌱','<b>' + esc(b.name) + ' is ' + g + ' g short of the band</b> — ' + (up ? 'up ' + Math.round((s.avg - prev.avg) * 1000) + ' g since ' + fmtD(prev.date) + ', catching up. ' : '') +
+      'Keep feeders topped up. <a href="#" onclick="jumpTo(\'rec:weights\');return false">See the weigh-in</a>']);
   });
-  if(lightBatches.length) A.push(['red','⚖️','<b>' + lightBatches.map(b=>b.name).join(' and ') +
-    ' under weight while laying.</b> High lay on light birds is borrowed, not earned — it shows up later as an early drop off peak. Feed to appetite.']);
 
   if(c.layPct && c.birds){
     const exp = c.expectEggs/c.birds*100;
@@ -2056,8 +2606,12 @@ function renderAlerts(c){
   if(S.customers.length && S.customers.length - walkins < 3)
     A.push(['blue','🤝','Only ' + (S.customers.length-walkins) + ' named customers. Standing orders are what make the week predictable — get a name and a number on every sale.']);
 
-  $('alerts').innerHTML = A.map(a =>
-    '<div class="alert ' + a[0] + '"><span class="ic">' + a[1] + '</span><div>' + a[2] + '</div></div>').join('');
+  const rank = { red:0, gold:1, blue:2, green:3 };
+  A.sort((a,b) => (rank[a[0]] ?? 4) - (rank[b[0]] ?? 4));
+  const shown = ALERTS_ALL ? A : A.slice(0, 2);
+  $('alerts').innerHTML = shown.map(a =>
+    '<div class="alert ' + a[0] + '"><span class="ic">' + a[1] + '</span><div>' + a[2] + '</div></div>').join('') +
+    (A.length > 2 ? '<button class="more-alerts" onclick="ALERTS_ALL=!ALERTS_ALL;renderHome()">' + (ALERTS_ALL ? 'Show fewer' : 'Show ' + (A.length - 2) + ' more') + '</button>' : '');
 }
 
 function renderActions(c){
@@ -2102,16 +2656,11 @@ function renderLists(){
   $('custBox').innerHTML = cust.length ? cust.map(x =>
     '<div class="rec"><span class="m"><b>' + esc(x.name) + '</b>' + (x.phone?' · '+esc(x.phone):'') +
     '<br><span class="muted">' + num(x.eggs) + ' eggs · ' + R(num(x.rand)) +
-    ' · last ' + fmtD(x.last) + '</span></span></div>').join('')
+    ' · last ' + fmtD(x.last) + (x.kind && x.kind !== 'walk-up' ? ' · ' + esc(x.kind) : '') +
+    (num(x.standing) ? ' · standing ' + num(x.standing) + ' trays/week' : '') + '</span></span>' + edBtn('customers', x) + '</div>').join('')
     : '<p class="muted">The customer book fills itself as you record sales with real names.</p>';
 
-  const wts = [...S.weights].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
-  $('listWeights').innerHTML = wts.map(w =>
-    '<div class="rec"><span class="d">' + esc(w.tag) + '</span><span class="m">' + w.kg.toFixed(2) +
-    ' kg · ' + esc(w.batch) + ' · <span class="pill ' +
-    (w.verdict==='OK'?'g':w.verdict==='UNDER'?'r':'y') + '">' + esc(w.verdict) + '</span>' +
-    ' <span class="muted">' + fmtD(w.date) + '</span></span>' + edBtn('weights', w) + '</div>').join('')
-    || '<p class="muted">No weights recorded yet.</p>';
+  renderWeighins();
 
   const hl = [...S.health].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,20);
   $('listHealth').innerHTML = hl.map(h =>
@@ -2288,7 +2837,7 @@ function renderBooks(){
     (CAT_ICON[x.category]||'•') + ' <b>' + R2(x.amount) + '</b> · ' + esc(x.description || x.category) +
     (x.supplier ? ' · ' + esc(x.supplier) : '') + (x.invoice ? ' · inv ' + esc(x.invoice) : '') +
     (x.kind === 'capital' ? ' <span class="pill b">capital</span>' : '') +
-    '</span>' + edBtn('expenses', x) + '</div>').join('') : '<p class="muted">Nothing in the ledger yet.</p>';
+    '</span>' + receiptBtn(x.id) + edBtn('expenses', x) + '</div>').join('') : '<p class="muted">Nothing in the ledger yet.</p>';
 
   /* ---- reconcile ---- */
   const sel = $('rcMonth');
@@ -2396,9 +2945,9 @@ const WEEKLY = [
   [2,'Scrub the feeders','Disinfectant, rinse well, dry completely before refilling.','biosecurity'],
   [3,'Manure out (2 of 3) + rodent check','Look for droppings, burrows and gnaw marks. Refresh bait stations OUTSIDE the house, never inside the cages.','biosecurity'],
   [4,'Scrub drinkers and nipple lines','Disinfect and flush them through. Wash the egg trays and the packing table.','water'],
-  [5,'Manure out (3 of 3) + structure check','Mesh, cage doors, hinges, curtains — fix gaps the same day. Fresh disinfectant in the footbath.','biosecurity'],
+  [5,'Manure out (3 of 3) + structure check + Friday deposit','Mesh, cage doors, hinges, curtains — fix gaps the same day. Fresh disinfectant in the footbath. If cash is over R1,500, deposit it today and record it in Books → Banking.','biosecurity','money:bank'],
   [6,'Feed stock count','Bags on hand against days left. Order when 5 days remain — the Home screen shows the number.','feed'],
-  [7,'Sales admin, bank the cash, plan the week','Eggs laid against eggs sold. Count the cash against the sales register and bank it — never more than R1,500 on hand overnight. Confirm standing orders; chase unpaid accounts older than 7 days.','finance-policy']
+  [7,'Bank the cash, sales admin, plan the week','Count the cash against the sales register, deposit it, and record the deposit with a photo of the slip. Never more than R1,500 on hand overnight. Confirm standing orders; chase unpaid accounts older than 7 days.','finance-policy','money:bank']
 ];
 const MONTHLY = [
   ['vitamins','Vitamins and electrolytes','A 3–5 day course in the drinking water — and again after any stress: transport, vaccination, a heatwave.','water'],
@@ -2465,10 +3014,71 @@ function jumpTo(target){
   const [v, sub] = String(target).split(':');
   go(v);
   if(sub){
-    const b = document.querySelector('#recTabs button[data-r="'+sub+'"], #bookTabs button[data-b="'+sub+'"], #buyTabs button[data-u="'+sub+'"]');
+    const b = document.querySelector('#recTabs button[data-r="'+sub+'"], #bookTabs button[data-b="'+sub+'"], #buyTabs button[data-u="'+sub+'"], #resTabs button[data-x="'+sub+'"], #taskTabs button[data-t="'+sub+'"]');
     if(b) b.click();
   }
 }
+/* ---------- To do / Completed: a ticked job leaves the list and comes back when it is next due ---------- */
+function tcount(id, n, late){
+  const el = $('tc-' + id); if(!el) return;
+  el.textContent = n || ''; el.classList.toggle('show', !!n); el.classList.toggle('late', !!late);
+}
+function todoIn(sec){
+  let n = 0; document.querySelectorAll('#t-' + sec + ' .tcard').forEach(c => { const sp = c.querySelector('.tsub span'); n += num(sp && sp.textContent); }); return n;
+}
+function untilTxt(dateStr){
+  const ms = d2(dateStr) - new Date();
+  if(ms <= 0) return 'now';
+  const h = Math.round(ms / 36e5);
+  if(h < 24) return 'in ' + h + ' h';
+  const dd = Math.round(ms / 864e5);
+  return 'in ' + dd + ' day' + (dd === 1 ? '' : 's');
+}
+function taskCard(o){
+  const todo = [], up = [], done = [];
+  o.items.forEach(x => {
+    const tk = x.auto ? { done:true, by:'recorded in the app', ts:0 } : tickOf(x.list, x.period, x.it[0]);
+    x.tk = tk;
+    if(tk && tk.done) done.push(x); else if(x.upcoming) up.push(x); else todo.push(x);
+  });
+  todo.sort((a,b) => (b.late?1:0) - (a.late?1:0));
+  const total = o.items.length, pct = total ? Math.round(done.length / total * 100) : 0;
+  const w = can('write');
+  const row = x => {
+    const [id, when, title, detail, kb, link] = x.it;
+    return '<div class="chk' + (x.today ? ' today' : '') + (x.late ? ' late' : '') + (w ? '' : ' locked-row') + '"' +
+      (w ? ' onclick="toggleTick(\'' + x.list + '\',\'' + x.period + '\',\'' + id + '\')"' : '') + '>' +
+      '<span class="box"></span><span class="body"><div class="t">' + esc(title) + (x.late ? ' <span class="pill r" style="font-size:10px">missed</span>' : '') + '</div>' +
+      (detail ? '<div class="d">' + esc(detail) + '</div>' : '') +
+      ((kb || link) ? '<div class="d" style="margin-top:5px">' +
+        (kb ? '<a href="#" onclick="event.stopPropagation();openKB(\'' + kb + '\');return false">Why?</a>' : '') + (kb && link ? ' · ' : '') +
+        (link ? '<a href="#" onclick="event.stopPropagation();jumpTo(\'' + link + '\');return false">Open it</a>' : '') + '</div>' : '') +
+      '</span>' + (when ? '<span class="when">' + esc(when) + '</span>' : '') + '</div>';
+  };
+  const doneRow = x => {
+    const [id, , title] = x.it, tk = x.tk;
+    const back = x.back ? '⏱ back ' + x.back + (x.backAt ? ' (' + untilTxt(x.backAt) + ')' : '') : '';
+    return '<div class="chk done compact' + (w && !x.auto ? '' : ' locked-row') + '"' +
+      (w && !x.auto ? ' onclick="undoTick(\'' + x.list + '\',\'' + x.period + '\',\'' + id + '\',\'' + esc(title.replace(/'/g, "\\'")) + '\')"' : '') + '>' +
+      '<span class="box">✓</span><span class="body"><div class="t">' + esc(title) + '</div>' +
+      '<div class="who">✓ ' + esc(tk.by || '') + (tk.ts ? ' · ' + tickTime(tk) + (tk.period && /^\d{4}-\d{2}-\d{2}$/.test(tk.period) ? '' : ' ' + fmtD(tsDate(tk.ts))) : '') + '</div>' +
+      (back ? '<div class="d back">' + back + '</div>' : '') + '</span></div>';
+  };
+  return '<div class="card tcard"><h2>' + o.title + ' <span class="pill ' + (done.length === total && total ? 'g' : 'y') + '">' +
+      done.length + ' of ' + total + ' done</span></h2>' + (o.sub ? '<p class="muted" style="margin:-4px 0 8px">' + o.sub + '</p>' : '') +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+    '<h3 class="tsub">To do <span>' + todo.length + '</span></h3>' +
+      (todo.length ? todo.map(row).join('') : '<div class="alldone">🎉 ' + esc(o.empty || 'All done.') + '</div>') +
+    (up.length ? '<h3 class="tsub">Coming up <span>' + up.length + '</span></h3><div class="upcoming">' + up.map(row).join('') + '</div>' : '') +
+    (done.length ? '<h3 class="tsub">Completed <span>' + done.length + '</span></h3>' + done.map(doneRow).join('') : '') +
+    '</div>';
+}
+async function undoTick(list, period, item, title){
+  if(!can('write')) return;
+  if(!await ask({ title:'Put this back on the list?', text:title + ' will show as not done.', ok:'Put it back' })) return;
+  queue('checks', { id:uid('k'), list, period, item, done:false, note:'put back on the list', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+}
+
 function chkRow(list, period, it, opts){
   opts = opts || {};
   const [id, when, title, detail, kb, link] = it;
@@ -2494,10 +3104,16 @@ function listCard(title, sub, rows, done, total, extra){
     done + ' of ' + total + '</span></h2>' + (sub ? '<p class="muted" style="margin:-4px 0 8px">' + sub + '</p>' : '') +
     '<div class="prog"><i style="width:' + pct + '%"></i></div>' + (extra||'') + rows + '</div>';
 }
+/* latest row per list|period|item — a later "undo" row cancels an earlier tick */
+function liveChecks(){
+  const m = {};
+  S.checks.forEach(c => { const k = c.list + '|' + c.period + '|' + c.item; if(!m[k] || c.ts >= m[k].ts) m[k] = c; });
+  return Object.values(m);
+}
 function lastHealth(h){
   const [id, , , , , re] = h;
   let last = '';
-  S.checks.forEach(c => { if(c.list==='health' && c.item===id && c.done && c.period > last) last = c.period; });
+  liveChecks().forEach(c => { if(c.list==='health' && c.item===id && c.done && c.period > last) last = c.period; });
   if(re) S.health.forEach(r => { if(re.test(String(r.treatment||'') + ' ' + String(r.note||'')) && r.date > last) last = r.date; });
   if(id === 'weigh') S.weights.forEach(w => { if(w.date > last) last = w.date; });
   return last;
@@ -2510,38 +3126,33 @@ function renderTasks(){
   const ro = !can('write')
     ? '<div class="alert blue"><span class="ic">👁️</span><div>You can see every checklist and who ticked what. Ticking is for the people doing the work.</div></div>' : '';
 
-  /* today */
+  /* today — ticked jobs leave the to-do list and wait in Completed until tomorrow */
   const D = dailyItems(c);
   const recToday = S.records.some(r => r.date === t);
-  let dn = 0;
-  const drows = D.map(it => {
-    const auto = it[0]==='record' && recToday;
-    const tk = auto ? {done:true} : tickOf('daily', t, it[0]);
-    if(tk && tk.done) dn++;
-    return chkRow('daily', t, it, { auto });
-  }).join('');
-  $('t-daily').innerHTML = ro + listCard('Daily routine — ' + fmtD(t),
-    'Every day, weekends and holidays included. About 2½–3 hours at 200 birds.', drows, dn, D.length) +
+  const tomorrow = addD(t, 1);
+  const dItems = D.map(it => ({ list:'daily', period:t, it, auto: it[0]==='record' && recToday, back:'tomorrow', backAt:tomorrow }));
+  $('t-daily').innerHTML = ro + taskCard({ title:'Daily routine — ' + fmtD(t), sub:'Every day, weekends and holidays included. About 2½–3 hours at 200 birds.',
+      items:dItems, empty:'Everything is done for today. The list comes back tomorrow morning.' }) +
     '<div class="card"><h2>In hot weather</h2><p class="muted" style="margin:0">Above about 28 °C: collect eggs more often, ' +
     'check water every hour, scrape manure daily instead of three times a week, and do nothing stressful in the heat of the ' +
     'day. <a href="#" onclick="openKB(\'heat-stress\');return false">Heat stress guide</a></p></div>';
 
-  /* this week */
-  let wn = 0;
-  const wrows = WEEKLY.map(([day, title, detail, kb]) => {
-    const name = ['','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][day];
-    const tk = tickOf('weekly', wk, 'd' + day); if(tk && tk.done) wn++;
-    return chkRow('weekly', wk, ['d'+day, name.slice(0,3), name + ' — ' + title, detail, kb], { today: day===wd });
-  }).join('');
-  $('t-weekly').innerHTML = ro + listCard('This week · ' + wk, 'One extra job each day, on top of the daily routine.',
-    wrows, wn, WEEKLY.length);
+  /* this week — today's job and anything missed earlier this week are to do; later days are "coming up" */
+  const monday = addD(t, -(wd - 1)), nextMon = addD(monday, 7);
+  const DAYN = ['','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const wItems = WEEKLY.map(([day, title, detail, kb, link]) => {
+    const backAt = addD(nextMon, day - 1);
+    return { list:'weekly', period:wk, it:['d' + day, DAYN[day].slice(0,3), DAYN[day] + ' — ' + title, detail, kb, link],
+             upcoming: day > wd, today: day === wd, late: day < wd, back: DAYN[day] + ' ' + fmtD(backAt), backAt };
+  });
+  $('t-weekly').innerHTML = ro + taskCard({ title:'This week · ' + fmtD(monday) + ' – ' + fmtD(addD(monday, 6)),
+    sub:'One extra job each day, on top of the daily routine.', items:wItems, empty:'Nothing left for today. Later days are below.' });
 
   /* this month */
-  let mn = 0;
-  const mrows = MONTHLY.map(it => { const tk = tickOf('monthly', ym, it[0]); if(tk && tk.done) mn++;
-    return chkRow('monthly', ym, [it[0], '', it[1], it[2], it[3], it[4]]); }).join('');
-  $('t-monthly').innerHTML = ro + listCard('This month · ' + monthName(ym), 'Do these in the first week of the month.',
-    mrows, mn, MONTHLY.length);
+  const nextMonth = (() => { const d = d2(ym + '-01'); d.setMonth(d.getMonth() + 1); return ymd(d); })();
+  const mItems = MONTHLY.map(it => ({ list:'monthly', period:ym, it:[it[0], '', it[1], it[2], it[3], it[4]], back:fmtD(nextMonth), backAt:nextMonth }));
+  $('t-monthly').innerHTML = ro + taskCard({ title:'This month · ' + monthName(ym), sub:'Do these in the first week of the month.',
+    items:mItems, empty:'Every monthly job is done. They come back on ' + fmtD(nextMonth) + '.' });
 
   /* health — tick with the date it was done; it moves to "up to date" and comes back before it is due */
   const hItems = HEALTH.map(h => {
@@ -2562,18 +3173,17 @@ function renderTasks(){
     '<b>stop all movement and call the state vet</b> — <a href="#" onclick="openKB(\'notifiable\');return false">what to do</a>.</li></ul></div>';
   document.querySelectorAll('.sb-tasks').forEach(el => { el.dataset.health = late; el.style.display = late ? 'grid' : 'none'; el.textContent = late; });
 
-  /* batches */
+  /* batches — done once per batch; the lists return for the next batch */
   $('t-batch').innerHTML = ro + c.perBatch.map(b => {
-    let an = 0, cn = 0;
-    const ar = ARRIVAL.map(it => { const tk = tickOf('arrival', b.id, it[0]); if(tk && tk.done) an++;
-      return chkRow('arrival', b.id, [it[0], '', it[1], it[2], it[3], it[4]]); }).join('');
-    const cr = CLEANOUT.map(it => { const tk = tickOf('cleanout', b.id, it[0]); if(tk && tk.done) cn++;
-      return chkRow('cleanout', b.id, [it[0], '', it[1], it[2], it[3]]); }).join('');
     const state = b.onFarm ? 'on the farm · week ' + b.age.toFixed(1) : 'arriving ' + fmtD(b.arrived) + ' · in ' + b.inDays + ' days';
-    return listCard('🐔 ' + esc(b.name) + ' — arrival', num(b.count) + ' birds · ' + state, ar, an, ARRIVAL.length) +
-      listCard(esc(b.name) + ' — end of lay clean-out', 'When this batch leaves, before the next one comes in.', cr, cn, CLEANOUT.length);
+    return taskCard({ title:'🐔 ' + esc(b.name) + ' — arrival', sub:num(b.count) + ' birds · ' + state,
+        items:ARRIVAL.map(it => ({ list:'arrival', period:b.id, it:[it[0], '', it[1], it[2], it[3], it[4]], back:'' })), empty:'Arrival list complete.' }) +
+      taskCard({ title:esc(b.name) + ' — end of lay clean-out', sub:'When this batch leaves, before the next one comes in.',
+        items:CLEANOUT.map(it => ({ list:'cleanout', period:b.id, it:[it[0], '', it[1], it[2], it[3]], back:'' })), empty:'Clean-out complete.' });
   }).join('') || '<div class="card"><p class="muted">No batches set up yet — add one in Setup.</p></div>';
   renderBuildEquip();
+  tcount('daily', todoIn('daily')); tcount('weekly', todoIn('weekly'), wItems.some(x => x.late && !(tickOf('weekly', wk, x.it[0]) || {}).done));
+  tcount('monthly', todoIn('monthly')); tcount('health', hs.todo.length, hs.late);
 }
 document.querySelectorAll('#taskTabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#taskTabs button').forEach(x => x.classList.remove('on'));
@@ -2669,9 +3279,9 @@ function sites(){
   return [{ id:'lawley', name:'Lawley — layer house 1' }];
 }
 let BUILD_SITE = '';
-function addSite(){
+async function addSite(){
   if(!can('admin')) return toast('Only the CEO or a manager can add a site');
-  const n = prompt('Name of the new site (e.g. "New land — house 2")'); if(!n || n.trim().length < 2) return;
+  const n = await askText('Add a site', 'Its build checklist starts empty.', 'e.g. New land — house 2'); if(!n || n.trim().length < 2) return;
   const list = sites(); const id = 'site' + Date.now().toString(36);
   list.push({ id, name:n.trim() }); S.settings.sites = JSON.stringify(list); S.settingsDirty = true;
   BUILD_SITE = id; save(); renderAll(); syncNow(true); toast('Site added — its build checklist starts empty');
@@ -2680,10 +3290,10 @@ function equipEvery(id, def){
   try{ const o = JSON.parse(S.settings.equip_every || '{}'); if(num(o[id]) > 0) return num(o[id]); }catch(e){}
   return def;
 }
-function setEquipEvery(id){
+async function setEquipEvery(id){
   if(!can('admin')) return toast('Only the CEO or a manager can change intervals');
   const it = EQUIP.find(x => x[0] === id);
-  const v = prompt('Every how many days for "' + it[1] + '"?', equipEvery(id, it[3])); if(v === null) return;
+  const v = await askText(it[1], 'Every how many days?', '', equipEvery(id, it[3])); if(v === null) return;
   if(!(num(v) > 0)) return toast('A number of days');
   let o = {}; try{ o = JSON.parse(S.settings.equip_every || '{}'); }catch(e){}
   o[id] = num(v); S.settings.equip_every = JSON.stringify(o); S.settingsDirty = true;
@@ -2708,7 +3318,7 @@ function equipToBuy(id){
 }
 function lastEquip(id){
   let last = '';
-  S.checks.forEach(c => { if(c.list === 'equip' && c.item === id && c.done && c.period > last) last = c.period; });
+  liveChecks().forEach(c => { if(c.list === 'equip' && c.item === id && c.done && c.period > last) last = c.period; });
   return last;
 }
 /* ---------- tick-with-a-date: shared by the Health programme and the Equipment register ----------
@@ -2717,7 +3327,7 @@ function lastEquip(id){
 let SVC_OPEN = '';
 function lastTick(list, id){
   let best = null;
-  S.checks.forEach(c => { if(c.list === list && c.item === id && c.done &&
+  liveChecks().forEach(c => { if(c.list === list && c.item === id && c.done &&
     (!best || c.period > best.period || (c.period === best.period && c.ts > best.ts))) best = c; });
   return best;
 }
@@ -2774,6 +3384,7 @@ function svcRow(o){
       (o.last ? 'Record again' : 'Tick with the date') + '</a> · ' : '') +
       '<a href="#" onclick="event.stopPropagation();openKB(\'' + o.kb + '\');return false">Why?</a>' +
       (can('admin') ? ' · <a href="#" onclick="event.stopPropagation();svcChange(\'' + o.list + '\',\'' + o.id + '\');return false">Change timing</a>' : '') +
+      (w && o.last && o.lastBy ? ' · <a href="#" onclick="event.stopPropagation();svcUndo(\'' + o.list + '\',\'' + o.id + '\');return false">Undo last tick</a>' : '') +
       (w && o.kind === 'replace' ? ' · <a href="#" onclick="event.stopPropagation();equipToBuy(\'' + o.id + '\');return false">🛒 Add to buying list</a>' : '') +
     '</div>' + (open ? svcForm(o) : '') +
     '</span><span class="due ' + (o.state === 'none' ? '' : o.state) + '">' + o.label + '</span></div>';
@@ -2801,24 +3412,26 @@ function svcSave(list, id){
   queue('checks', { id:uid('k'), list, period:d, item:id, done:true, note, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   toast('Recorded for ' + fmtD(d));
 }
-function svcChange(list, id){
+async function svcUndo(list, id){
+  const tk = lastTick(list, id); if(!tk) return;
+  const why = await askText('Undo the tick of ' + fmtD(tk.period) + '?', 'The tick stays in the history, marked as undone.', 'Why? e.g. wrong date'); if(why === null) return;
+  if(why.trim().length < 3) return toast('Give a reason');
+  queue('checks', { id:uid('k'), list, period:tk.period, item:id, done:false, note:'UNDONE: ' + why.trim(),
+                    by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  toast('Tick undone — kept in the history');
+}
+async function svcChange(list, id){
   if(!can('admin')) return toast('Only the CEO or a manager can change this');
-  let every, kind;
-  if(list === 'equip'){
-    const it = EQUIP.find(x => x[0] === id);
-    const v = prompt('Every how many days for "' + it[1] + '"?', equipEvery(id, it[3])); if(v === null) return;
-    if(!(num(v) > 0)) return toast('A number of days');
-    let o = {}; try{ o = JSON.parse(S.settings.equip_every || '{}'); }catch(e){}
-    o[id] = num(v); S.settings.equip_every = JSON.stringify(o);
-    every = num(v); kind = it[2];
-  } else {
-    const h = HEALTH.find(x => x[0] === id); every = stN(h[3]) || 30; kind = 'service';
-  }
+  const it = list === 'equip' ? EQUIP.find(x => x[0] === id) : null, h = list === 'health' ? HEALTH.find(x => x[0] === id) : null;
   const key = list === 'health' ? 'h:' + id : id;
-  const r = prompt('Put it back on the to-do list how many days before it is due?', remindFor(key, every, kind)); if(r === null) return;
-  if(!(num(r) >= 0)) return toast('A number of days');
-  let o2 = {}; try{ o2 = JSON.parse(S.settings.remind_days || '{}'); }catch(e){}
-  o2[key] = num(r); S.settings.remind_days = JSON.stringify(o2);
+  const every = it ? equipEvery(id, it[3]) : (stN(h[3]) || 30), kind = it ? it[2] : 'service';
+  const fields = (it ? [{ label:'Every how many days', value:every, type:'number' }] : []).concat([{ label:'Back on the to-do list how many days before it is due', value:remindFor(key, every, kind), type:'number' }]);
+  const v = await ask({ title:(it ? it[1] : h[1]), text: it ? '' : 'The interval itself is set in Setup → Health programme.', fields, ok:'Save' });
+  if(!v) return;
+  if(it){ if(!(num(v[0]) > 0)) return toast('A number of days');
+    let o = {}; try{ o = JSON.parse(S.settings.equip_every || '{}'); }catch(e){} o[id] = num(v[0]); S.settings.equip_every = JSON.stringify(o); }
+  const r = num(v[v.length - 1]);
+  let o2 = {}; try{ o2 = JSON.parse(S.settings.remind_days || '{}'); }catch(e){} o2[key] = r; S.settings.remind_days = JSON.stringify(o2);
   S.settingsDirty = true; save(); renderAll(); syncNow(true); toast('Saved');
 }
 
@@ -2829,10 +3442,9 @@ function renderBuildEquip(){
   const ss = sites(); if(!ss.some(x => x.id === BUILD_SITE)) BUILD_SITE = ss[0].id;
   let dn = 0, tot = 0;
   const cards = BUILD.map(([phase, items]) => {
-    let pd = 0;
-    const rows = items.map(it => { const t = tickOf('build', BUILD_SITE, it[0]); if(t && t.done){ pd++; dn++; } tot++;
-      return chkRow('build', BUILD_SITE, [it[0], '', it[1], it[2], it[3]]); }).join('');
-    return listCard(phase, '', rows, pd, items.length);
+    items.forEach(it => { const t = tickOf('build', BUILD_SITE, it[0]); if(t && t.done) dn++; tot++; });
+    return taskCard({ title:phase, items:items.map(it => ({ list:'build', period:BUILD_SITE, it:[it[0], '', it[1], it[2], it[3]], back:'' })),
+      empty:'This stage is complete.' });
   }).join('');
   $('t-build').innerHTML =
     '<div class="card"><h2>From bare ground to birds <span class="pill ' + (dn===tot?'g':'y') + '">' + dn + ' of ' + tot + '</span></h2>' +
@@ -2852,6 +3464,7 @@ function renderBuildEquip(){
   });
   const es = svcSplit(items, t);
   const late = es.late;
+  tcount('equip', es.todo.length, es.late);
   $('t-equip').innerHTML = (ro ? '<div class="alert blue"><span class="ic">👁️</span><div>You can see the register; the farm team records the work.</div></div>' : '') +
     svcCards('Equipment register', es, 'What has to be replaced, serviced, or was bought once. Tick an item with the date it was done or ' +
       'bought — it moves to <b>Up to date</b> showing how long it lasts, and comes back onto the to-do list before it is due again. ' +
@@ -2922,6 +3535,8 @@ const TIPS = {
   counter:['<b>Where it is sold.</b> No single shop sells everything. Poultry equipment shops, a registered vet counter, hardware stores and online shops each cover part of the list. Anything that goes into a bird or its water comes from the vet counter only.','buying-rules'],
   suppliers:['<b>Supplier book</b> — who we buy from, who quoted us and who else is out there, with the reason. Before a big purchase, get two comparison quotes.','buying-rules'],
   approve:['<b>Who must approve</b>, from the Finance Policy: up to R500 any one partner with a receipt · R501–R2,500 Finance and Operations together · R2,501–R10,000 all partners in writing · above R10,000 or any loan all partners and the investor, signed. Feed never waits for approval.','finance-policy'],
+  deposit:['<b>Banking</b> — the egg cash is counted against the sales and deposited every Friday or Sunday, never more than R1,500 kept overnight (Finance Policy). Record each deposit with a photo of the slip; the accountant ticks it off against the bank statement.','finance-policy'],
+  receipt:['<b>Receipts</b> — every rand spent needs a receipt filed the same week (Finance Policy). Post the photo here; the CEO or a manager puts it in the ledger.','finance-policy'],
   everyentry:['<b>Every entry</b> — the company record book, day by day. Tap ✎ Fix on any line to correct it; the old version goes to the audit trail.','records'],
   kpi:['<b>Key numbers</b> from the last 7 recorded days. Feed per dozen and feed cost per egg use the feed you recorded, or the normal ration where the feed box was left blank.','key-numbers'],
   audit:['<b>Audit trail</b> — nothing is ever really deleted. A correction keeps the old version, the new one, the reason and the name. Someone else then accepts it or queries it.','records'],
@@ -3037,8 +3652,8 @@ const BUY_CAT = { poultry:'Poultry equipment shop', vet:'Vet shop / co-op', hard
 const BUY_PRI = [['1','Priority 1 — before the birds arrive'],['2','Priority 2 — from egg income'],
                  ['3','Priority 3 — as we grow'],['cap','Capital projects'],['run','Running supplies']];
 const BUY_ST  = { need:['To buy','y'], quoted:['Quoted','b'], ordered:['Ordered','b'], bought:['Have it','g'],
-                  hold:['On hold — do not use','r'], skip:['Not needed',''] };
-const SUP_ST  = { used:['We buy here','g'], quoted:['Quoted us','b'], option:['Option','y'], avoid:['Avoid','r'] };
+                  hold:['On hold — do not use','r'], skip:['Not needed',''], removed:['Removed',''] };
+const SUP_ST  = { used:['We buy here','g'], quoted:['Quoted us','b'], option:['Option','y'], avoid:['Avoid','r'], removed:['Removed',''] };
 let BUY_F = 'open', SUP_F = 'all', BUY_OPEN = '', SUP_OPEN = '';
 const IMP = { critical:['🔴 Critical','r',0], important:['🟠 Important','y',1], nice:['⚪ Nice to have','',2] };
 const impRank = x => (IMP[x.importance] || ['', '', 3])[2];
@@ -3113,7 +3728,7 @@ function renderBuy(){
       ' product(s) on hold.</b> Bought, but not to go into laying birds until the supplier confirms a registration number and withdrawal period in writing.</div></div>' : '') +
     (cur.length ? '' : '<p class="muted">Nothing loaded yet. The CEO runs <b>importBuyingAndSuppliers</b> once in the Apps Script editor to load the day-one list.</p>');
 
-  const want = x => BUY_F==='all' ? true : BUY_F==='open' ? (x.status==='need'||x.status==='ordered')
+  const want = x => BUY_F==='removed' ? x.status==='removed' : x.status==='removed' ? false : BUY_F==='all' ? true : BUY_F==='open' ? (x.status==='need'||x.status==='ordered')
                   : BUY_F==='quoted' ? x.status==='quoted' : (x.status==='bought'||x.status==='hold');
   const list = cur.filter(want);
   const w = can('write');
@@ -3137,7 +3752,7 @@ function renderBuy(){
         '<div class="meta">' + [x.qty ? 'Qty ' + esc(x.qty) : '', x.supplier ? '🏪 ' + esc(x.supplier) : '',
           x.date ? fmtD(x.date) : ''].filter(Boolean).join(' · ') + '</div>' +
         (x.why_not && x.status !== 'bought' ? '<div class="why" style="color:var(--red)"><b>Not bought yet because:</b> ' + esc(x.why_not) + '</div>' : '') +
-        (x.note ? '<div class="why">' + esc(x.note) + '</div>' : '') +
+        (x.note && isOpen ? '<div class="why">' + esc(x.note) + '</div>' : '') +
         (isOpen ? buyHistory(h) + (w ? buyEditForm(x) : '') : '<div class="meta"><a href="#" onclick="openBuy(\'' + esc(x.id) +
           '\');return false">' + (w ? 'Update' : 'History') + (h.length > 1 ? ' (' + h.length + ' changes)' : '') + '</a></div>') +
         '</div>';
@@ -3153,7 +3768,16 @@ function buyHistory(h){
 }
 function buyEditForm(x){
   const sups = supState().cur.map(s => s.name);
+  const adm = can('admin');
   return '<div class="ed">' +
+    (adm ? '<div class="field"><label>Item</label><input type="text" id="eItem" value="' + esc(x.item) + '"></div>' +
+      '<div class="f3"><div class="field"><label>Qty</label><input type="text" id="eQty" value="' + esc(x.qty) + '"></div>' +
+      '<div class="field"><label>From R</label><input type="number" id="eLo" inputmode="decimal" value="' + (num(x.est_low) || '') + '"></div>' +
+      '<div class="field"><label>To R</label><input type="number" id="eHi" inputmode="decimal" value="' + (num(x.est_high) || '') + '"></div></div>' +
+      '<div class="f2"><div class="field"><label>Where it is sold</label><select id="eCat">' +
+        Object.keys(BUY_CAT).map(k => '<option value="' + k + '"' + (k===x.category?' selected':'') + '>' + BUY_CAT[k] + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>When</label><select id="ePri">' +
+        BUY_PRI.map(p => '<option value="' + p[0] + '"' + (p[0]===String(x.priority)?' selected':'') + '>' + p[1] + '</option>').join('') + '</select></div></div>' : '') +
     '<div class="f2"><div class="field"><label>Status</label><select id="eSt">' +
       Object.keys(BUY_ST).map(k => '<option value="' + k + '"' + (k===x.status?' selected':'') + '>' + BUY_ST[k][0] + '</option>').join('') +
     '</select></div><div class="field"><label>Date</label><input type="date" id="eDate" value="' + esc(x.date || today()) + '"></div></div>' +
@@ -3167,7 +3791,16 @@ function buyEditForm(x){
     (can('money') ? '<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:10px"><input type="checkbox" id="eLedger" checked style="width:auto"> ' +
       'When marked "Have it" with a price, also add it to the ledger</label>' : '<p class="muted" style="margin:0 0 10px">The CEO or a manager records the money in Books → Ledger.</p>') +
     '<div class="btn-row"><button class="btn sm" onclick="savePurchase(\'' + esc(x.id) + '\')">Save change</button>' +
-    '<button class="btn sm ghost" onclick="openBuy(\'\')">Close</button></div></div>';
+    '<button class="btn sm ghost" onclick="openBuy(\'\')">Close</button></div>' +
+    (adm ? '<button class="btn sm ghost" style="margin-top:8px;color:var(--red)" onclick="removePurchase(\'' + esc(x.id) + '\')">Remove from the list</button>' : '') + '</div>';
+}
+async function removePurchase(id){
+  if(!can('admin')) return;
+  const x = buyState().cur.find(r => r.id === id); if(!x) return;
+  const why = await askText('Remove "' + x.item + '"?', 'It leaves the list. Its history is kept and it can be found under Removed.', 'Why is it coming off?'); if(why === null) return;
+  if(why.trim().length < 3) return toast('Give a reason');
+  queue('purchases', { ...x, rid:uid('pr'), status:'removed', why_not:'Removed: ' + why.trim(), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  BUY_OPEN = ''; renderBuy(); toast('Removed — the history is kept');
 }
 function openBuy(id){ BUY_OPEN = (BUY_OPEN === id ? '' : id); renderBuy();
   if(BUY_OPEN){ const el = $('bi-' + id); if(el) el.scrollIntoView({ block:'nearest' }); } }
@@ -3179,7 +3812,11 @@ function savePurchase(id){
   if(status === 'bought' && !supplier) return toast('Who did we buy it from?');
   const importance = $('eImp') ? $('eImp').value : x.importance, why_not = $('eWhyNot') ? $('eWhyNot').value.trim() : x.why_not;
   if(status !== 'bought' && status !== 'skip' && !why_not) return toast('Say why it is not bought yet');
-  const row = { ...x, rid:uid('pr'), status, actual, supplier, date, note, importance, why_not: status === 'bought' ? '' : why_not,
+  const adm = can('admin') && $('eItem');
+  if(adm && $('eItem').value.trim().length < 2) return toast('The item needs a name');
+  const extra = adm ? { item:$('eItem').value.trim(), qty:$('eQty').value.trim(), est_low:num($('eLo').value),
+    est_high:num($('eHi').value) || num($('eLo').value), category:$('eCat').value, priority:$('ePri').value } : {};
+  const row = { ...x, ...extra, rid:uid('pr'), status, actual, supplier, date, note, importance, why_not: status === 'bought' ? '' : why_not,
                 by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() };
   delete row.hist;
   queue('purchases', row);
@@ -3217,7 +3854,7 @@ function renderSuppliers(){
   if(!$('supList')) return;
   const { cur, hist } = supState(), buys = buyState().cur;
   const order = { used:0, quoted:1, option:2, avoid:3 };
-  const list = cur.filter(x => SUP_F==='all' || x.status===SUP_F)
+  const list = cur.filter(x => SUP_F==='removed' ? x.status==='removed' : x.status!=='removed' && (SUP_F==='all' || x.status===SUP_F))
     .sort((a,b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || a.name.localeCompare(b.name));
   $('supPill').textContent = cur.filter(x=>x.status==='used').length + ' used · ' + cur.length + ' total';
   const w = can('write');
@@ -3243,19 +3880,36 @@ function renderSuppliers(){
   }).join('') + '</div>' : '<div class="card"><p class="muted">No suppliers in this view.</p></div>';
 }
 function supEditForm(x){
-  return '<div class="ed"><div class="f2"><div class="field"><label>Status</label><select id="fSt">' +
+  const adm = can('admin');
+  return '<div class="ed">' +
+    (adm ? '<div class="f2"><div class="field"><label>Name</label><input type="text" id="fName" value="' + esc(x.name) + '"></div>' +
+      '<div class="field"><label>What they sell</label><input type="text" id="fCat" value="' + esc(x.category) + '"></div></div>' +
+      '<div class="field"><label>Best for</label><input type="text" id="fBest" value="' + esc(x.best_for) + '"></div>' : '') +
+    '<div class="f2"><div class="field"><label>Status</label><select id="fSt">' +
     Object.keys(SUP_ST).map(k => '<option value="' + k + '"' + (k===x.status?' selected':'') + '>' + SUP_ST[k][0] + '</option>').join('') +
     '</select></div><div class="field"><label>Where</label><input type="text" id="fLoc" value="' + esc(x.location) + '"></div></div>' +
     '<div class="field"><label>Phone, email or website</label><input type="text" id="fContact" value="' + esc(x.contact) + '"></div>' +
     '<div class="field"><label>Why</label><textarea id="fWhy" rows="3" style="width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px">' + esc(x.why) + '</textarea></div>' +
     '<div class="btn-row"><button class="btn sm" onclick="saveSupplier(\'' + esc(x.id) + '\')">Save change</button>' +
-    '<button class="btn sm ghost" onclick="openSup(\'\')">Close</button></div></div>';
+    '<button class="btn sm ghost" onclick="openSup(\'\')">Close</button></div>' +
+    (adm ? '<button class="btn sm ghost" style="margin-top:8px;color:var(--red)" onclick="removeSupplier(\'' + esc(x.id) + '\')">Remove supplier</button>' : '') + '</div>';
+}
+async function removeSupplier(id){
+  if(!can('admin')) return;
+  const x = supState().cur.find(r => r.id === id); if(!x) return;
+  const why = await askText('Remove ' + x.name + '?', 'The history is kept and it can be found under Removed.', 'Why?'); if(why === null) return;
+  if(why.trim().length < 3) return toast('Give a reason');
+  queue('suppliers', { ...x, rid:uid('sr'), status:'removed', why:'Removed: ' + why.trim() + (x.why ? ' (was: ' + x.why + ')' : ''), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  SUP_OPEN = ''; renderBuy(); toast('Removed — the history is kept');
 }
 function openSup(id){ SUP_OPEN = (SUP_OPEN === id ? '' : id); renderSuppliers(); }
 function saveSupplier(id){
   if(!can('write')) return toast('Only the farm team can change suppliers');
   const x = supState().cur.find(r => r.id === id); if(!x) return;
-  queue('suppliers', { ...x, rid:uid('sr'), status:$('fSt').value, location:$('fLoc').value.trim(),
+  const adm = can('admin') && $('fName');
+  if(adm && $('fName').value.trim().length < 2) return toast('The supplier needs a name');
+  const extra = adm ? { name:$('fName').value.trim(), category:$('fCat').value.trim(), best_for:$('fBest').value.trim() } : {};
+  queue('suppliers', { ...x, ...extra, rid:uid('sr'), status:$('fSt').value, location:$('fLoc').value.trim(),
     contact:$('fContact').value.trim(), why:$('fWhy').value.trim(), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   SUP_OPEN = ''; renderBuy(); toast('Supplier updated');
 }
@@ -3306,6 +3960,10 @@ const EDIT_SPEC = {
               ['category','Category','sel:feed,payroll,water,health,transport,packaging,housing,livestock,equipment,setup,other'],
               ['description','What it was for','text'],['supplier','Supplier','text'],['invoice','Invoice no','text'],
               ['amount','Amount (R)','dec'],['vat','VAT (R)','dec']] },
+  prices:   { title:'Market price', fields:[['date','Date','date'],['place','Where','text'],['what','What','text'],['qty','Eggs in it','int'],
+              ['price','Price (R)','dec'],['note','Note','text']] },
+  customers:{ title:'Customer', key:'name', fields:[['name','Name','text'],['phone','Phone','text'],
+              ['kind','Type','sel:walk-up,regular,standing order,wholesale,shop'],['standing','Standing order (trays a week)','int']] },
   visitors: { title:'Visitor', fields:[['date','Date','date'],['name','Name','text'],['reason','Reason','text'],
               ['own_poultry','Keeps poultry at home','bool'],['footbath','Used the footbath','bool']] }
 };
@@ -3315,12 +3973,14 @@ const FIELD_NAMES = { feed_kg:'feed kg', water_l:'water L', withdraw_days:'withd
                       invoice_no:'invoice', safe_from:'safe from', own_poultry:'keeps poultry' };
 let ED = null, AUD_F = 'open';
 
-function recKey(table, r){ return table === 'records' ? r.date : r.id; }
+function recKey(table, r){ return table === 'records' ? r.date : table === 'customers' ? r.name : r.id; }
 function findRec(table, id){ return (S[table]||[]).find(r => recKey(table, r) === id); }
 function canEdit(table, r){
   if(!can('write')) return false;
   if(EDIT_SPEC[table] && EDIT_SPEC[table].money && !can('money')) return false;
-  if(myRole() === 'ops' && table !== 'records' && r && r.by && r.by !== (S.auth.me && S.auth.me.name)) return false;
+  if(table === 'customers' && !can('admin')) return false;
+  if(table === 'prices' && myRole() === 'ops' && r && r.by !== (S.auth.me && S.auth.me.name)) return false;
+  if(myRole() === 'ops' && table !== 'records' && r && r.by !== (S.auth.me && S.auth.me.name)) return false;
   return true;
 }
 function corrections(table, id){
@@ -3349,7 +4009,7 @@ function openEditor(table, id, prefill){
       const val = v[k] == null ? '' : v[k];
       let input;
       if(type === 'bool') input = '<select id="ef-' + k + '"><option value="yes"' + (val ? ' selected' : '') + '>Yes</option><option value="no"' + (!val ? ' selected' : '') + '>No</option></select>';
-      else if(type === 'batch') input = '<select id="ef-' + k + '">' + bs.map(b => '<option value="' + esc(b.id) + '"' + (b.id === val ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select>';
+      else if(type === 'batch'){ const cur = batchOf(val); input = '<select id="ef-' + k + '">' + bs.map(b => '<option value="' + esc(b.name) + '"' + (cur && cur.id === b.id ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select>'; }
       else if(type.indexOf('sel:') === 0) input = '<select id="ef-' + k + '">' + type.slice(4).split(',').map(o => '<option' + (o === String(val) ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
       else input = '<input id="ef-' + k + '" type="' + (type === 'date' ? 'date' : type === 'text' ? 'text' : 'number') + '"' +
         (type === 'dec' ? ' step="0.01" inputmode="decimal"' : type === 'int' ? ' inputmode="numeric"' : '') +
@@ -3388,8 +4048,8 @@ function readEditor(){
   /* keep derived values right */
   if(ED.table === 'sales') out.eggs = num(out.trays) * (stN('tray_size') || 30) + num(out.singles);
   if(ED.table === 'weights'){
-    const b = batches().find(x => x.id === out.batch);
-    if(b) out.verdict = verdictFor(batchAge(b, out.date), out.kg).v;
+    const b = batchOf(out.batch);
+    if(b){ out.batch = b.name; out.verdict = verdictFor(batchAge(b, out.date), out.kg).v; }
     out.tag = String(out.tag).padStart(3,'0');
   }
   if(ED.table === 'health') out.safe_from = num(out.withdraw) > 0 ? addD(out.date, num(out.withdraw)) : '';
@@ -3407,7 +4067,11 @@ function applyEditLocal(e){
   const i = list.findIndex(r => recKey(e.table, r) === e.id);
   const before = i >= 0 ? list[i] : null;
   if(e.action === 'delete'){ if(i >= 0) list.splice(i, 1); }
-  else if(i >= 0) list[i] = { ...e.after };
+  else if(i >= 0){
+    list[i] = { ...e.after };
+    if(e.table === 'customers' && before && before.name.toLowerCase() !== String(e.after.name).toLowerCase())
+      S.sales.forEach(x => { if(String(x.customer).toLowerCase() === before.name.toLowerCase()) x.customer = e.after.name; });
+  }
   if(!S.audit.some(a => a.id === e.aid))
     S.audit.push({ id:e.aid, table:e.table, record_id:e.id, action:e.action, before, after:e.action==='delete'?null:e.after,
                    reason:e.reason, after_signoff:'', status:'syncing', by:e.by, by_id:(S.auth.me&&S.auth.me.id)||'', ts:e.ts });
@@ -3420,16 +4084,17 @@ function saveEdit(){
   if(ED.table === 'sales' && WALKIN.test(after.customer) && after.customer !== r.customer) return toast('Use a real customer name');
   if(ED.table === 'weights' && !(after.kg > 0 && after.kg <= 10)) return toast('Weight in kg, like 1.85');
   if(ED.table === 'expenses' && !(after.amount > 0)) return toast('An amount is needed');
+  if(ED.table === 'customers' && String(after.name).trim().length < 2) return toast('A name is needed');
   const changed = Object.keys(after).some(k => String(after[k]) !== String(r[k]));
   if(!changed) return toast('Nothing was changed');
   queueEdit('edit', after, reason);
   toast('Corrected — the old version is in the audit trail');
 }
-function deleteEntry(){
+async function deleteEntry(){
   if(!ED) return;
   const r = findRec(ED.table, ED.id); if(!canEdit(ED.table, r)) return toast('You cannot delete this entry');
   const reason = editReason(); if(!reason) return;
-  if(!confirm('Delete this ' + EDIT_SPEC[ED.table].title.toLowerCase() + '? It stops counting everywhere, but a full copy stays in the audit trail.')) return;
+  if(!await ask({ title:'Delete this ' + EDIT_SPEC[ED.table].title.toLowerCase() + '?', text:'It stops counting everywhere. A full copy stays in the audit trail.', ok:'Delete', danger:true })) return;
   queueEdit('delete', null, reason);
   toast('Deleted — a full copy is in the audit trail');
 }
@@ -3437,6 +4102,7 @@ function deleteEntry(){
 /* ---------- the audit trail ---------- */
 function reviewsOf(aid){ return S.audit.filter(a => a.action === 'review' && a.record_id === aid).sort((a,b) => b.ts - a.ts); }
 function auditState(a){
+  if(a.status === 'info') return ['Setup change','b'];
   if(a.status === 'rejected') return ['Not applied','r'];
   if(a.status === 'syncing') return ['Waiting to sync','b'];
   const rv = reviewsOf(a.id)[0];
@@ -3458,10 +4124,10 @@ function diffHtml(a){
 }
 function auditRow(a){
   const st = auditState(a), rv = reviewsOf(a.id);
-  const spec = EDIT_SPEC[a.table] || { title:a.table };
+  const spec = EDIT_SPEC[a.table] || { title: a.table === 'settings' ? 'Setup' : a.table };
   const when = (() => { try{ return new Date(a.ts).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } })();
   const mine = (S.auth.me && (a.by_id ? a.by_id === S.auth.me.id : a.by === S.auth.me.name));
-  const canReview = can('recon') && !mine && a.status !== 'rejected' && a.status !== 'syncing';
+  const canReview = can('recon') && !mine && a.status !== 'rejected' && a.status !== 'syncing' && a.status !== 'info';
   const date = (a.before && (a.before.date)) || (a.after && a.after.date) || '';
   return '<div class="aud"><div style="display:flex;gap:8px;align-items:flex-start"><b style="flex:1;font-size:14px">' +
     (a.action === 'delete' ? '🗑 Deleted ' : '✎ Corrected ') + esc(spec.title.toLowerCase()) + (date ? ' · ' + fmtD(date) : '') +
@@ -3473,9 +4139,10 @@ function auditRow(a){
     (canReview ? '<div class="btn-row" style="margin-top:8px"><button class="btn sm" onclick="reviewAudit(\'' + a.id + '\',\'accepted\')">Accept as an error</button>' +
       '<button class="btn sm ghost" onclick="reviewAudit(\'' + a.id + '\',\'queried\')">Query it</button></div>' : '') + '</div>';
 }
-function reviewAudit(aid, status){
+async function reviewAudit(aid, status){
   if(!can('recon')) return toast('Only the accountant, CEO or a manager reviews corrections');
-  const note = prompt(status === 'accepted' ? 'Accepting this correction. Any note? (optional)' : 'What is the question? (required)') ;
+  const note = await askText(status === 'accepted' ? 'Accept as an error' : 'Query this correction',
+    status === 'accepted' ? 'Any note? (optional)' : 'Write the question for the person who made it.', status === 'accepted' ? 'e.g. matches the slip' : 'Your question');
   if(note === null) return;
   if(status === 'queried' && note.trim().length < 3) return toast('Write the question for the person who made it');
   const r = { rid:uid('r'), aid, status, note:note.trim(), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() };
@@ -3526,7 +4193,7 @@ function renderKPIs(){
    EVERY ENTRY, DAY BY DAY — the whole record of the farm in one place
    ===================================================================== */
 let DAY_F = 'all';
-const tsDate = ts => { try{ return ts ? new Date(ts).toISOString().slice(0,10) : ''; }catch(e){ return ''; } };
+const tsDate = ts => { try{ return ts ? ymd(new Date(ts)) : ''; }catch(e){ return ''; } };
 function allEvents(){
   const E = [], add = (date, type, icon, text, by, table, rec) => { if(date) E.push({ date:String(date).slice(0,10), type, icon, text,
     by: by === 'founding import' ? 'from the paper records' : (by||''), table, rec }); };
@@ -3544,17 +4211,21 @@ function allEvents(){
   S.health.forEach(h => add(h.date, 'farm', '🩺', '<b>Health: ' + esc(h.kind) + '</b>' + (num(h.birds) ? ' · ' + num(h.birds) + ' bird(s)' : '') +
     (h.treatment ? ' · ' + esc(h.treatment) : '') + (h.safe_from ? ' · no egg sales until ' + fmtD(h.safe_from) : '') + (h.note ? ' · ' + esc(h.note) : ''), h.by, 'health', h));
   const wd = {}; S.weights.forEach(w => { (wd[w.date] = wd[w.date] || []).push(w); });
-  Object.keys(wd).forEach(d => { const l = wd[d], avg = l.reduce((a,w)=>a+num(w.kg),0)/l.length;
+  const oneDay = $('dayDate') && $('dayDate').value;
+  if(oneDay && wd[oneDay]) wd[oneDay].forEach(w => add(w.date, 'farm', '⚖️', '<b>Bird ' + esc(w.tag) + ': ' + num(w.kg).toFixed(2) + ' kg</b> · ' +
+    W_TIER[wInfo(w).tier].t + ' · ' + esc(batchName(w.batch)), w.by, 'weights', w));
+  Object.keys(wd).filter(d => d !== oneDay).forEach(d => { const l = wd[d], avg = l.reduce((a,w)=>a+num(w.kg),0)/l.length;
     add(d, 'farm', '⚖️', '<b>Weighed ' + l.length + ' bird' + (l.length===1?'':'s') + '</b> · average ' + avg.toFixed(2) + ' kg · ' +
-      l.filter(w=>w.verdict==='UNDER').length + ' under standard', l[0].by); });
+      l.filter(w=>wInfo(w).tier==='on').length + ' on target · <a href="#" onclick="$(\'dayDate\').value=\'' + d + '\';renderDays();return false">see each bird</a>', l[0].by); });
   S.visitors.forEach(v => add(v.date, 'check', '🚪', '<b>Visitor: ' + esc(v.name) + '</b>' + (v.reason ? ' · ' + esc(v.reason) : '') +
     (v.own_poultry ? ' · <span class="pill r">keeps poultry</span>' : ''), v.by, 'visitors', v));
+  const openLink = x => ' · <a href="#" onclick="openBuyItem(\'' + esc(x.id) + '\');return false">open</a>';
   buyState().cur.filter(x => x.status === 'bought' && x.date).forEach(x => add(x.date, 'buy', '🛒', '<b>Bought: ' + esc(x.item) + '</b>' +
-    (x.supplier ? ' · ' + esc(x.supplier) : '') + (x.actual ? ' · ' + R2(x.actual) : ''), x.by === 'founding import' ? '' : x.by));
+    (x.supplier ? ' · ' + esc(x.supplier) : '') + (x.actual ? ' · ' + R2(x.actual) : '') + openLink(x), x.by === 'founding import' ? '' : x.by));
   buyState().cur.filter(x => x.status === 'quoted' && x.date).forEach(x => add(x.date, 'buy', '📄', '<b>Quote: ' + esc(x.item) + '</b>' +
-    (x.supplier ? ' · ' + esc(x.supplier) : ''), ''));
+    (x.supplier ? ' · ' + esc(x.supplier) : '') + openLink(x), ''));
   const ck = {};
-  S.checks.forEach(c => {
+  liveChecks().forEach(c => {
     if(c.list === 'health' || c.list === 'equip'){
       if(!c.done) return;
       const nm = c.list === 'health' ? (HEALTH.find(h => h[0] === c.item) || [,c.item])[1] : (EQUIP.find(e => e[0] === c.item) || [,c.item])[1];
@@ -3564,6 +4235,10 @@ function allEvents(){
   Object.keys(ck).forEach(d => { const done = Object.values(ck[d]).filter(c => c.done);
     if(done.length) add(d, 'check', '✅', '<b>Daily checklist: ' + done.length + ' job' + (done.length===1?'':'s') + ' ticked</b> · ' +
       [...new Set(done.map(c => c.by))].map(esc).join(', ')); });
+  bankState().cur.forEach(x => add(x.date, 'money', x.kind === 'deposit' ? '🏦' : '🧾',
+    '<b>' + (x.kind === 'deposit' ? 'Deposit ' : 'Receipt ') + R2(x.amount) + '</b> · ' + esc(x.kind === 'deposit' ? x.method : x.note) +
+    (x.kind === 'deposit' && x.reference ? ' · ref ' + esc(x.reference) : '') + (x.kind === 'receipt' && x.method ? ' · ' + esc(x.method) : '') +
+    (x.file_id ? ' · <a href="#" onclick="viewFile(\'' + esc(x.file_id) + '\');return false">see the ' + (x.kind === 'deposit' ? 'slip' : 'receipt') + '</a>' : ''), x.by));
   S.recon.forEach(r => add(r.ts ? tsDate(r.ts) : r.period + '-28', 'money', r.status === 'matched' ? '📗' : '❓',
     '<b>' + monthName(r.period) + ' ' + (r.status === 'matched' ? 'signed off — matched' : 'queried') + '</b>' +
     [r.eggs_note, r.cash_note, r.note].filter(Boolean).map(n => '<br><span class="muted">' + esc(n) + '</span>').join(''), r.by === 'founding import' ? 'from the paper records' : r.by));
@@ -3571,6 +4246,10 @@ function allEvents(){
     '<b>' + (a.action === 'delete' ? 'Deleted' : 'Corrected') + ' a ' + esc((EDIT_SPEC[a.table]||{title:a.table}).title.toLowerCase()) + '</b> · ' + esc(a.reason) +
     ' · <span class="pill ' + auditState(a)[1] + '">' + auditState(a)[0] + '</span>', a.by));
   return E;
+}
+function openBuyItem(id){
+  BUY_F = 'all'; document.querySelectorAll('#buyFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
+  jumpTo('buy:list'); BUY_OPEN = ''; openBuy(id);
 }
 function renderDays(){
   if(!$('dayList')) return;
@@ -3632,11 +4311,11 @@ function renderFounding(){
 }
 async function loadFounding(){
   if(!can('admin')) return toast('Only the CEO or a manager can do this');
-  if(!confirm('Load the paper records from day one into the company book?')) return;
+  if(!await ask({ title:'Load the records from day one?', text:'Everything from the paper records goes into the company book. Nothing is added twice.', ok:'Load them' })) return;
   try{
     toast('Loading…');
     const j = await api('importfounding', {});
-    alert(j.message || 'Done');
+    await ask({ title:'Day-one records loaded', text:j.message || 'Done', ok:'OK', cancel:false });
     await syncNow(true);
   }catch(e){ toast(e.message); }
 }
@@ -3644,6 +4323,646 @@ document.querySelectorAll('#dayFilter button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#dayFilter button').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); DAY_F = b.dataset.f; renderDays();
 });
+
+/* ---------- ease of use: the ＋ button, quick sale sizes, and the Today strip ---------- */
+function quickSale(trays, singles){
+  $('sTrays').value = trays; $('sSingles').value = singles; priceSale();
+}
+function openQuick(){
+  const w = can('write'), m = can('money');
+  const items = [
+    w && ['🥚','Eggs today','Collected, broken, feed','rec:today'],
+    w && ['💵','A sale','On the day the eggs leave','rec:sales'],
+    w && ['🩺','Death or treatment','Health record','rec:health'],
+    w && ['🌾','Feed or water','A delivery','rec:feed'],
+    w && ['⚖️','Weigh birds','Tag and kg','rec:weights'],
+    w && ['🚪','A visitor','Biosecurity register','rec:visitors'],
+    w && ['🏦','A deposit','Cash banked, with the slip','money:bank'],
+    w && ['🧾','A receipt','Photo of anything bought','money:bank'],
+    m && ['📒','Money out','Straight into the ledger','money:ledger'],
+    w && ['🔎','Research','Search, symptoms, prices','research'],
+    w && ['✅','Today\'s jobs','The daily checklist','tasks'],
+    w && ['🛒','Buying list','Add or update','buy:list'],
+    ['📜','Every entry','Look anything up','money:days']
+  ].filter(Boolean);
+  $('quickGrid').innerHTML = items.map(x => '<button onclick="closeQuick();jumpTo(\'' + x[3] + '\')"><span class="ic">' + x[0] +
+    '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('');
+  $('quick').classList.add('on');
+}
+function closeQuick(){ $('quick').classList.remove('on'); }
+function renderToday(){
+  const box = $('todayStrip'); if(!box) return;
+  const fab = $('fab'); if(fab) fab.style.display = can('write') ? '' : 'none';
+  const c = calc(), t = today();
+  const rec = S.records.find(r => r.date === t);
+  indexTicks();
+  const D = dailyItems(c), done = D.filter(it => it[0] === 'record' ? !!rec : (tickOf('daily', t, it[0]) || {}).done).length;
+  const due = num(($('t-health') && document.querySelector('.sb-tasks') || {dataset:{}}).textContent);
+  const B = (cls, v, k, go) => '<button class="' + cls + '" onclick="jumpTo(\'' + go + '\')"><span class="v">' + v + '</span><span class="k">' + k + '</span></button>';
+  box.innerHTML = '<div class="today">' +
+    B(rec ? 'good' : 'warn', rec ? num(rec.eggs) : '—', rec ? 'eggs today' : 'record eggs', 'rec:today') +
+    B(done === D.length ? 'good' : done ? 'warn' : '', done + '/' + D.length, 'jobs done', 'tasks') +
+    B(due ? 'bad' : 'good', due || '✓', due ? 'overdue' : 'nothing due', 'tasks') +
+    B(c.cover <= c.lead ? 'bad' : c.cover <= c.lead + 5 ? 'warn' : 'good', Math.floor(c.cover), 'days of feed', 'rec:feed') +
+    '</div>' + winsLine();
+}
+/* small wins — the things going right, so the team sees progress every time they open the app */
+function winsLine(){
+  const have = {}; S.records.forEach(r => { if(r.date) have[r.date] = r; });
+  let streak = 0, d = today(); if(!have[d]) d = addD(d, -1);
+  while(have[d] && streak < 400){ streak++; d = addD(d, -1); }
+  const ym = today().slice(0, 7), mon = S.records.filter(r => String(r.date).slice(0, 7) === ym && num(r.eggs) > 0);
+  const best = mon.slice().sort((a, b) => num(b.eggs) - num(a.eggs))[0];
+  const W = [];
+  if(streak >= 2) W.push('<span>🔥 <b>' + streak + ' days</b> of egg records in a row</span>');
+  if(best) W.push('<span>🏆 Best day this month <b>' + num(best.eggs) + ' eggs</b> · ' + fmtD(best.date) + '</span>');
+  batches().forEach(b => { const ss = wSessions(b.id), s = ss[0], p = ss[1];
+    if(s && p && s.avg > p.avg) W.push('<span>⚖️ ' + esc(b.name) + ' <b>' + gKg(s.avg - p.avg) + '</b> since ' + fmtD(p.date) + '</span>');
+    else if(s && s.tier === 'on') W.push('<span>🎯 ' + esc(b.name) + ' on target weight</span>');
+    if(s && s.even >= 85) W.push('<span>✨ ' + esc(b.name) + ' <b>' + s.even.toFixed(0) + '% even</b></span>'); });
+  return W.length ? '<div class="wins">' + W.slice(0, 4).join('') + '</div>' : '';
+}
+
+/* ---------- the app's own dialog — replaces the browser's confirm / prompt / alert ----------
+   ask({ title, text, fields:[{label, value, placeholder, type}], ok, cancel:false, danger })
+   → resolves to true (confirm), an array of values (fields), or null (cancelled) */
+let ASK_RES = null;
+function ask(o){
+  return new Promise(res => {
+    ASK_RES = res;
+    $('askTitle').textContent = o.title || '';
+    $('askText').textContent = o.text || '';
+    $('askText').style.display = o.text ? '' : 'none';
+    $('askFields').innerHTML = (o.fields || []).map((f, i) => '<div class="field"><label>' + esc(f.label || '') + '</label>' +
+      '<input id="askIn' + i + '" type="' + (f.type || 'text') + '"' + (f.type === 'number' ? ' inputmode="numeric"' : '') +
+      ' value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' + (f.readonly ? ' readonly' : '') + '></div>').join('');
+    $('askOk').textContent = o.ok || 'OK';
+    $('askOk').className = 'btn' + (o.danger ? ' red' : '');
+    $('askCancel').style.display = o.cancel === false ? 'none' : '';
+    $('ask').classList.add('on');
+    ASK_FIELDS = (o.fields || []).length;
+    setTimeout(() => { const f = $('askIn0'); if(f){ f.focus(); if(o.fields[0].readonly) f.select(); } else $('askOk').focus(); }, 60);
+  });
+}
+let ASK_FIELDS = 0;
+function askDone(ok){
+  if(!$('ask').classList.contains('on')) return;
+  const vals = ok ? (ASK_FIELDS ? Array.from({ length:ASK_FIELDS }, (_, i) => $('askIn' + i).value) : true) : null;
+  $('ask').classList.remove('on');
+  const r = ASK_RES; ASK_RES = null; if(r) r(vals);
+}
+document.addEventListener('keydown', e => { if($('ask').classList.contains('on') && e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); askDone(true); } });
+async function askText(title, text, placeholder, value){
+  const v = await ask({ title, text, fields:[{ label:'', value, placeholder }], ok:'Save' });
+  return v ? v[0] : null;
+}
+
+/* =====================================================================
+   BANKING — the weekly deposit and every receipt, with photos
+   Photos are shrunk on the phone, then kept in the farm's private Drive folder.
+   ===================================================================== */
+let PHOTO = { dep:null, rcp:null }, RCP_F = 'waiting';
+const FILECACHE = {};
+function bankState(){ return versions(S.banking); }
+function receiptBtn(expId){
+  const r = bankState().cur.find(x => x.expense_id === expId && x.file_id);
+  return r ? '<button class="edb" style="margin-right:4px" onclick="viewFile(\'' + esc(r.file_id) + '\')">📎</button>' : '';
+}
+function shrinkPhoto(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.round(img.width * k), h = Math.round(img.height * k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      const d = cv.toDataURL('image/jpeg', 0.72); URL.revokeObjectURL(url);
+      res({ name:(file.name || 'photo').replace(/\.\w+$/, '') + '.jpg', mime:'image/jpeg', data:d.split(',')[1], preview:d });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That photo could not be read — try taking it again')); };
+    img.src = url;
+  });
+}
+function fileB64(file){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('Could not read the file')); r.readAsDataURL(file); });
+}
+async function pickPhoto(which, input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const pre = which === 'dep' ? 'd' : 'c';
+  try{
+    if(f.type === 'application/pdf'){
+      if(f.size > 4e6) return toast('That PDF is too big — under 4 MB please');
+      PHOTO[which] = { name:f.name, mime:'application/pdf', data:await fileB64(f), preview:'' };
+    } else PHOTO[which] = await shrinkPhoto(f);
+    $(pre + 'PhotoTxt').textContent = '✓ ' + (PHOTO[which].mime === 'application/pdf' ? f.name : 'Photo ready') + ' — tap to change';
+    $(pre + 'Prev').innerHTML = PHOTO[which].preview ? '<img src="' + PHOTO[which].preview + '" alt="">' : '';
+  }catch(e){ toast(e.message); }
+}
+function clearPhoto(which){
+  const pre = which === 'dep' ? 'd' : 'c'; PHOTO[which] = null;
+  if($(pre + 'Photo')) $(pre + 'Photo').value = '';
+  if($(pre + 'PhotoTxt')) $(pre + 'PhotoTxt').textContent = '📷 Take or choose a photo';
+  if($(pre + 'Prev')) $(pre + 'Prev').innerHTML = '';
+}
+async function uploadPhoto(which, btn){
+  const ph = PHOTO[which]; if(!ph) return {};
+  if(!navigator.onLine) throw new Error('The photo needs signal. Save it when you have signal, or save without the photo.');
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Sending the photo…';
+  try{ const j = await api('upload', { name:ph.name, mime:ph.mime, data:ph.data });
+       if(ph.preview) FILECACHE[j.file_id] = ph.preview;
+       return { file_id:j.file_id, file_name:j.file_name }; }
+  finally{ btn.disabled = false; btn.textContent = old; }
+}
+async function saveDeposit(){
+  if(!can('write')) return toast('Only the farm team records deposits');
+  const amount = num($('dAmt').value); if(!(amount > 0)) return toast('How much was deposited?');
+  const date = $('dDate').value || today();
+  if(date > today()) return toast('That date is in the future');
+  let file = {};
+  try{ file = await uploadPhoto('dep', $('dSave')); }catch(e){ return toast(e.message); }
+  queue('banking', { rid:uid('bk'), id:uid('dep'), kind:'deposit', date, amount, method:$('dMethod').value, reference:$('dRef').value.trim(),
+    category:'', note:$('dNote').value.trim(), ...file, status:'recorded', expense_id:'', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  ['dAmt','dRef','dNote'].forEach(i => $(i).value = ''); clearPhoto('dep');
+  toast('Deposit of ' + R2(amount) + ' recorded');
+}
+const CAP_CATS = ['housing','livestock','setup'];
+async function saveReceipt(){
+  if(!can('write')) return toast('Only the farm team posts receipts');
+  const amount = num($('cAmt').value); if(!(amount > 0)) return toast('The amount on the receipt');
+  const what = $('cWhat').value.trim(); if(what.length < 2) return toast('What was it for?');
+  if(!PHOTO.rcp && !await ask({ title:'No photo?', text:'A receipt is stronger with a photo. Post it without one?', ok:'Post without photo' })) return;
+  let file = {};
+  try{ file = await uploadPhoto('rcp', $('cSave')); }catch(e){ return toast(e.message); }
+  const date = $('cDate').value || today(), sup = $('cSup').value.trim(), cat = $('cCat').value, me = (S.auth.me&&S.auth.me.name)||'me';
+  let status = 'waiting', expense_id = '';
+  if(can('money') && $('cLedger').checked){
+    expense_id = uid('x'); status = 'booked';
+    queue('expenses', { id:expense_id, date, kind: CAP_CATS.indexOf(cat) >= 0 ? 'capital' : 'operating', category:cat, description:what,
+      supplier:sup, invoice:'', amount, vat:0, paid:'cash', by:me, ts:Date.now() });
+  }
+  queue('banking', { rid:uid('bk'), id:uid('rc'), kind:'receipt', date, amount, method:sup, reference:'', category:cat, note:what,
+    ...file, status, expense_id, by:me, ts:Date.now() });
+  ['cAmt','cWhat','cSup'].forEach(i => $(i).value = ''); clearPhoto('rcp');
+  toast(status === 'booked' ? 'Receipt posted and in the ledger' : 'Receipt posted — a manager puts it in the ledger');
+}
+function bookReceipt(id){
+  if(!can('money')) return toast('Only the CEO or a manager writes to the ledger');
+  const x = bankState().cur.find(r => r.id === id); if(!x) return;
+  const eid = uid('x');
+  queue('expenses', { id:eid, date:x.date, kind: CAP_CATS.indexOf(x.category) >= 0 ? 'capital' : 'operating', category:x.category || 'other',
+    description:x.note, supplier:x.method, invoice:x.reference, amount:x.amount, vat:0, paid:'cash', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  queue('banking', { ...x, rid:uid('bk'), status:'booked', expense_id:eid, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  toast('In the ledger');
+}
+async function fileReceipt(id){
+  if(!can('money')) return;
+  const x = bankState().cur.find(r => r.id === id); if(!x) return;
+  const why = await askText('Keep it out of the ledger?', 'For example, it is already in the ledger, or it was paid personally.', 'Why?');
+  if(why === null || why.trim().length < 3) return;
+  queue('banking', { ...x, rid:uid('bk'), status:'filed', note:x.note + ' — not in ledger: ' + why.trim(), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+}
+async function checkDeposit(id, status){
+  if(!can('recon')) return toast('The accountant, CEO or a manager checks deposits');
+  const x = bankState().cur.find(r => r.id === id); if(!x) return;
+  let note = x.note;
+  if(status === 'query'){
+    const q = await askText('Query this deposit', 'What does not match the bank statement?', 'e.g. statement shows R400'); if(q === null || q.trim().length < 3) return;
+    note = (x.note ? x.note + ' — ' : '') + 'QUERY: ' + q.trim();
+  }
+  queue('banking', { ...x, rid:uid('bk'), status, note, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  toast(status === 'checked' ? 'Marked as on the bank statement' : 'Query recorded');
+}
+async function fixBanking(id){
+  if(!can('admin')) return;
+  const x = bankState().cur.find(r => r.id === id); if(!x) return;
+  const v = await ask({ title:'Correct this ' + x.kind, text:'The old version stays in the history.', ok:'Save',
+    fields:[{ label:'Date', value:x.date, type:'date' }, { label:'Amount (R)', value:x.amount, type:'number' },
+            { label:x.kind === 'deposit' ? 'Reference' : 'What it was for', value:x.kind === 'deposit' ? x.reference : x.note },
+            { label:'Why the change', value:'', placeholder:'e.g. slip says R435' }] });
+  if(!v) return;
+  if(!(num(v[1]) > 0)) return toast('An amount is needed');
+  if(v[3].trim().length < 3) return toast('Say why it is changing');
+  const upd = x.kind === 'deposit' ? { reference:v[2].trim() } : { note:v[2].trim() };
+  queue('banking', { ...x, ...upd, rid:uid('bk'), date:v[0] || x.date, amount:num(v[1]), status: x.kind === 'deposit' ? 'recorded' : x.status,
+    note:(upd.note || x.note) + (x.kind === 'deposit' ? ' — corrected: ' + v[3].trim() : ''), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  toast('Corrected — history kept');
+}
+async function viewFile(id){
+  if(!id) return;
+  $('viewBody').innerHTML = '<p class="muted" style="padding:30px;text-align:center">Loading…</p>';
+  $('viewer').classList.add('on');
+  try{
+    let src = FILECACHE[id];
+    if(!src){ const j = await api('file', { id }); src = 'data:' + j.mime + ';base64,' + j.data; FILECACHE[id] = src; }
+    if(src.indexOf('data:application/pdf') === 0){
+      const bin = atob(src.split(',')[1]), arr = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([arr], { type:'application/pdf' }));
+      $('viewBody').innerHTML = '<p style="text-align:center;padding:20px"><a class="btn" href="' + url + '" target="_blank" rel="noopener">Open the PDF</a></p>';
+    } else $('viewBody').innerHTML = '<img src="' + src + '" alt="Receipt">';
+  }catch(e){ $('viewBody').innerHTML = '<p class="muted" style="padding:20px">' + esc(e.message) + '</p>'; }
+}
+function closeViewer(){ $('viewer').classList.remove('on'); }
+function nextDepositDay(){
+  for(let i = 0; i < 7; i++){ const d = addD(today(), i), wd = ((d2(d).getDay() + 6) % 7) + 1; if(wd === 5 || wd === 7) return d; }
+  return today();
+}
+function renderBank(){
+  if(!$('bankSum')) return;
+  const { cur } = bankState();
+  const deps = cur.filter(x => x.kind === 'deposit').sort((a,b) => String(b.date).localeCompare(String(a.date)) || b.ts - a.ts);
+  const rcps = cur.filter(x => x.kind === 'receipt').sort((a,b) => String(b.date).localeCompare(String(a.date)) || b.ts - a.ts);
+  const last = deps[0], t = today(), ym = t.slice(0,7);
+  const cashSince = S.sales.filter(x => (x.paid || 'cash') === 'cash' && (!last || x.date > last.date)).reduce((a,x) => a + num(x.amount), 0);
+  const monDep = deps.filter(x => x.date.slice(0,7) === ym).reduce((a,x) => a + x.amount, 0);
+  const monCash = S.sales.filter(x => (x.paid || 'cash') === 'cash' && String(x.date).slice(0,7) === ym).reduce((a,x) => a + num(x.amount), 0);
+  const nd = nextDepositDay(), overdue = last ? days(last.date, t) > 7 : true;
+  const waiting = rcps.filter(x => x.status === 'waiting').length, unchecked = deps.filter(x => x.status === 'recorded').length;
+  $('bankSum').innerHTML = '<h2 data-tip="deposit">Cash and the bank</h2><div class="bank-grid">' +
+    '<div><span class="k">Last deposit</span><b>' + (last ? R2(last.amount) : '—') + '</b><span class="s">' + (last ? fmtD(last.date) + ' · ' + esc(last.by === 'founding import' ? 'from the paper records' : last.by) : 'none recorded yet') + '</span></div>' +
+    '<div class="' + (cashSince > 1500 ? 'warn' : '') + '"><span class="k">Cash sales since</span><b>' + R2(cashSince) + '</b><span class="s">' + (cashSince > 1500 ? 'over the R1,500 limit — bank it' : 'to bank next') + '</span></div>' +
+    '<div class="' + (overdue ? 'warn' : '') + '"><span class="k">Next deposit day</span><b>' + (nd === t ? 'Today' : fmtD(nd)) + '</b><span class="s">Friday or Sunday</span></div>' +
+    '<div><span class="k">' + monthName(ym) + '</span><b>' + R2(monDep) + '</b><span class="s">banked · cash sales ' + R2(monCash) + '</span></div></div>';
+  if($('dDate') && !$('dDate').value) $('dDate').value = t;
+  if($('cDate') && !$('cDate').value) $('cDate').value = t;
+  if($('dHint')) $('dHint').innerHTML = cashSince > 0 ? '<button type="button" class="edb" style="margin-left:0" onclick="$(\'dAmt\').value=\'' + cashSince.toFixed(2) + '\'">Fill in the cash sales since the last deposit: ' + R2(cashSince) + '</button>' : '';
+  if($('supNames2')) $('supNames2').innerHTML = supState().cur.map(x => '<option value="' + esc(x.name) + '">').join('');
+  if($('cLedgerRow')) $('cLedgerRow').style.display = can('money') ? 'flex' : 'none';
+  document.querySelectorAll('.sb-bank').forEach(el => { const n = can('money') ? waiting : can('recon') ? unchecked : 0;
+    el.style.display = n ? 'inline-grid' : 'none'; el.textContent = n; });
+
+  const ST = { recorded:['Recorded','y'], checked:['On the bank statement ✓','g'], query:['Queried','r'] };
+  $('depPill').textContent = deps.length + ' · ' + R(deps.reduce((a,x) => a + x.amount, 0));
+  $('depList').innerHTML = deps.length ? deps.map(x => {
+    const st = ST[x.status] || [x.status, ''];
+    return '<div class="rec bankrow"><span class="d">' + fmtD(x.date) + '</span><span class="m"><b>' + R2(x.amount) + '</b> · ' + esc(x.method) +
+      (x.reference ? ' · ref ' + esc(x.reference) : '') + (x.note ? '<br><span class="muted">' + esc(x.note) + '</span>' : '') +
+      '<br><span class="muted">' + esc(x.by === 'founding import' ? 'from the paper records' : x.by) + '</span> <span class="pill ' + st[1] + '">' + st[0] + '</span>' +
+      '<span class="acts">' + (x.file_id ? '<button class="edb" onclick="viewFile(\'' + esc(x.file_id) + '\')">📎 Slip</button>' : '') +
+      (can('recon') && x.status !== 'checked' ? '<button class="edb" onclick="checkDeposit(\'' + esc(x.id) + '\',\'checked\')">✓ On statement</button>' : '') +
+      (can('recon') && x.status === 'recorded' ? '<button class="edb" onclick="checkDeposit(\'' + esc(x.id) + '\',\'query\')">Query</button>' : '') +
+      (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Fix</button>' : '') + '</span></span></div>';
+  }).join('') : '<p class="muted">No deposits recorded yet. The first one goes in on Friday or Sunday.</p>';
+
+  const RS = { waiting:['Waiting for the ledger','y'], booked:['In the ledger','g'], filed:['Not for the ledger',''] };
+  const list = rcps.filter(x => RCP_F === 'all' || (RCP_F === 'waiting' ? x.status === 'waiting' : x.status !== 'waiting'));
+  $('rcpPill').textContent = rcps.length + (waiting ? ' · ' + waiting + ' waiting' : '');
+  $('rcpList').innerHTML = list.length ? list.map(x => {
+    const st = RS[x.status] || [x.status, ''];
+    return '<div class="rec bankrow"><span class="d">' + fmtD(x.date) + '</span><span class="m"><b>' + R2(x.amount) + '</b> · ' + esc(x.note) +
+      (x.method ? ' · ' + esc(x.method) : '') + '<br><span class="muted">' + esc(x.category) + ' · posted by ' + esc(x.by) + '</span> <span class="pill ' + st[1] + '">' + st[0] + '</span>' +
+      '<span class="acts">' + (x.file_id ? '<button class="edb" onclick="viewFile(\'' + esc(x.file_id) + '\')">📎 Receipt</button>' : '') +
+      (can('money') && x.status === 'waiting' ? '<button class="edb" onclick="bookReceipt(\'' + esc(x.id) + '\')">➕ To ledger</button><button class="edb" onclick="fileReceipt(\'' + esc(x.id) + '\')">Not needed</button>' : '') +
+      (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Fix</button>' : '') + '</span></span></div>';
+  }).join('') : '<p class="muted">' + (RCP_F === 'waiting' ? 'Nothing waiting. Receipts posted by the team appear here until they are in the ledger.' : 'No receipts yet.') + '</p>';
+}
+document.querySelectorAll('#rcpFilter button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#rcpFilter button').forEach(x => x.classList.remove('on')); b.classList.add('on'); RCP_F = b.dataset.f; renderBank();
+});
+/* =====================================================================
+   RESEARCH — ask, check symptoms, calculate, track prices, share notes
+   ===================================================================== */
+let DX_SEL = {};
+function resState(){ return versions(S.research); }
+function farmContext(){
+  const c = calc();
+  const b = c.perBatch.map(x => x.name + ': ' + num(x.count) + ' Hy-Line Brown hens, ' + (x.onFarm ? 'week ' + x.age.toFixed(1) + ' of age, Hy-Line standard lay ' + x.rate.toFixed(0) + '%' : 'arriving ' + x.arrived)).join('; ');
+  return 'Birds on the farm ' + c.birds + '. ' + b + '. Last 7 days average ' + c.avg7.toFixed(1) + ' eggs a day (' + c.layPct.toFixed(0) + '% lay). ' +
+    'Feed ' + stN('grams_per_bird') + ' g a bird a day, ' + stN('bag_kg') + ' kg bag at R' + stN('bag_price') + ', ' + Math.floor(c.cover) + ' days of feed left. ' +
+    'Selling at R' + stN('tray_price') + ' a tray of ' + stN('tray_size') + ' and R' + stN('single_price') + ' a loose egg. Unsold eggs ' + c.stock + '. ' +
+    'House 10 m × 4.3 m, three-tier A-frame cages, cup drinkers. Location Lawley, Johannesburg. Today ' + today() + '.';
+}
+function mdLite(t){
+  const lines = esc(t).split('\n'); let out = '', list = '';
+  const inline = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+                       .replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const close = () => { if(list){ out += '</' + list + '>'; list = ''; } };
+  lines.forEach(l => {
+    const ul = l.match(/^\s*[-*•]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/), h = l.match(/^#{1,4}\s+(.*)/);
+    if(ul){ if(list !== 'ul'){ close(); out += '<ul>'; list = 'ul'; } out += '<li>' + inline(ul[1]) + '</li>'; }
+    else if(ol){ if(list !== 'ol'){ close(); out += '<ol>'; list = 'ol'; } out += '<li>' + inline(ol[1]) + '</li>'; }
+    else { close(); if(h) out += '<h4>' + inline(h[1]) + '</h4>'; else if(l.trim()) out += '<p>' + inline(l) + '</p>'; }
+  });
+  close(); return out;
+}
+function lookupLinks(q){
+  const enc = encodeURIComponent(q);
+  return '<div class="lookup">' + (window.RESEARCH_LINKS || []).map(([ic, name, url]) =>
+    '<a href="' + url + enc + '" target="_blank" rel="noopener"><span>' + ic + '</span>' + name + '</a>').join('') + '</div>';
+}
+function kbMatches(q){
+  if(!kbReady()) return [];
+  const words = q.toLowerCase().split(/\W+/).filter(w => w.length > 3);
+  return window.KB.map(a => { const txt = kbSearchText(a); return [a, words.filter(w => txt.indexOf(w) >= 0).length]; })
+    .filter(x => x[1] > 0).sort((a,b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+}
+function askChips(){
+  const c = calc(), young = c.perBatch.find(b => b.onFarm && b.age < 24);
+  const q = [
+    young ? 'Hy-Line Brown point of lay week ' + young.age.toFixed(0) + ' feed and light' : 'Keep Hy-Line Brown hens at peak lay longer',
+    'Price of a tray of 30 eggs Johannesburg',
+    'Find regular egg buyers near Lawley',
+    'Red mite in laying hens check and treat',
+    'Layer mash 50 kg price near Lawley'
+  ];
+  $('aChips').innerHTML = q.map(x => '<button type="button" onclick="$(\'aQ\').value=this.textContent;$(\'aQ\').focus()">' + esc(x) + '</button>').join('');
+}
+function askQuestion(){
+  const q = $('aQ').value.trim();
+  if(q.length < 3) return toast('Type what you are looking for first');
+  const kb = kbMatches(q);
+  const libHtml = kb.length ? '<h4>From our library</h4><ul>' + kb.map(a => '<li><a href="#" onclick="openKB(\'' + a.id + '\');return false">' + esc(a.title) + '</a> — ' + esc(a.summary) + '</li>').join('') + '</ul>'
+    : '<p class="muted">Nothing in our library matches yet — try the searches below, or the Symptoms tab if birds look unwell.</p>';
+  $('aOut').innerHTML = '<div class="card answer"><h2>' + esc(q) + '</h2>' + libHtml + '<h4>Look it up</h4>' + lookupLinks(q) +
+    '<p class="muted" style="margin-top:12px">Found something useful? Save it in Notes so the whole team can see it. A guide, not veterinary advice — your vet and the product label come first.</p></div>';
+}
+
+/* ---------- symptom checker ---------- */
+function renderDx(){
+  if(!window.DX) return;
+  $('dxSigns').innerHTML = window.DX.groups.map(([g, list]) => '<h3 class="tsub">' + esc(g) + '</h3><div class="signs">' +
+    list.map(([id, label]) => '<button type="button" class="sign' + (DX_SEL[id] ? ' on' : '') + '" onclick="dxToggle(\'' + id + '\')">' + esc(label) + '</button>').join('') + '</div>').join('');
+  const sel = Object.keys(DX_SEL).filter(k => DX_SEL[k]);
+  $('dxGo').hidden = !sel.length;
+  if(!sel.length){ $('dxOut').innerHTML = ''; return; }
+  const res = window.DX.causes.map(c => {
+    const m = c.sx.filter(x => sel.indexOf(x) >= 0).length;
+    return { c, m, score: m ? (m / c.sx.length) * 0.6 + (m / sel.length) * 0.4 : 0 };
+  }).filter(x => x.m).sort((a,b) => b.score - a.score || (a.c.urgency === 'state' ? -1 : 1)).slice(0, 6);
+  const U = { state:['Stop movement — call the state vet now','r'], vet:['Call your vet today','y'], farm:['Fix on the farm','g'] };
+  const alarm = res.some(x => x.c.urgency === 'state' && x.m >= 2);
+  $('dxOut').innerHTML = (alarm ? '<div class="alert red"><span class="ic">🚨</span><div><b>These signs can mean a controlled disease.</b> Stop all movement of birds, eggs, trays and people, and call the state vet: GDARDE <b>011 240 2500</b>. <a href="#" onclick="openKB(\'notifiable\');return false">What to do</a></div></div>' : '') +
+    '<div class="card"><h2>Most likely causes</h2>' + res.map(x => {
+      const u = U[x.c.urgency];
+      return '<div class="dx"><div class="dx-top"><b>' + esc(x.c.name) + '</b><span class="pill ' + u[1] + '">' + u[0] + '</span></div>' +
+        '<div class="dx-bar"><i style="width:' + Math.round(x.score * 100) + '%"></i></div>' +
+        '<div class="d">' + x.m + ' of its ' + x.c.sx.length + ' usual signs</div><p>' + esc(x.c.first) + '</p>' +
+        '<a href="#" onclick="openKB(\'' + x.c.kb + '\');return false">Read more</a> · <a href="#" onclick="dxAsk(\'' + x.c.id + '\');return false">Research it</a></div>';
+    }).join('') + '<p class="muted" style="margin-top:10px">A guide, not a diagnosis. Record sick and dead birds under Record → Health.</p></div>';
+}
+function dxToggle(id){ DX_SEL[id] = !DX_SEL[id]; renderDx(); }
+function dxClear(){ DX_SEL = {}; renderDx(); }
+function dxAsk(cid){
+  const c = window.DX.causes.find(x => x.id === cid);
+  const signs = window.DX.groups.flatMap(g => g[1]).filter(x => DX_SEL[x[0]]).map(x => x[1].toLowerCase());
+  $('aQ').value = c.name + ' laying hens ' + signs.slice(0, 3).join(' ');
+  document.querySelector('#resTabs button[data-x="ask"]').click();
+  askQuestion();
+}
+
+/* ---------- calculators ---------- */
+function cIn(id, label, val, step){ return '<div class="field"><label>' + label + '</label><input type="number" id="' + id + '" value="' + val + '" step="' + (step || 1) + '" inputmode="decimal" oninput="renderCalcs(true)"></div>'; }
+function cOut(rows){ return '<div class="lines calc-out">' + rows.map(r => '<div class="line"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('') + '</div>'; }
+function cv(id, d){ const e = $(id); return e ? num(e.value) : d; }
+function renderCalcs(keep){
+  const c = calc();
+  if(!keep){
+    $('calcFeed').innerHTML = '<h2>🌾 Feed order</h2><div class="f3">' + cIn('kfB','Birds',c.birds) + cIn('kfG','g a bird a day',stN('grams_per_bird')) + cIn('kfD','Days to cover',25) + '</div>' +
+      '<div class="f3">' + cIn('kfH','kg on hand',Math.round(c.onHand)) + cIn('kfK','Bag kg',stN('bag_kg')) + cIn('kfP','Bag price R',stN('bag_price')) + '</div><div id="kfO"></div>';
+    $('calcPrice').innerHTML = '<h2>💰 Price and margin</h2><div class="f3">' + cIn('kpE','Eggs sold a day',Math.round(c.avg7 || c.expectEggs)) +
+      cIn('kpF','Feed a month R',Math.round(c.feedMonth)) + cIn('kpO','Wages + other a month R',Math.round(c.fixedMonth)) + '</div>' +
+      '<div class="f2">' + cIn('kpM','Margin wanted %',20) + cIn('kpT','Our tray price R',stN('tray_price')) + '</div><div id="kpO2"></div>';
+    $('calcGrow').innerHTML = '<h2>🚜 Add more birds</h2><div class="f3">' + cIn('kgN','Extra birds',96) + cIn('kgB','Price a bird R',155) + cIn('kgC','Cage per 96 R',4700) + '</div>' +
+      '<div class="f3">' + cIn('kgL','Lay rate %',88) + cIn('kgT','Tray price R',stN('tray_price')) + cIn('kgX','Other set-up R',3000) + '</div><div id="kgO"></div>';
+    $('calcWater').innerHTML = '<h2>💧 Water on a hot day</h2><div class="f3">' + cIn('kwB','Birds',c.birds) + cIn('kwT','Hottest °C',30) + cIn('kwK','Tank litres',2400) + '</div><div id="kwO"></div>';
+  }
+  /* feed */
+  const need = cv('kfB')*cv('kfG')/1000*cv('kfD'), short = Math.max(0, need - cv('kfH')), bags = Math.ceil(short / (cv('kfK') || 50));
+  $('kfO').innerHTML = cOut([['Feed for ' + cv('kfD') + ' days', Math.round(need) + ' kg'], ['Already on hand', Math.round(cv('kfH')) + ' kg'],
+    ['Order', '<span class="big">' + bags + ' bags</span>'], ['Cost', R(bags * cv('kfP'))], ['Per day', (cv('kfB')*cv('kfG')/1000).toFixed(1) + ' kg · ' + R2(cv('kfB')*cv('kfG')/1000/(cv('kfK')||50)*cv('kfP'))]]);
+  /* price */
+  const eggsM = cv('kpE') * 30, costM = cv('kpF') + cv('kpO'), cpe = eggsM ? costM / eggsM : 0, tray = stN('tray_size') || 30;
+  const want = cpe * (1 + cv('kpM') / 100) * tray, ours = cv('kpT');
+  $('kpO2').innerHTML = cOut([['Cost of one egg', R2(cpe)], ['Break-even tray', R2(cpe * tray)], ['Tray for ' + cv('kpM') + '% margin', '<span class="big">' + R2(want) + '</span>'],
+    ['Our tray', R2(ours) + (ours < cpe * tray ? ' <span class="pill r">below cost</span>' : ours < want ? ' <span class="pill y">under target</span>' : ' <span class="pill g">covers it</span>')],
+    ['Profit a month at our price', R(eggsM / tray * ours - costM)]]);
+  /* growth */
+  const n = cv('kgN'), cages = Math.ceil(n / 96), capital = n * cv('kgB') + cages * cv('kgC') + cv('kgX');
+  const feedM = n * stN('grams_per_bird') / 1000 * 30 / (stN('bag_kg') || 50) * stN('bag_price');
+  const eggsD = n * cv('kgL') / 100, traysD = eggsD / tray, incomeM = traysD * 30 * cv('kgT'), netM = incomeM - feedM;
+  $('kgO').innerHTML = cOut([['Money needed', '<span class="big">' + R(capital) + '</span>'], ['Cages', cages + (cages === 1 ? ' cage' : ' cages')],
+    ['Extra eggs a day at peak', Math.round(eggsD) + ' (' + traysD.toFixed(1) + ' trays)'], ['Extra feed a month', R(feedM)],
+    ['Extra income a month', R(incomeM)], ['Extra profit a month (after feed)', R(netM)],
+    ['Pays back in', netM > 0 ? (capital / netM).toFixed(1) + ' months of full lay' : 'never at this price'],
+    ['Buyers needed at 2 trays a day', Math.ceil(traysD / 2)], ['Space', (288 - c.birdsAll) >= n ? 'fits in the current house' : 'more than the house holds (about 288) — new building']]);
+  /* water — Hy-Line: about 2 L water per kg feed at 21 °C, rising to about 8 at 38 °C */
+  const T = cv('kwT'), ratio = T <= 21 ? 2 : T >= 38 ? 8 : 2 + (T - 21) * 6 / 17;
+  const feedKg = cv('kwB') * (T >= 35 ? 102 : T >= 30 ? 108 : T >= 25 ? 114 : T >= 20 ? 120 : 132) / 1000, litres = feedKg * ratio;
+  $('kwO').innerHTML = cOut([['Feed eaten at ' + T + ' °C', feedKg.toFixed(1) + ' kg'], ['Water to plan for', '<span class="big">' + Math.round(litres) + ' L a day</span>'],
+    ['A full ' + cv('kwK') + ' L tank lasts', litres ? (cv('kwK') / litres).toFixed(1) + ' days' : '—']]) +
+    '<p class="muted" style="margin:6px 0 0">From Hy-Line\'s water-to-feed ratios — a planning figure. Your own water records are better once you have them.</p>';
+}
+
+/* ---------- market prices ---------- */
+function savePrice(){
+  if(!can('write')) return toast('Only the farm team records prices');
+  const pr = num($('mpPrice').value); if(!(pr > 0)) return toast('What was the price?');
+  const where = $('mpWhere').value.trim(); if(where.length < 2) return toast('Where did you see it?');
+  const [qty, what] = $('mpWhat').value.split('|');
+  queue('prices', { id:uid('mp'), date:$('mpDate').value || today(), place:where, what, qty:num(qty), price:pr, note:$('mpNote').value.trim(),
+    by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  ['mpWhere','mpPrice','mpNote'].forEach(i => $(i).value = '');
+  toast('Price saved');
+}
+function renderPrices(){
+  if($('mpDate') && !$('mpDate').value) $('mpDate').value = today();
+  const P = [...S.prices].sort((a,b) => String(b.date).localeCompare(String(a.date)));
+  const ours = stN('tray_price') / (stN('tray_size') || 30);
+  const groups = {}; P.forEach(x => { (groups[x.what] = groups[x.what] || []).push(x); });
+  const keys = Object.keys(groups);
+  $('priceSum').innerHTML = '<h2>What eggs sell for out there</h2>' + (keys.length ? '<div class="tw"><table><thead><tr><th>What</th><th>Seen</th><th>Average</th><th>Per egg</th><th>Range</th></tr></thead><tbody>' +
+    keys.map(k => { const l = groups[k], avg = l.reduce((a,x)=>a+x.price,0)/l.length, pe = avg / (l[0].qty || 1);
+      return '<tr><td>' + esc(k) + '</td><td>' + l.length + '</td><td>' + R2(avg) + '</td><td><b>' + R2(pe) + '</b></td><td>' +
+        R2(Math.min.apply(null, l.map(x=>x.price))) + '–' + R2(Math.max.apply(null, l.map(x=>x.price))) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>' : '<p class="muted">No prices yet. Record what you see in shops and spazas this week.</p>') +
+    '<p style="font-size:14px;margin:10px 0 0">We sell a tray at <b>' + R2(stN('tray_price')) + '</b> — <b>' + R2(ours) + '</b> an egg.' +
+    (P.length ? ' The average seen is <b>' + R2(P.reduce((a,x)=>a + x.price / (x.qty||1),0)/P.length) + '</b> an egg.' : '') + '</p>';
+  $('mpPill').textContent = P.length;
+  $('mpList').innerHTML = P.length ? P.map(x => '<div class="rec"><span class="d">' + fmtD(x.date) + '</span><span class="m"><b>' + esc(x.place) + '</b> · ' +
+    esc(x.what) + ' · <b>' + R2(x.price) + '</b> <span class="muted">(' + R2(x.price / (x.qty||1)) + '/egg)</span>' + (x.note ? '<br><span class="muted">' + esc(x.note) + '</span>' : '') +
+    '</span>' + edBtn('prices', x) + '</div>').join('') : '<p class="muted">Nothing yet.</p>';
+}
+
+/* ---------- shared research notes ---------- */
+function saveNote(){
+  if(!can('write')) return toast('Only the farm team adds notes');
+  const title = $('nTitle').value.trim(); if(title.length < 2) return toast('Give the note a title');
+  queue('research', { rid:uid('rn'), id:uid('n'), kind:'note', title, body:$('nBody').value.trim(), link:$('nLink').value.trim(),
+    tags:$('nTags').value.trim(), file_id:'', status:'open', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+  ['nTitle','nBody','nLink','nTags'].forEach(i => $(i).value = '');
+  toast('Note saved for the team');
+}
+function noteSet(id, patch){
+  const x = resState().cur.find(r => r.id === id); if(!x) return;
+  queue('research', { ...x, ...patch, rid:uid('rn'), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+}
+async function noteEdit(id){
+  const x = resState().cur.find(r => r.id === id); if(!x) return;
+  const v = await ask({ title:'Edit note', ok:'Save', fields:[{ label:'Title', value:x.title }, { label:'Details', value:x.body }, { label:'Link', value:x.link }, { label:'Tags', value:x.tags }] });
+  if(!v) return;
+  if(v[0].trim().length < 2) return toast('A title is needed');
+  noteSet(id, { title:v[0].trim(), body:v[1], link: v[2].trim(), tags:v[3].trim() });
+}
+function renderNotes(){
+  const q = ($('nQ').value || '').trim().toLowerCase();
+  const all = resState().cur.filter(x => x.status !== 'removed' && (!q || (x.title + ' ' + x.body + ' ' + x.tags).toLowerCase().indexOf(q) >= 0))
+    .sort((a,b) => (b.status === 'pinned') - (a.status === 'pinned') || b.ts - a.ts);
+  $('nPill').textContent = all.length;
+  const w = can('write') || myRole() === 'acct';
+  $('nList').innerHTML = all.length ? all.map(x => {
+    const mine = x.by === (S.auth.me && S.auth.me.name);
+    return '<details class="note' + (x.status === 'pinned' ? ' pinned' : '') + (x.status === 'done' ? ' donen' : '') + '"><summary>' +
+      (x.status === 'pinned' ? '📌 ' : '📝 ') + '<b>' + esc(x.title) + '</b><span class="muted"> · ' + esc(x.by) + ' · ' + fmtD(tsDate(x.ts)) +
+      (x.tags ? ' · ' + esc(x.tags) : '') + (x.status === 'done' ? ' · done' : '') + '</span></summary>' +
+      (x.body ? '<div class="md">' + mdLite(x.body) + '</div>' : '') +
+        (x.link ? '<p><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.link) + '</a></p>' : '') +
+      (w ? '<div class="acts">' + (x.status === 'pinned' ? '<button class="edb" onclick="noteSet(\'' + x.id + '\',{status:\'open\'})">Unpin</button>' : '<button class="edb" onclick="noteSet(\'' + x.id + '\',{status:\'pinned\'})">📌 Pin</button>') +
+        (x.status !== 'done' ? '<button class="edb" onclick="noteSet(\'' + x.id + '\',{status:\'done\'})">✓ Done</button>' : '') +
+        ((mine || can('admin')) ? '<button class="edb" onclick="noteEdit(\'' + x.id + '\')">✎ Edit</button><button class="edb" onclick="noteSet(\'' + x.id + '\',{status:\'removed\'})">Remove</button>' : '') + '</div>' : '') +
+      '</details>';
+  }).join('') : '<p class="muted">' + (q ? 'Nothing matches.' : 'No notes yet. Save ideas, suppliers and useful links here for the team.') + '</p>';
+}
+function renderResearch(){
+  if(!$('x-ask')) return;
+  $('askIntro').innerHTML = 'Type a question to search our own library and get one-tap searches of Google, SA sources, Hy-Line, the vet manual, research papers and videos.';
+  askChips(); renderDx(); renderCalcs(false); renderPrices(); renderNotes();
+}
+function renderResearchQuiet(){ if($('v-research') && $('v-research').classList.contains('on') ){ renderPrices(); renderNotes(); } }
+document.querySelectorAll('#resTabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#resTabs button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('.xsec').forEach(x => x.classList.remove('on')); $('x-' + b.dataset.x).classList.add('on');
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ---------- selling: who to call when eggs are piling up ---------- */
+function waLink(phone, text){
+  const d = String(phone || '').replace(/[^0-9]/g, ''); if(d.length < 9) return '';
+  return 'https://wa.me/' + d + '?text=' + encodeURIComponent(text);
+}
+function renderSelling(){
+  const c = calc();
+  if($('sellSales')) $('sellSales').innerHTML = whoToCall();
+  if($('sellHome')) $('sellHome').innerHTML = (c.stock >= 2 * (stN('tray_size') || 30) && can('write')) ? whoToCall() : '';
+}
+function whoToCall(){
+  const c = calc(), t = today();
+  const list = S.customers.filter(x => x.name && !/walk/i.test(x.name)).map(x => ({ ...x, ago: x.last ? days(x.last, t) : 999 }))
+    .sort((a,b) => (b.phone ? 1 : 0) - (a.phone ? 1 : 0) || b.ago - a.ago);
+  const traysLeft = Math.floor(c.stock / (stN('tray_size') || 30));
+  const msg = n => 'Hi ' + n.split(' ')[0] + ', Zondi Horizon Farms here. We have fresh eggs today — trays of ' + (stN('tray_size')||30) + ' at R' + stN('tray_price') + '. Would you like some?';
+  return '<div class="card"><h2>Who to call <span class="pill ' + (traysLeft >= 2 ? 'y' : 'g') + '">' + c.stock + ' eggs unsold</span></h2>' +
+    '<p class="muted" style="margin:-4px 0 8px">' + (traysLeft ? 'About ' + traysLeft + ' tray' + (traysLeft === 1 ? '' : 's') + ' to sell. ' : '') +
+    'Customers who have not bought for longest come first. Tap WhatsApp to send a ready-made message.</p>' +
+    (list.length ? list.slice(0, 8).map(x => '<div class="rec"><span class="m"><b>' + esc(x.name) + '</b><br><span class="muted">' +
+      (x.last ? 'last bought ' + (x.ago === 0 ? 'today' : x.ago + ' day' + (x.ago === 1 ? '' : 's') + ' ago') : 'no sales yet') + ' · ' + num(x.eggs) + ' eggs so far</span></span>' +
+      (x.phone ? '<a class="edb wa" href="' + waLink(x.phone, msg(x.name)) + '" target="_blank" rel="noopener">WhatsApp</a><a class="edb" href="tel:' + esc(x.phone) + '">Call</a>'
+               : (can('admin') ? '<button class="edb" onclick="openEditor(\'customers\',\'' + esc(x.name.replace(/\\/g,'').replace(/'/g, "\\'")) + '\')">+ phone</button>' : '<span class="muted" style="font-size:11px">no number</span>')) + '</div>').join('')
+      : '<p class="muted">No named customers yet. Every sale with a real name and number builds this list.</p>') + '</div>';
+}
+/* =====================================================================
+   CHARTS — eggs against the Hy-Line standard, and money in against money out.
+   Two series each: one legend, sparse labels, a hover/tap read-out, a table view.
+   ===================================================================== */
+function niceStep(max, ticks){
+  const raw = max / (ticks || 4), mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const n = raw / mag; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+}
+function barPath(x, y, w, h, r){
+  if(h <= 0) return '';
+  r = Math.min(r, w / 2, h);
+  return 'M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) +
+         'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z';
+}
+function stdEggsOn(d){
+  return batches().reduce((a, b) => String(b.arrived) <= d ? a + num(b.count) * layRate(batchAge(b, d)) / 100 : a, 0);
+}
+function renderEggChart(){
+  const box = $('eggChart'); if(!box) return;
+  const t = today(), N = 30, rec = {};
+  S.records.forEach(r => rec[r.date] = r);
+  const ds = Array.from({ length:N }, (_, i) => addD(t, i - N + 1));
+  const eggs = ds.map(d => rec[d] ? num(rec[d].eggs) : null), std = ds.map(stdEggsOn);
+  const have = eggs.filter(v => v != null).length;
+  const W = Math.max(280, box.clientWidth || 340), H = 180, L = 34, Rt = 10, T = 14, B = 24;
+  const max = Math.max(10, ...eggs.map(v => v || 0), ...std), step = niceStep(max, 4), top = Math.ceil(max / step) * step;
+  const pw = W - L - Rt, ph = H - T - B, band = pw / N, bw = Math.min(24, Math.max(3, band - 2));
+  const X = i => L + i * band + (band - bw) / 2, Y = v => T + ph - (v / top) * ph;
+  let g = '';
+  for(let v = 0; v <= top + 0.001; v += step) g += '<line x1="' + L + '" x2="' + (W - Rt) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="ch-grid"/>' +
+    '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" class="ch-ax" text-anchor="end">' + Math.round(v).toLocaleString('en-ZA') + '</text>';
+  const bars = eggs.map((v, i) => v == null ? '' : '<path class="ch-a" d="' + barPath(X(i), Y(v), bw, T + ph - Y(v), 4) + '"/>').join('');
+  const line = '<polyline class="ch-b-line" points="' + std.map((v, i) => (L + i * band + band / 2).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ') + '"/>';
+  const lastI = eggs.map((v, i) => v == null ? -1 : i).filter(i => i >= 0).pop();
+  const endLbl = lastI != null && lastI >= 0 ? '<text x="' + (X(lastI) + bw / 2) + '" y="' + (Y(eggs[lastI]) - 5) + '" class="ch-val" text-anchor="middle">' + eggs[lastI] + '</text>' : '';
+  const xl = [0, 14, N - 1].map(i => '<text x="' + (L + i * band + band / 2) + '" y="' + (H - 6) + '" class="ch-ax" text-anchor="' + (i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle') + '">' + fmtD(ds[i]) + '</text>').join('');
+  const hits = ds.map((d, i) => '<rect x="' + (L + i * band) + '" y="' + T + '" width="' + band + '" height="' + ph + '" fill="transparent" data-i="' + i + '"/>').join('');
+  const lay = c => { const b = calc().birds; return b ? ' · ' + Math.round(c / b * 100) + '% lay' : ''; };
+  box.innerHTML = '<div class="ch-legend"><span><i class="sw a"></i>Eggs collected</span><span><i class="sw b-line"></i>Hy-Line standard for our birds</span></div>' +
+    '<div class="ch-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="Eggs collected each day for the last 30 days, with the Hy-Line standard">' +
+    g + bars + line + endLbl + xl + '<line class="ch-cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" style="display:none"/>' + hits + '</svg><div class="ch-tip" hidden></div></div>' +
+    (have ? '' : '<p class="muted" style="margin:6px 0 0">Bars appear as days are recorded under Record → Today.</p>') +
+    '<details class="ch-table"><summary>Show as a table</summary><div class="tw"><table><thead><tr><th>Day</th><th>Eggs</th><th>Standard</th></tr></thead><tbody>' +
+    ds.slice().reverse().filter((d, i) => eggs[N - 1 - i] != null).slice(0, 30).map(d => { const i = ds.indexOf(d);
+      return '<tr><td>' + fmtD(d) + '</td><td>' + eggs[i] + '</td><td>' + Math.round(std[i]) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+  const svg = box.querySelector('svg'), tip = box.querySelector('.ch-tip'), cross = box.querySelector('.ch-cross');
+  const show = i => {
+    const cx = L + i * band + band / 2;
+    cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.style.display = '';
+    tip.hidden = false;
+    tip.innerHTML = '<b>' + fmtD(ds[i]) + '</b><br>' + (eggs[i] == null ? 'not recorded' : eggs[i] + ' eggs' + lay(eggs[i])) + '<br><span>Standard ' + Math.round(std[i]) + '</span>';
+    const px = cx / W * svg.getBoundingClientRect().width;
+    tip.style.left = Math.min(Math.max(0, px - 70), svg.getBoundingClientRect().width - 140) + 'px';
+  };
+  svg.querySelectorAll('rect[data-i]').forEach(r => {
+    r.addEventListener('pointerenter', () => show(+r.dataset.i));
+    r.addEventListener('pointerdown', () => show(+r.dataset.i));
+  });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; cross.style.display = 'none'; });
+}
+function renderPLChart(){
+  const box = $('plChart'); if(!box) return;
+  const ms = months().slice(-6), data = ms.map(m => { const b = bookFor(m); return { m, a:b.cash, b:b.opex }; });
+  const W = Math.max(280, box.clientWidth || 340), H = 190, L = 46, Rt = 8, T = 16, B = 24;
+  const max = Math.max(100, ...data.map(d => Math.max(d.a, d.b))), step = niceStep(max, 4), top = Math.ceil(max / step) * step;
+  const pw = W - L - Rt, ph = H - T - B, band = pw / data.length, bw = Math.min(24, (band - 10) / 2);
+  const Y = v => T + ph - (v / top) * ph;
+  let g = '';
+  for(let v = 0; v <= top + 0.001; v += step) g += '<line x1="' + L + '" x2="' + (W - Rt) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="ch-grid"/>' +
+    '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" class="ch-ax" text-anchor="end">R' + (v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'k' : v) + '</text>';
+  const marks = data.map((d, i) => {
+    const cx = L + i * band + band / 2, xa = cx - bw - 1, xb = cx + 1;
+    return '<path class="ch-a" d="' + barPath(xa, Y(d.a), bw, T + ph - Y(d.a), 4) + '"/><path class="ch-b" d="' + barPath(xb, Y(d.b), bw, T + ph - Y(d.b), 4) + '"/>' +
+      '<text x="' + cx + '" y="' + (H - 6) + '" class="ch-ax" text-anchor="middle">' + monthName(d.m).slice(0,3) + '</text>' +
+      '<rect x="' + (L + i * band) + '" y="' + T + '" width="' + band + '" height="' + ph + '" fill="transparent" data-i="' + i + '"/>';
+  }).join('');
+  const last = data[data.length - 1], lc = L + (data.length - 1) * band + band / 2;
+  const lbl = last && last.a > 0 ? '<text x="' + (lc - bw / 2 - 1) + '" y="' + (Y(last.a) - 5) + '" class="ch-val" text-anchor="middle">' + R(last.a) + '</text>' : '';
+  box.innerHTML = '<div class="ch-legend"><span><i class="sw a"></i>Sales</span><span><i class="sw b"></i>Running costs</span></div>' +
+    '<div class="ch-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="Sales and running costs for the last six months">' +
+    g + marks + lbl + '</svg><div class="ch-tip" hidden></div></div>';
+  const svg = box.querySelector('svg'), tip = box.querySelector('.ch-tip');
+  svg.querySelectorAll('rect[data-i]').forEach(r => {
+    const f = () => { const d = data[+r.dataset.i], cx = (L + (+r.dataset.i) * band + band / 2) / W * svg.getBoundingClientRect().width;
+      tip.hidden = false; tip.innerHTML = '<b>' + monthName(d.m) + '</b><br>Sales ' + R2(d.a) + '<br>Running costs ' + R2(d.b) + '<br><span>' + (d.a - d.b >= 0 ? 'Ahead ' : 'Short ') + R2(Math.abs(d.a - d.b)) + '</span>';
+      tip.style.left = Math.min(Math.max(0, cx - 70), svg.getBoundingClientRect().width - 140) + 'px'; };
+    r.addEventListener('pointerenter', f); r.addEventListener('pointerdown', f);
+  });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+}
+let RESIZE_T = 0;
+window.addEventListener('resize', () => { clearTimeout(RESIZE_T); RESIZE_T = setTimeout(() => { try{ renderEggChart(); renderPLChart(); }catch(e){} }, 200); });
+function renderTodayDone(){
+  const box = $('todayDone'); if(!box) return;
+  const d = ($('tDate') && $('tDate').value) || today(), r = S.records.find(x => x.date === d);
+  box.innerHTML = r ? '<div class="alert green"><span class="ic">✅</span><div><b>' + (d === today() ? 'Today' : fmtD(d)) + ' is recorded:</b> ' + num(r.eggs) + ' eggs' +
+    (num(r.broken) ? ', ' + num(r.broken) + ' broken' : '') + (r.by ? ' — ' + esc(r.by) : '') + '. Saving again asks for a reason and keeps the old figure in the audit trail.' +
+    (canEdit('records', r) ? ' <a href="#" onclick="openEditor(\'records\',\'' + d + '\');return false">Fix it now</a>' : '') + '</div></div>' : '';
+}
+let LAST_Y = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY, f = $('fab'); if(!f) return;
+  if(y > LAST_Y + 8 && y > 120) f.classList.add('away'); else if(y < LAST_Y - 8 || y < 120) f.classList.remove('away');
+  LAST_Y = y;
+}, { passive:true });
 /* ---------- team ---------- */
 async function loadTeam(quiet){
   if(!isAdmin()) return;
@@ -3695,7 +5014,7 @@ async function approve(id, role){
   catch(e){ toast(e.message); }
 }
 async function decline(id){
-  if(!confirm('Remove this person\'s access?')) return;
+  if(!await ask({ title:'Remove this person\'s access?', text:'They are signed out at once and cannot sign in again until you let them back.', ok:'Remove access', danger:true })) return;
   try{ const j = await api('setstatus',{ id, status:'blocked' }); drawTeam(j.users,j.codes,j.myRole); toast('Access removed'); }
   catch(e){ toast(e.message); }
 }
@@ -3775,8 +5094,8 @@ function addBatch(){
               count:0, arrived:today(), ageAtArrival:18 });
   setBatches(list); save(); renderAll();
 }
-function removeBatch(i){
-  if(!confirm('Remove this batch?')) return;
+async function removeBatch(i){
+  if(!await ask({ title:'Remove this batch?', text:'The flock numbers, lay curve and feed plan recalculate without it.', ok:'Remove', danger:true })) return;
   const list = batches(); list.splice(i,1); setBatches(list); save(); renderAll(); syncNow(true);
 }
 function saveSettings(){
@@ -3854,7 +5173,7 @@ async function shareApp(){
 }
 async function copyLink(){
   try{ await navigator.clipboard.writeText(appLink()); toast('Link copied'); }
-  catch(e){ prompt('Copy this link:', appLink()); }
+  catch(e){ ask({ title:'Copy this link', text:'Press and hold to copy.', fields:[{ label:'', value:appLink(), readonly:true }], ok:'Done', cancel:false }); }
 }
 
 /* ---------- render + nav ---------- */
@@ -3872,12 +5191,13 @@ function applyRole(){
 }
 function renderAll(){
   const parts = [renderHome, renderLists, renderMoney, renderBooks, renderSetup, renderTasks,
-                 renderVisitors, renderBuyQuiet, renderAudit, renderKPIs, renderDays, applyRole, decorateTips];
+                 renderVisitors, renderBuyQuiet, renderAudit, renderKPIs, renderDays, renderToday, renderBank, renderResearchQuiet, renderSelling,
+                 renderEggChart, renderPLChart, renderTodayDone, applyRole, decorateTips];
   parts.forEach(fn => { try{ fn(); }catch(e){ console.error(fn.name, e); } });
 }
 
 /* ---------- navigation: bottom bar, sidebar and the More sheet ---------- */
-const MORE_VIEWS = ['buy','kb','help','team','setup'];
+const MORE_VIEWS = ['buy','research','kb','help','team','setup'];
 function go(v){
   if(v === 'more'){ openSheet(); return; }
   closeSheet();
@@ -3893,6 +5213,9 @@ function go(v){
   if(v==='help') renderHelp();
   if(v==='tasks') renderTasks();
   if(v==='buy') renderBuy();
+  if(v==='research') renderResearch();
+  const VT = { home:'Zondi Horizon Farms', rec:'Record', tasks:'Tasks', money:'Books', buy:'Buying', research:'Research', kb:'Knowledge', help:'Help', team:'Team', setup:'Setup' };
+  const h1 = document.querySelector('header .brand h1'); if(h1) h1.textContent = VT[v] || 'Zondi Horizon Farms';
   try{ history.replaceState(null,'','#'+v); }catch(e){}
   window.scrollTo({ top:0, behavior:'smooth' });
 }
@@ -3900,7 +5223,7 @@ function openSheet(){ $('sheet').classList.add('on'); }
 function closeSheet(){ $('sheet').classList.remove('on'); }
 document.querySelectorAll('#side button, nav#bottom button, #sheet button[data-v]')
   .forEach(b => b.onclick = () => go(b.dataset.v));
-document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeSheet(); hideTip(); closeEditor(); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeSheet(); hideTip(); closeEditor(); closeQuick(); closeViewer(); } });
 document.querySelectorAll('#bookTabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#bookTabs button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
@@ -3922,6 +5245,9 @@ fillCountries('gCC','27'); fillCountries('gCC2','27'); fillCountries('sCC','27')
 $('sAmt').addEventListener('input', function(){ this.dataset.touched = '1'; });
 $('wKg').addEventListener('input', weightPreview);
 $('wBatch').addEventListener('change', weightPreview);
+$('wDate').addEventListener('change', weightPreview);
+$('wTag').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('wKg').focus(); } });
+$('wKg').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); saveWeight(); } });
 $('hDays').addEventListener('input', healthPreview);
 
 /* ---------- boot ---------- */
@@ -3956,7 +5282,7 @@ boot();
   if(h && document.getElementById('v-' + h)) setTimeout(() => { try { go(h); } catch(e){} }, 0);
 })();
 setTimeout(() => { const sp=$('splash'); if(sp){ sp.classList.add('gone'); setTimeout(()=>sp.remove(),450); } }, 850);
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+if(false){
   navigator.serviceWorker.register('sw.js').then(reg => {
     reg.addEventListener('updatefound', () => {
       const sw = reg.installing;

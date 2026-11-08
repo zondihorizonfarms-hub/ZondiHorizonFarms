@@ -914,11 +914,109 @@ window.KB = [
 
 ];
 
+
+/* =====================================================================
+   SYMPTOM CHECKER — signs the team can see, and what usually causes them.
+   A guide for what to check and who to call. It does not diagnose.
+   urgency: state = stop movement and call the state vet now · vet = call
+   your vet today · farm = a management fix on the farm
+   ===================================================================== */
+window.DX = {
+  groups: [
+    ['Deaths & behaviour', [['deaths_sudden','Several birds died suddenly'],['deaths_slow','One or two birds dying over days'],
+      ['hunched','Hunched, fluffed up, sleepy birds'],['restless_night','Restless or noisy at night'],['cant_stand','Hen down in the cage, cannot stand'],
+      ['fat_dead','Heavy, fat hen found dead']]],
+    ['Head & breathing', [['gasping','Gasping, rattling or coughing'],['sneezing','Sneezing'],['swollen_head','Swollen face, eyes or head'],
+      ['blue_comb','Blue or dark comb and wattles'],['nasal','Smelly discharge from the nose'],['twisted_neck','Twisted neck, paralysis, wobbly legs'],
+      ['pale_comb','Pale, shrunken comb'],['scabs','Scabs on comb or wattles'],['panting','Panting, wings held out']]],
+    ['Feed, water & droppings', [['not_eating','Not eating'],['drinking_less','Drinking much less water'],['drinking_more','Drinking much more water'],
+      ['green_dropping','Bright green droppings'],['watery_dropping','Watery droppings'],['bloody_dropping','Blood in droppings'],
+      ['white_dropping','White, chalky droppings, pasted vents'],['worms_seen','Worms in droppings']]],
+    ['Eggs', [['lay_drop_sudden','Eggs dropped sharply in a day or two'],['lay_drop_slow','Eggs falling slowly over weeks'],
+      ['thin_shells','Thin, soft or no shells'],['wrinkled','Wrinkled or misshapen eggs'],['blood_spots','Blood spots in eggs'],
+      ['small_eggs','Small eggs'],['pale_yolk','Pale yolks']]],
+    ['Body & feathers', [['feather_loss','Feathers missing, bare patches'],['bleeding','Bleeding or pecking wounds'],['vent_red','Red tissue at the vent'],
+      ['mites_seen','Mites or lice seen'],['weight_loss','Birds losing weight, keel feels sharp']]]
+  ],
+  causes: [
+    { id:'hpai', name:'Avian influenza (bird flu)', urgency:'state', kb:'notifiable',
+      sx:['deaths_sudden','swollen_head','blue_comb','lay_drop_sudden','not_eating','hunched','green_dropping','drinking_less'],
+      first:'Stop all movement of birds, eggs, trays and people. Call the state vet (GDARDE 011 240 2500). Keep two fresh dead birds cool for testing. Do not sell eggs.' },
+    { id:'nd', name:'Newcastle disease', urgency:'state', kb:'notifiable',
+      sx:['deaths_sudden','gasping','twisted_neck','green_dropping','lay_drop_sudden','thin_shells','wrinkled'],
+      first:'Stop all movement and call the state vet. Check the date of the last Newcastle booster in Tasks → Health.' },
+    { id:'ib', name:'Infectious bronchitis', urgency:'vet', kb:'diseases', sx:['gasping','sneezing','lay_drop_sudden','thin_shells','wrinkled','white_dropping'],
+      first:'Call your vet for a diagnosis. Keep water and feed constant; note how many eggs are misshapen each day.' },
+    { id:'coryza', name:'Infectious coryza', urgency:'vet', kb:'diseases', sx:['swollen_head','nasal','sneezing','not_eating','lay_drop_slow'],
+      first:'Move sick birds to the sick cage. Call your vet — it can be treated, but mind the egg withdrawal period.' },
+    { id:'mg', name:'Mycoplasma (MG)', urgency:'vet', kb:'diseases', sx:['sneezing','nasal','gasping','lay_drop_slow','weight_loss'],
+      first:'Call your vet. Ask the pullet supplier whether the flock was tested MG-free.' },
+    { id:'pox', name:'Fowl pox', urgency:'vet', kb:'diseases', sx:['scabs','lay_drop_slow','not_eating'],
+      first:'Call your vet about vaccinating the rest of the flock. Control mosquitoes around the house.' },
+    { id:'eds', name:'Egg drop syndrome', urgency:'vet', kb:'egg-quality', sx:['thin_shells','wrinkled','lay_drop_sudden'],
+      first:'The birds usually look well. Ask your vet; check what the pullets were vaccinated with at rearing.' },
+    { id:'cocci', name:'Coccidiosis', urgency:'vet', kb:'diseases', sx:['bloody_dropping','hunched','weight_loss','deaths_slow'],
+      first:'Rare in cages but possible. Call your vet for treatment and its withdrawal period.' },
+    { id:'worms', name:'Worms', urgency:'vet', kb:'parasites', sx:['worms_seen','weight_loss','pale_comb','lay_drop_slow'],
+      first:'Take droppings to the vet for a test before treating. Note the egg withdrawal period of any dewormer.' },
+    { id:'redmite', name:'Red mite', urgency:'farm', kb:'parasites', sx:['restless_night','pale_comb','blood_spots','lay_drop_slow','mites_seen','deaths_slow'],
+      first:'Check cage joints at night with a torch and a white tissue. Treat the cages with a product registered for layers.' },
+    { id:'fowlmite', name:'Northern fowl mite or lice', urgency:'farm', kb:'parasites', sx:['mites_seen','feather_loss','restless_night'],
+      first:'Part the feathers under the wings and round the vent. Treat with a registered product; record the withdrawal days.' },
+    { id:'heat', name:'Heat stress', urgency:'farm', kb:'heat-stress', sx:['panting','drinking_more','watery_dropping','thin_shells','small_eggs','not_eating','deaths_sudden'],
+      first:'Cool water now, curtains fully open, feed in the cool hours, no handling. Electrolytes in the water.' },
+    { id:'water', name:'Water failure', urgency:'farm', kb:'water', sx:['drinking_less','lay_drop_sudden','not_eating','white_dropping'],
+      first:'Check every drinker and the tank right now — blocked lines stop lay within a day. Use the backup drums.' },
+    { id:'underfed', name:'Not enough feed or the wrong feed', urgency:'farm', kb:'feed', sx:['lay_drop_slow','small_eggs','weight_loss','pale_comb'],
+      first:'Weigh 10 birds. Check the ration is about 120 g a bird a day of layer feed and the troughs never run empty.' },
+    { id:'calcium', name:'Too little calcium', urgency:'farm', kb:'calcium', sx:['thin_shells','cant_stand','wrinkled'],
+      first:'Check the feed is a layer feed for their age. Offer coarse limestone or oyster grit in the afternoon.' },
+    { id:'light', name:'Lighting problem', urgency:'farm', kb:'lighting', sx:['lay_drop_slow','lay_drop_sudden'],
+      first:'Check the timer after power cuts, that every bulb works, and that the day is 16 hours.' },
+    { id:'mould', name:'Mouldy feed', urgency:'farm', kb:'feed', sx:['lay_drop_slow','pale_yolk','not_eating','deaths_slow'],
+      first:'Look and smell inside the bags and troughs. Throw out wet or mouldy feed; tell the supplier the batch number.' },
+    { id:'night', name:'Fright at night (rats, dogs, people)', urgency:'farm', kb:'rodents', sx:['restless_night','blood_spots','lay_drop_sudden'],
+      first:'Check for rats, dogs and anyone around the house at night. Fix gaps in the mesh.' },
+    { id:'prolapse', name:'Prolapse or vent pecking', urgency:'farm', kb:'diseases', sx:['vent_red','bleeding','deaths_slow'],
+      first:'Move the bird to the sick cage at once. Check light is not too bright and birds are not too heavy or young for lay.' },
+    { id:'pecking', name:'Feather pecking', urgency:'farm', kb:'diseases', sx:['feather_loss','bleeding'],
+      first:'Separate bleeding birds. Check light brightness, space, feed protein and boredom.' },
+    { id:'fatigue', name:'Cage layer fatigue', urgency:'farm', kb:'diseases', sx:['cant_stand','thin_shells'],
+      first:'Move her to a floor pen with feed and water. Check calcium and vitamin D in the feed.' },
+    { id:'fatty', name:'Fatty liver', urgency:'farm', kb:'diseases', sx:['fat_dead','pale_comb'],
+      first:'Check the feed is a layer ration and no scraps or maize are added.' },
+    { id:'age', name:'Age — the end of lay', urgency:'farm', kb:'lay-cycle', sx:['lay_drop_slow','thin_shells','pale_comb'],
+      first:'Compare the lay rate with the Hy-Line line for the batch age. Start the cull check and plan the replacement batch.' }
+  ]
+};
+
+/* where to look things up — opened in the browser with the question filled in */
+window.RESEARCH_LINKS = [
+  ['🌐','Google','https://www.google.com/search?q='],
+  ['🇿🇦','South African sources','https://www.google.com/search?q=site%3Asapoultry.co.za+OR+site%3Aarc.agric.za+OR+site%3Adalrrd.gov.za+OR+site%3Agov.za+'],
+  ['🐔','Hy-Line','https://www.google.com/search?q=site%3Ahyline.com+'],
+  ['🩺','Merck Vet Manual','https://www.google.com/search?q=site%3Amerckvetmanual.com+poultry+'],
+  ['🎓','Research papers','https://scholar.google.com/scholar?q='],
+  ['▶️','Videos','https://www.youtube.com/results?search_query=']
+];
+
 /* =====================================================================
    HELP — how to use the app. roles: only shown to those roles.
    go: "view" or "view:subtab" for the "Take me there" button.
    ===================================================================== */
 window.HELP = [
+{ id:'banking', icon:'🏦', title:'Recording a deposit or a receipt', tags:'deposit bank cash slip receipt photo friday sunday',
+  body:'<p><b>Books → Banking.</b> After banking the egg cash on Friday or Sunday, enter the date, the amount and the reference, and take a photo of the slip. ' +
+  'The screen shows the cash sales since the last deposit, so you know what to bank.</p><p>For anything bought, use <b>Post a receipt</b>: photo, amount, what it was for. ' +
+  'The CEO or a manager puts it in the ledger with one tap. The accountant ticks each deposit off against the bank statement.</p>', go:'money:bank' },
+{ id:'research', icon:'🔎', title:'Researching a problem or an idea', tags:'research search question symptoms calculator prices notes',
+  body:'<ul><li><b>Search</b> — type a question. You get our library\'s articles and one-tap searches of Google, SA sources, Hy-Line, the vet manual, research papers and videos.</li>' +
+  '<li><b>Symptoms</b> — tick what you see; it lists likely causes, how urgent, and what to do first.</li>' +
+  '<li><b>Calculators</b> — feed order, price and margin, adding birds, water on a hot day.</li>' +
+  '<li><b>Prices</b> — record egg prices you see in shops; it shows the average per egg against ours.</li>' +
+  '<li><b>Notes</b> — ideas, suppliers and links, shared with the team.</li></ul>', go:'research' },
+{ id:'sell', icon:'📞', title:'Eggs piling up? Who to call', tags:'sell customers call whatsapp unsold',
+  body:'<p>When two trays or more are unsold, Home and Record → Sales show <b>Who to call</b>: named customers, longest since they bought first, with a ready WhatsApp message. Add phone numbers in the customer book (✎ Fix) to make it work.</p>', go:'rec:sales' },
 { id:'where', icon:'🗺️', title:'Where to find everything', tags:'find where record history day one books every entry sales september',
   body:'<ul><li><b>Every entry since day one</b> — Books → <b>📜 Every entry</b>. Pick a month or one day (e.g. 1 September) and see every sale, egg count, payment, delivery, visitor and tick for that day. Search by customer, supplier or invoice.</li>' +
   '<li><b>Profit and loss by month</b> — Books → Profit &amp; loss.</li><li><b>Every rand out</b> — Books → Ledger.</li>' +
@@ -1006,3 +1104,4 @@ window.HELP = [
 ];
 
 })();
+
