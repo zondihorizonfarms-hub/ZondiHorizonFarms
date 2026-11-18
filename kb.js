@@ -100,7 +100,7 @@ window.KB = [
   body:
   '<p>Mistakes happen — 45 written as 54, a sale on the wrong day, an entry made twice. The rule is not "never make a mistake"; it is <b>never hide one</b>.</p>' +
   '<h3>How it works</h3>' +
-  ol(['Tap <b>✎ Fix</b> beside the entry.','Change what is wrong — or delete it — and choose the reason.',
+  ol(['Tap <b>✎ Edit</b> beside the entry.','Change what is wrong — or delete it — and choose the reason.',
       'The corrected version becomes the record. Every total, the customer book and the books update.',
       'The entry as it was goes into <b>Books → Audit trail</b>, untouched, with the reason, your name and the time.',
       'The accountant, CEO or a manager <b>accepts it as a genuine error</b> or <b>queries it</b>. Nobody reviews their own correction.']) +
@@ -1016,7 +1016,7 @@ window.HELP = [
   '<li><b>Prices</b> — record egg prices you see in shops; it shows the average per egg against ours.</li>' +
   '<li><b>Notes</b> — ideas, suppliers and links, shared with the team.</li></ul>', go:'research' },
 { id:'sell', icon:'📞', title:'Eggs piling up? Who to call', tags:'sell customers call whatsapp unsold',
-  body:'<p>When two trays or more are unsold, Home and Record → Sales show <b>Who to call</b>: named customers, longest since they bought first, with a ready WhatsApp message. Add phone numbers in the customer book (✎ Fix) to make it work.</p>', go:'rec:sales' },
+  body:'<p>When two trays or more are unsold, Home and Record → Sales show <b>Who to call</b>: named customers, longest since they bought first, with a ready WhatsApp message. Add phone numbers in the customer book (✎ Edit) to make it work.</p>', go:'rec:sales' },
 { id:'where', icon:'🗺️', title:'Where to find everything', tags:'find where record history day one books every entry sales september',
   body:'<ul><li><b>Every entry since day one</b> — Books → <b>📜 Every entry</b>. Pick a month or one day (e.g. 1 September) and see every sale, egg count, payment, delivery, visitor and tick for that day. Search by customer, supplier or invoice.</li>' +
   '<li><b>Profit and loss by month</b> — Books → Profit &amp; loss.</li><li><b>Every rand out</b> — Books → Ledger.</li>' +
@@ -1027,7 +1027,7 @@ window.HELP = [
   body:'<p>In Tasks → Health and Tasks → Equipment, tap a job and enter <b>the date it was really done</b> (and a note). It leaves the to-do list and moves to <b>Up to date</b>, ' +
   'showing how long it lasts and when it is next due. It comes back onto the to-do list a set number of days before it is due — the CEO or a manager can change that with <b>Change timing</b>.</p>', go:'tasks' },
 { id:'fix', icon:'✎', title:'Fixing or deleting an entry', tags:'edit correct delete mistake wrong fix change',
-  body:'<p>Tap <b>✎ Fix</b> beside any entry — daily records, sales, weights, health, feed, water, visitors, or the ledger (CEO and managers). ' +
+  body:'<p>Tap <b>✎ Edit</b> beside any entry — daily records, sales, weights, health, feed, water, visitors, or the ledger (CEO and managers). ' +
   'Change it or delete it, and give the reason. The old version is kept in <b>Books → Audit trail</b>, and the accountant or CEO accepts or queries it.</p>' +
   '<p>Operations can fix the daily count and their own entries. If the Fix button is missing, ask a manager.</p>', go:'rec:today' },
 { id:'audit', icon:'🔍', title:'Reviewing corrections', tags:'audit review accept query correction', roles:['ceo','manager','acct'],

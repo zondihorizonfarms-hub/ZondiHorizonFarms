@@ -394,14 +394,14 @@ table{min-width:0}
   padding:8px 12px calc(16px + env(safe-area-inset-bottom));animation:sheetUp .22s ease}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet-grip{width:42px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 12px}
-.sheet-card button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;
+#sheet .sheet-card > button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;
   border:none;padding:13px 10px;border-radius:13px;cursor:pointer;position:relative}
-.sheet-card button:active,.sheet-card button:hover{background:var(--accent-soft)}
-.sheet-card .ic{font-size:23px;width:32px;text-align:center;flex:none}
-.sheet-card .st{flex:1;min-width:0}
-.sheet-card b{display:block;font-size:15.5px}
-.sheet-card small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.35}
-.sheet-card .badge{position:static;flex:none}
+#sheet .sheet-card > button:active,#sheet .sheet-card > button:hover{background:var(--accent-soft)}
+#sheet .sheet-card > button .ic{font-size:23px;width:32px;text-align:center;flex:none}
+#sheet .sheet-card .st{flex:1;min-width:0}
+#sheet .sheet-card > button b{display:block;font-size:15.5px}
+#sheet .sheet-card > button small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.35}
+#sheet .sheet-card > button .badge{position:static;flex:none}
 nav#bottom .badge{top:3px}
 
 /* ---- tooltips ---- */
@@ -478,6 +478,16 @@ nav#bottom .badge{top:3px}
 .wins span{font-size:12.5px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink-2);animation:pop .35s ease both}
 .wins span:nth-child(2){animation-delay:.05s}.wins span:nth-child(3){animation-delay:.1s}.wins span:nth-child(4){animation-delay:.15s}
 .wins b{color:var(--ink)}
+.edtag{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:650;color:var(--ink-3);cursor:pointer;flex:none;margin-left:6px;white-space:nowrap}
+.syncbar .onl{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.syncbar .onl i{width:7px;height:7px;border-radius:99px;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.syncbar .onl:not([hidden]) + .syncb{margin-left:6px}
+.odot{position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:99px;background:var(--line);border:2px solid var(--card)}
+.odot.on{background:#22c55e}
+.cap-row{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;margin:4px 0;border-radius:10px;background:var(--bg);font-size:13.5px;overflow:hidden}
+.cap-row span,.cap-row b{position:relative;z-index:1}.cap-row i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft)}
+.cap-goal .line b,#capCard h2 .pill{white-space:nowrap}
+.cap-goal{margin-top:12px;padding:11px 12px;border-radius:14px;border:1.5px dashed var(--line)}
 /* ---- knowledge & help ---- */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chips button{border:1.5px solid var(--line);background:#fcfbf8;border-radius:99px;padding:6px 11px;
@@ -582,6 +592,179 @@ nav#bottom .badge{top:3px}
   nav#bottom button{padding:5px 2px 4px}
 }
 
+
+/* =====================================================================
+   3.8 APP SHELL — how phone apps people live in are laid out:
+   a light app bar with a large title that tucks away as you scroll,
+   a row of "story" rings for today, a feed you can keep scrolling,
+   a raised ＋ in the middle of the tab bar, and forms that slide up
+   from the bottom instead of sending you to another screen.
+   ===================================================================== */
+:root{
+  --bg:#f2f3ee; --card:#ffffff; --line:#e7e6dd; --r:20px;
+  --sh:0 1px 2px rgba(22,33,14,.05), 0 8px 24px rgba(22,33,14,.06);
+  --grad:linear-gradient(135deg,#ec9f53 0%,#d9783a 30%,#4f8a45 70%,#2f5c33 100%);
+  --grad-g:linear-gradient(145deg,#5a9a4e,#2f5c33);
+  --bar:rgba(250,250,246,.86);
+  --appbar-h:56px;
+}
+body{background:var(--bg);letter-spacing:-.005em}
+
+/* ---- app bar ---- */
+header.appbar{background:var(--bar);color:var(--ink);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid transparent;padding:calc(8px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));transition:border-color .2s}
+body.scrolled header.appbar{border-bottom-color:var(--line)}
+header.appbar .brand{gap:10px;min-height:40px}
+header.appbar .brand img{width:34px;height:34px;border-radius:11px;box-shadow:none;border:1px solid var(--line)}
+header.appbar .ttl{flex:1;min-width:0;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+body.scrolled header.appbar .ttl{opacity:1;transform:none}
+header.appbar .ttl h1{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.appbar .ttl small{color:var(--ink-3);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.appbar .hdr-r{display:none}
+.hbtn,.me{flex:none;width:38px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;
+  cursor:pointer;position:relative;font:inherit;color:var(--ink)}
+.hbtn .spin{font-size:18px;line-height:1;font-weight:700}
+.hbtn .sdot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:99px;background:#22c55e;border:2px solid var(--card)}
+.hbtn[data-s="pend"] .sdot{background:#f59e0b}.hbtn[data-s="off"] .sdot{background:#ef4444}
+.hbtn[data-s="pend"] .spin{animation:spin .9s linear infinite}
+.me{background:var(--grad-g);border:none;color:#fff;font-weight:750;font-size:13px}
+.me .badge{position:absolute;top:-4px;right:-4px}
+header.appbar .onl{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:99px;padding:6px 10px;font:600 12px/1 inherit;cursor:pointer;margin:0}
+header.appbar .onl i{width:7px;height:7px;border-radius:99px;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+
+/* the sync line only appears when something needs attention */
+.syncbar{background:var(--gold-soft);color:#7a570d;justify-content:center;font-weight:650;padding:7px 14px}
+.syncbar.ok{display:none}
+.syncbar.off{background:var(--red-soft);color:var(--red)}
+.syncbar .dot{background:currentColor}
+
+/* ---- large title ---- */
+.bigtitle{padding:4px 2px 12px}
+.bigtitle h1{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.bigtitle p{margin:4px 0 0;color:var(--ink-3);font-size:14px;font-weight:550}
+main{padding-top:10px}
+
+/* ---- cards: soft, borderless, sentence-case titles ---- */
+.card{border:none;border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h2{font-size:15.5px;text-transform:none;letter-spacing:-.01em;color:var(--ink);font-weight:750}
+.tile{border:none;border-radius:18px;box-shadow:var(--sh)}
+.tile .k{letter-spacing:.04em}
+.hero{border-radius:24px;background:linear-gradient(150deg,#4f8a45,#2f5c33 70%)}
+.hero h2{color:#d6e6c6}
+.alert{border-radius:16px;border:none}
+.btn{border-radius:14px;padding:13px;font-weight:700;transition:transform .12s, filter .12s}
+.btn:active{transform:scale(.97)}
+input,select,textarea{border-radius:13px;background:var(--bg);border-color:transparent}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--accent)}
+.segs.tabgrid button{border:none;box-shadow:var(--sh);background:var(--card)}
+.segs.tabgrid button.on{background:var(--accent);box-shadow:0 6px 16px rgba(47,92,51,.28)}
+.has-sub > .segs.tabgrid{position:sticky;top:calc(var(--appbar-h) + env(safe-area-inset-top));z-index:30;background:var(--bg);padding:8px 0 10px;margin:-8px 0 4px}
+
+/* ---- stories: today at a glance ---- */
+.stories{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px;margin:0 0 2px;scrollbar-width:none;scroll-padding-left:4px}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);scroll-snap-align:start}
+.story .ring{position:relative;width:66px;height:66px;border-radius:99px;padding:3px;background:var(--line)}
+.story.due .ring{background:var(--grad)}
+.story.late .ring{background:linear-gradient(135deg,#ef4444,#ec9f53)}
+.story .face{width:100%;height:100%;border-radius:99px;background:var(--card);border:3px solid var(--bg);display:grid;place-items:center;font-size:26px}
+.story .val{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:10.5px;font-weight:750;
+  padding:2px 7px;border-radius:99px;white-space:nowrap;border:2px solid var(--bg)}
+.story.done .val{background:var(--accent)}
+.story.due .val{background:#c76f1e}.story.late .val{background:var(--red)}
+.story small{font-size:11.5px;font-weight:600;color:var(--ink-2);max-width:72px;text-align:center;line-height:1.2}
+.story:active .ring{transform:scale(.94)}
+#todayStrip .today{display:none}
+
+/* ---- the farm feed ---- */
+.feedhead{display:flex;align-items:baseline;gap:10px;margin:18px 2px 10px;flex-wrap:wrap}
+.feedhead h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.feedhead span{font-size:13px;color:var(--ink-3)}
+.feed-day{position:sticky;top:calc(var(--appbar-h) + env(safe-area-inset-top));z-index:20;display:flex;justify-content:center;margin:6px 0 8px;pointer-events:none}
+.feed-day span{background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.post{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 14px 10px;margin-bottom:10px;animation:fade .25s ease both}
+.post-h{display:flex;align-items:center;gap:10px}
+.post-h .pav{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;color:#fff;font-weight:750;font-size:14px;flex:none}
+.post-h .who{flex:1;min-width:0;line-height:1.25}
+.post-h .who b{display:block;font-size:14.5px}
+.post-h .who span{font-size:12px;color:var(--ink-3)}
+.post-h .kind{flex:none;font-size:20px;width:36px;height:36px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.post-b{font-size:15px;line-height:1.5;margin:10px 0 6px;overflow-wrap:anywhere}
+.post-f{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.kudos{border:none;background:none;font:inherit;font-size:13px;font-weight:650;color:var(--ink-2);padding:6px 10px;border-radius:99px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.kudos.on{color:var(--accent);background:var(--accent-soft)}
+.kudos:active{transform:scale(.94)}
+.kudos .n{font-variant-numeric:tabular-nums}
+.post-f .grow{flex:1}
+.post-f a{font-size:13px;font-weight:650;color:var(--ink-3);text-decoration:none}
+.feed-more{display:block;width:100%;margin:6px 0 16px;border:none;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:13px;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
+.feed-end{text-align:center;color:var(--ink-3);font-size:13px;padding:10px 0 24px}
+
+/* ---- tab bar with a raised ＋ ---- */
+nav#bottom{background:var(--bar);border-top:1px solid var(--line);padding:2px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left))}
+nav#bottom button{font-size:10.5px;color:var(--ink-3);gap:1px;padding:7px 2px 6px}
+nav#bottom button .ic{width:50px;height:30px}
+nav#bottom button .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav#bottom button.on{color:var(--accent)}
+nav#bottom button.on .ic svg{stroke-width:2.4}
+nav#bottom button.create{padding:0}
+nav#bottom .plus{width:52px;height:52px;margin-top:-18px;border-radius:18px;background:var(--grad-g);color:#fff;font-size:28px;font-weight:400;display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(63,107,58,.38);transition:transform .15s}
+nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
+@media (max-width:1023px){ .fab{display:none!important} }
+
+/* ---- sheets ---- */
+.sheet-card{border-radius:26px 26px 0 0;max-height:92vh;overflow-y:auto}
+.fsheet{z-index:125}
+.fsheet .sheet-card{padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
+.fsheet .card{box-shadow:none;padding:0;margin:0;border-radius:0}
+.fsheet .card > h2:first-child{display:none}
+.profile{display:flex;align-items:center;gap:12px;padding:4px 10px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.profile .pav{width:52px;height:52px;border-radius:99px;background:var(--grad-g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.profile .pw{flex:1;min-width:0}
+.profile .pw b{display:block;font-size:17px}
+.profile .pw span{display:block;font-size:12.5px;color:var(--ink-3)}
+.sheet-foot{text-align:center;font-size:11.5px;color:var(--ink-3);padding:12px 0 2px}
+.modal-card{border-radius:24px 24px 0 0}
+
+/* ---- saved! ---- */
+#burst{position:fixed;inset:0;z-index:160;display:grid;place-items:center;pointer-events:none;opacity:0}
+#burst.on{animation:burst 1.1s ease forwards}
+#burst > div{background:rgba(31,23,11,.86);color:#fff;border-radius:24px;padding:18px 22px 14px;display:grid;justify-items:center;gap:6px;min-width:140px}
+#burst svg{width:56px;height:56px;fill:none;stroke:#7ee08a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#burst circle{stroke-dasharray:151;stroke-dashoffset:151;stroke:#7ee08a}
+#burst path{stroke-dasharray:40;stroke-dashoffset:40}
+#burst.on circle{animation:draw .45s ease forwards}
+#burst.on path{animation:draw .3s .3s ease forwards}
+#burst b{font-size:15px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes burst{0%{opacity:0;transform:scale(.9)}12%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+
+/* ---- pull to refresh ---- */
+#ptr{position:fixed;left:50%;top:calc(var(--appbar-h) + env(safe-area-inset-top) + 6px);z-index:45;width:36px;height:36px;margin-left:-18px;border-radius:99px;
+  background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;font-weight:800;color:var(--accent);transform:translateY(-60px);opacity:0;transition:opacity .15s}
+#ptr.go span{animation:spin .8s linear infinite;display:inline-block}
+
+.maker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.side-create{background:rgba(255,255,255,.16)!important;color:#fff!important;margin-bottom:10px}
+
+/* tablets & desktop */
+@media (min-width:700px){
+  .stories,.feedhead,#feed,.bigtitle{grid-column:1 / -1}
+  #feed{max-width:640px;width:100%;justify-self:center}
+}
+@media (min-width:1024px){
+  header.appbar{padding-left:24px;padding-right:24px}
+  header.appbar .ttl{opacity:1;transform:none}
+  header.appbar .brand img{display:none}
+  .has-sub > .segs.tabgrid{top:calc(var(--appbar-h) + 4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #burst.on{opacity:1}
+}
+
 @media print{
   #side,nav#bottom,.syncbar,header,.segs,.btn,.tip-pop{display:none !important}
   body{padding:0;background:#fff}
@@ -594,7 +777,7 @@ nav#bottom .badge{top:3px}
 
 
 
-<div id="splash"><img alt="Zondi Horizon Farms" src="data:image/jpeg;base64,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"><div class="ld"></div></div>
+<div id="splash"><img alt="Zondi Horizon Farms" src="data:image/jpeg;base64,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"><div class="ld"></div><div class="maker">A Zai Sphere app</div></div>
 
 <div id="gate">
  <div class="wrap">
@@ -678,25 +861,30 @@ nav#bottom .badge{top:3px}
  </div>
 </div>
 
-<header>
+<header class="appbar">
   <div class="brand">
     <img id="hdrLogo" alt="Zondi Horizon Farms">
-    <div>
+    <div class="ttl">
       <h1>Zondi Horizon Farms</h1>
       <small id="hdrSub">Lawley</small>
     </div>
     <div class="hdr-r"><b id="hdrDay">—</b><span id="hdrFlock">—</span></div>
+    <button id="onlineBtn" class="onl" hidden onclick="showOnline()"></button>
+    <button class="hbtn" id="syncBtn" onclick="syncNow()" aria-label="Sync now"><span class="sdot"></span><span class="spin">↻</span></button>
+    <button class="me" id="meBtn" onclick="openSheet()" aria-label="Your menu"><span id="meIni">·</span><span class="badge sb-team" style="display:none"></span></button>
   </div>
 </header>
 <div class="syncbar" id="syncbar">
   <span class="dot"></span><span id="syncMsg">Starting…</span>
-  <button onclick="syncNow()">Sync</button>
 </div>
+<div id="ptr" aria-hidden="true"><span>↓</span></div>
 
 <main>
+<div class="bigtitle" id="bigTitle"><h1 id="btH">Home</h1><p id="btSub"></p></div>
 
 <!-- ============ HOME ============ -->
 <section class="view on" id="v-home">
+  <div class="stories" id="stories" aria-label="Today at a glance"></div>
   <div id="todayStrip"></div>
   <div id="sellHome"></div>
   <div id="alerts"></div>
@@ -767,6 +955,9 @@ nav#bottom .badge{top:3px}
     <h2>What to do now</h2>
     <div id="actions"></div>
   </div>
+
+  <div class="feedhead span"><h2>Farm feed</h2><span>Everything the team records, as it happens</span></div>
+  <div id="feed" class="span"></div>
 </section>
 
 <!-- ============ RECORD ============ -->
@@ -785,7 +976,7 @@ nav#bottom .badge{top:3px}
     <div class="card">
       <h2>Daily production</h2>
       <div class="field"><label>Date</label><input type="date" id="tDate"></div>
-      <div class="field"><label>Eggs collected</label>
+      <div class="field"><label>Eggs collected <span style="text-transform:none;letter-spacing:0;font-weight:500">— all of them, broken ones included</span></label>
         <div class="stepper">
           <button onclick="bump('tEggs',-1)">−</button>
           <input type="number" id="tEggs" value="0" min="0" inputmode="numeric">
@@ -802,7 +993,7 @@ nav#bottom .badge{top:3px}
       <div class="sp"></div>
       <p class="muted center">Leave feed blank and it uses the burn rate (<span id="autoFeed">—</span> kg).</p>
     </div>
-    <div class="card"><h2>Recent days</h2><div id="listToday"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
+    <div class="card"><h2>Recent days</h2><div id="listToday"></div><a href="#" class="seeall" onclick="openDays('farm');return false">📜 See every entry since day one →</a></div>
   </div>
 
   <div class="rsec" id="r-sales">
@@ -845,7 +1036,7 @@ nav#bottom .badge{top:3px}
       <div class="sp"></div>
       <p class="muted center" id="saleHint">—</p>
     </div>
-    <div class="card"><h2>Recent sales</h2><div id="listSales"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
+    <div class="card"><h2>Recent sales</h2><div id="listSales"></div><a href="#" class="seeall" onclick="openDays('sale');return false">📜 See every entry since day one →</a></div>
     <div id="sellSales"></div>
     <div class="card"><h2>Customer book</h2><div id="custBox"></div></div>
   </div>
@@ -970,7 +1161,7 @@ nav#bottom .badge{top:3px}
       <p class="muted" style="margin:-4px 0 10px">Everything ever recorded at the farm — eggs, sales, money out, feed, water, health,
         weights, visitors, buying, checklists and corrections — newest first. Pick a month, or one day.</p>
       <div class="f2">
-        <div class="field"><label>Month</label><select id="dayMonth" onchange="$('dayDate').value='';renderDays()"></select></div>
+        <div class="field"><label>Month</label><select id="dayMonth" onchange="DAY_M=this.value;$('dayDate').value='';renderDays()"></select></div>
         <div class="field"><label>Or one day</label><input type="date" id="dayDate" onchange="renderDays()"></div>
       </div>
       <div class="field"><label>Search</label><input type="text" id="dayQ" placeholder="a customer, supplier, invoice, amount…" oninput="renderDays()"></div>
@@ -1072,17 +1263,21 @@ nav#bottom .badge{top:3px}
       </div>
       <div class="f2">
         <div class="field"><label data-tip="capital">Type</label>
-          <select id="xKind">
+          <select id="xKind" onchange="fillCats()">
             <option value="operating">Running cost</option>
-            <option value="capital">Capital (cages, build, birds)</option>
+            <option value="capital">Capital — the stand, build, cages, birds</option>
           </select></div>
-        <div class="field"><label>Category</label>
-          <select id="xCat">
-            <option>feed</option><option>payroll</option><option>water</option>
-            <option>health</option><option>transport</option><option>packaging</option>
-            <option>housing</option><option>livestock</option><option>equipment</option>
-            <option>setup</option><option>other</option>
+        <div class="field"><label>Category</label><select id="xCat"></select></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label>Paid from</label>
+          <select id="xFrom" onchange="$('xWhoRow').style.display = /partner|loan/.test(this.value) ? '' : 'none'">
+            <option value="company">Company bank account</option>
+            <option value="cash">Cash from egg sales</option>
+            <option value="partner">A partner's own money</option>
+            <option value="loan">Bridge / shareholder loan</option>
           </select></div>
+        <div class="field" id="xWhoRow" style="display:none"><label>Whose money?</label><input type="text" id="xWho" placeholder="e.g. Olwethu"></div>
       </div>
       <div class="field"><label>What it was for</label>
         <input type="text" id="xDesc" placeholder="e.g. 12 bags Rossgro lay mash"></div>
@@ -1093,6 +1288,8 @@ nav#bottom .badge{top:3px}
       </div>
       <button class="btn" onclick="saveExpense()">Save to the ledger</button>
     </div>
+
+    <div class="card span" id="capCard"><h2>Capital invested — everything the farm is built on <span class="pill b" id="capPill">—</span></h2><div id="capBox"></div></div>
 
     <div class="card">
       <h2>Money out <span class="pill" id="ledgerPill">—</span></h2>
@@ -1147,8 +1344,10 @@ nav#bottom .badge{top:3px}
       <div class="f2">
         <div class="field"><label>Where</label><input type="text" id="cSup" list="supNames2" placeholder="shop or supplier"><datalist id="supNames2"></datalist></div>
         <div class="field"><label>Kind</label><select id="cCat">
-          <option>feed</option><option>health</option><option>transport</option><option>packaging</option><option>water</option>
-          <option>equipment</option><option>housing</option><option>payroll</option><option>other</option></select></div>
+          <option value="feed">Feed</option><option value="health">Vet & health</option><option value="transport">Transport</option><option value="packaging">Trays & packaging</option>
+          <option value="water">Water</option><option value="electricity">Electricity</option><option value="repairs">Repairs & small tools</option><option value="payroll">Wages</option>
+          <option value="land">The stand (land) — capital</option><option value="structure">Building & structure — capital</option><option value="cages">Cages & equipment — capital</option>
+          <option value="livestock">Birds — capital</option><option value="utilities">Water & electrical install — capital</option><option value="other">Other</option></select></div>
       </div>
       <label class="money-only-row" id="cLedgerRow" style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:0 0 10px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600">
         <input type="checkbox" id="cLedger" checked style="width:auto"> Put it in the ledger now</label>
@@ -1526,7 +1725,10 @@ nav#bottom .badge{top:3px}
       <div class="field"><label>Weekly target (R)</label><input type="number" id="pTargetWk" inputmode="numeric"></div>
       <div class="field"><label data-tip="lead">Order feed at (days left)</label><input type="number" id="pLead" inputmode="numeric"></div>
     </div>
-    <div class="field"><label>Capital invested to date (R)</label><input type="number" id="pCapex" inputmode="decimal"></div>
+    <div class="field"><label>Is the farm VAT-registered?</label><select id="pVat"><option value="no">No — VAT is part of what we pay</option><option value="yes">Yes — we claim VAT back</option></select></div>
+    <div class="line" style="margin:2px 0 10px"><span>Capital invested <span class="muted">(from the ledger)</span></span><b id="pCapexView">—</b></div>
+    <p class="muted" style="margin:-6px 0 10px">Capital is never typed here. It is the total of the <b>capital</b> lines in Books → Ledger, so every rand has an invoice behind it and nothing is counted twice.
+      <a href="#" onclick="jumpTo('money:ledger');return false">Open the ledger</a></p>
     <button class="btn" onclick="saveSettings()">Save costs</button>
   </div>
 
@@ -1556,14 +1758,21 @@ nav#bottom .badge{top:3px}
     <button class="btn ghost sm" onclick="exportAll()">⬇ Full backup (JSON)</button>
     <p class="muted center" style="margin-top:10px" id="saveState">—</p>
   </div>
+  <div class="card adm" id="dateCheckCard"><h2>Dates check</h2><div id="dateCheck"></div></div>
+  <div class="card ceo-only" id="resetCard" style="border:1.5px solid #f0cfc7"><h2>Clear all records and start again</h2>
+    <p class="muted" style="margin:-4px 0 10px">Removes every egg record, sale, weight, health, feed, water, money-out, visitor and price line so the team can type
+      everything in from the paper book, from the very first day. <b>Nobody is removed</b> — the team, PINs, batches, Setup, buying list, suppliers and checklists stay.
+      Every line cleared is copied into Books → Audit first.</p>
+    <button class="btn red" onclick="resetFarm()">Clear all records and start again</button></div>
 </section>
 
 </main>
 
 <aside id="side" aria-label="Main menu">
   <div class="side-brand"><img id="sideLogo" alt=""><div><b>Zondi Horizon</b><small>Flock Tracker</small></div></div>
+  <button class="side-create" onclick="openQuick()"><span class="ic">＋</span>Record something</button>
   <button class="on" data-v="home"><span class="ic">📊</span>Home</button>
-  <button data-v="rec"><span class="ic">✍️</span>Record</button>
+  <button data-v="rec"><span class="ic">✍️</span>Records</button>
   <button data-v="tasks"><span class="ic">✅</span>Tasks<span class="badge sb-tasks" style="display:none"></span></button>
   <button data-v="money"><span class="ic">📘</span>Books</button>
   <button data-v="buy"><span class="ic">🛒</span>Buying</button>
@@ -1577,16 +1786,17 @@ nav#bottom .badge{top:3px}
 </aside>
 
 <nav id="bottom" aria-label="Main menu">
-  <button class="on" data-v="home"><span class="ic">📊</span>Home</button>
-  <button data-v="rec"><span class="ic">✍️</span>Record</button>
-  <button data-v="tasks"><span class="ic">✅</span>Tasks<span class="badge sb-tasks" style="display:none"></span></button>
-  <button data-v="money"><span class="ic">📘</span>Books</button>
-  <button data-v="more"><span class="ic">☰</span>More<span class="badge sb-team" style="display:none"></span></button>
+  <button class="on" data-v="home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
+  <button data-v="rec"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1zM8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M8.5 11h7M8.5 15h5"/></svg></span>Records</button>
+  <button data-v="create" class="create" aria-label="Record something"><span class="plus">＋</span></button>
+  <button data-v="tasks"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span>Tasks<span class="badge sb-tasks" style="display:none"></span></button>
+  <button data-v="money"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg></span>Books</button>
 </nav>
 
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeSheet()">
   <div class="sheet-card">
     <div class="sheet-grip"></div>
+    <div class="profile" id="profile"></div>
     <button data-v="buy"><span class="ic">🛒</span><span class="st"><b>Buying &amp; suppliers</b><small>The buying list from day one, quotes, and every supplier — and why</small></span></button>
     <button data-v="research"><span class="ic">🔎</span><span class="st"><b>Research</b><small>Search a question, check symptoms, calculators, prices, shared notes</small></span></button>
     <button data-v="kb"><span class="ic">📚</span><span class="st"><b>Knowledge</b><small>Everything layers — health, feed, housing, the law</small></span></button>
@@ -1610,6 +1820,12 @@ nav#bottom .badge{top:3px}
 </div>
 
 <button id="fab" class="fab" onclick="openQuick()" aria-label="Record something">＋</button>
+<div id="formSheet" class="sheet fsheet" onclick="if(event.target===this)closeForm()">
+  <div class="sheet-card"><div class="sheet-grip"></div>
+    <div class="modal-head"><b id="fsTitle">Record</b><button class="x" onclick="closeForm()" aria-label="Close">✕</button></div>
+    <div id="fsBody"></div></div>
+</div>
+<div id="burst" aria-hidden="true"><div><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><b id="burstTxt">Saved</b></div></div>
 <div id="quick" class="modal" onclick="if(event.target===this)closeQuick()">
   <div class="modal-card">
     <div class="modal-head"><b>Record something</b><button class="x" onclick="closeQuick()" aria-label="Close">✕</button></div>
@@ -1641,7 +1857,7 @@ nav#bottom .badge{top:3px}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.6.1';
+const APP_VERSION = '3.8';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -1740,8 +1956,17 @@ const esc = s => String(s==null?'':s).replace(/[<>&]/g, c => ({'<':'&lt;','>':'&
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on');
                    setTimeout(()=>t.classList.remove('on'), 2300); }
 function bump(id,n){ const e=$(id); e.value = Math.max(0, num(e.value)+n); if(id==='sTrays'||id==='sSingles') priceSale(); }
-function initials(n){ return String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase(); }
+function initials(n){ return String(n||'?').replace(/\(.*?\)/g,'').trim().split(/\s+/).filter(x=>/[A-Za-z0-9]/.test(x)).slice(0,2).map(x=>x[0]||'').join('').toUpperCase() || '?'; }
 const st = k => S.settings[k];
+/* Opening balances were the paper totals from before the app. Once the records are cleared and typed in
+   from the paper book, those totals would count the same eggs and rand a second time — so they stop counting. */
+const isCleared = () => /^cleared/.test(String(S.settings.founding_import || ''));
+const openBal = k => isCleared() ? 0 : num(S.settings[k]);
+/* What a cost really cost the farm. A farm that is not VAT-registered cannot claim VAT back,
+   so the VAT is part of the cost. Receipts are typed as the full amount paid (VAT 0); invoices as amount + VAT. */
+const costOf = x => num(x.amount) + (S.settings.vat_registered === 'yes' ? 0 : num(x.vat));
+/* Capital comes from one place only: the capital lines in the ledger, each with its invoice or receipt. */
+const ledgerCapital = () => S.expenses.filter(x => x.kind === 'capital').reduce((a,x) => a + costOf(x), 0);
 const stN = k => num(S.settings[k]);
 
 function batches(){
@@ -2007,6 +2232,12 @@ function renderWeighLive(){
 }
 
 /* ---------- derived state ---------- */
+/* birds alive on the farm on a given day: batches that had arrived by then, less deaths and culls up to then */
+function birdsOn(d){
+  const arrived = batches().filter(b => String(b.arrived) <= d).reduce((a,b) => a + num(b.count), 0);
+  const lost = S.health.filter(h => (h.kind === 'death' || h.kind === 'cull') && String(h.date) <= d).reduce((a,h) => a + num(h.birds), 0);
+  return Math.max(0, arrived - lost);
+}
 function calc(){
   const t = today();
   const bs = batches();
@@ -2025,23 +2256,28 @@ function calc(){
   const coming = perBatch.filter(b => !b.onFarm);
   const birdsRaw = here.reduce((a,b)=>a+num(b.count),0);
   const birds = Math.max(0, birdsRaw - deaths);
-  const expectEggs = here.reduce((a,b)=>a+b.expect, 0);
+  /* expected eggs from the birds still alive (deaths spread across the batches on the farm) */
+  const expectEggs = birdsRaw ? here.reduce((a,b)=>a+b.expect, 0) * birds / birdsRaw : 0;
   const comingBirds = coming.reduce((a,b)=>a+num(b.count), 0);
 
   const recs = [...S.records].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const todayRec = recs.find(r => r.date === t);
-  const last7 = recs.slice(0,7);
+  /* the last 7 calendar days (today and the 6 before) — only days that were recorded count,
+     and each day's lay rate is measured against the birds alive that day */
+  const from7 = addD(t, -6);
+  const last7 = recs.filter(r => r.date >= from7 && r.date <= t);
   const eggsToday = todayRec ? num(todayRec.eggs) : 0;
   const avg7 = last7.length ? last7.reduce((a,r)=>a+num(r.eggs),0)/last7.length : 0;
-  const layPct = birds ? (avg7 || eggsToday)/birds*100 : 0;
+  const birdDays7 = last7.reduce((a,r)=>a+birdsOn(r.date),0);
+  const layPct = birdDays7 ? last7.reduce((a,r)=>a+num(r.eggs),0)/birdDays7*100 : 0;
 
   /* eggs and money */
   const eggsLogged = S.records.reduce((a,r)=>a+num(r.eggs),0);
   const soldLogged = S.sales.reduce((a,s)=>a+num(s.eggs),0);
   const randLogged = S.sales.reduce((a,s)=>a+num(s.amount),0);
-  const eggsTotal = stN('open_eggs') + eggsLogged;
-  const soldTotal = stN('open_sold') + soldLogged;
-  const randTotal = stN('open_rand') + randLogged;
+  const eggsTotal = openBal('open_eggs') + eggsLogged;
+  const soldTotal = openBal('open_sold') + soldLogged;
+  const randTotal = openBal('open_rand') + randLogged;
   const stock = Math.max(0, eggsTotal - soldTotal
                  - S.records.reduce((a,r)=>a+num(r.broken),0));
 
@@ -2061,7 +2297,7 @@ function calc(){
 
   /* feed */
   const bagKg = stN('bag_kg') || 50;
-  const boughtKg = S.feed.reduce((a,f)=>a+num(f.bags)*bagKg, 0) + stN('open_feed_kg');
+  const boughtKg = S.feed.reduce((a,f)=>a+num(f.bags)*bagKg, 0) + openBal('open_feed_kg');
   const dailyKg = birds * stN('grams_per_bird') / 1000;
   const dailyKgAfter = (birds + comingBirds) * stN('grams_per_bird') / 1000;
   const nextArrival = coming.slice().sort((a,b)=>String(a.arrived).localeCompare(String(b.arrived)))[0];
@@ -2069,10 +2305,11 @@ function calc(){
   const loggedFeed = S.records.filter(r => r.feed !== '' && r.feed != null);
   const loggedKg = loggedFeed.reduce((a,r)=>a+num(r.feed),0);
   const loggedDates = new Set(loggedFeed.map(r=>r.date));
-  let estDays = 0;
-  const span = Math.max(0, days(firstFeed, t));
-  for(let i=0;i<=span;i++){ if(!loggedDates.has(addD(firstFeed,i))) estDays++; }
-  const usedKg = loggedKg + estDays*dailyKg;
+  /* days with no feed figure are estimated from the birds that were actually on the farm that day */
+  let estKg = 0;
+  const span = S.feed.length ? Math.max(0, days(firstFeed, t)) : -1;
+  for(let i=0;i<=span;i++){ const d = addD(firstFeed,i); if(!loggedDates.has(d)) estKg += birdsOn(d) * stN('grams_per_bird') / 1000; }
+  const usedKg = loggedKg + estKg;
   const onHand = Math.max(0, boughtKg - usedKg);
   const cover = dailyKg > 0 ? onHand/dailyKg : 0;
   const outDate = addD(t, Math.floor(cover));
@@ -2145,7 +2382,94 @@ async function api(action, payload){
   if(!j.ok) throw new Error(j.error || 'Something went wrong');
   return j;
 }
-function setBar(cls,msg){ const b=$('syncbar'); b.className='syncbar '+cls; $('syncMsg').innerHTML=msg; }
+/* ---------- who is online — everyone's last sync, kept by the farm sheet ---------- */
+const VIEW_NAME = { home:'Home', rec:'Record', tasks:'Tasks', money:'Books', buy:'Buying', research:'Research', kb:'Knowledge', help:'Help', team:'Team', setup:'Setup' };
+function agoTxt(ts){
+  const m = Math.round((Date.now() - num(ts)) / 60000);
+  if(m < 2) return 'just now'; if(m < 60) return m + ' min ago';
+  const h = Math.round(m / 60); if(h < 24) return h + ' h ago';
+  const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+}
+const isOn = u => Date.now() - num(u.seen_ts) < 6 * 60000;
+function renderOnline(){
+  const b = $('onlineBtn'); if(!b) return;
+  if(!S.online){ b.hidden = true; return; }
+  const n = S.online.filter(isOn).length;
+  b.hidden = false; b.innerHTML = '<i></i>' + n + ' online';
+  if($('editor').classList.contains('on') && $('edTitle').textContent === 'Who is online') showOnline();
+}
+function showOnline(){
+  if(!S.online) return;
+  const L = S.online.slice().sort((a,b) => (isOn(b) - isOn(a)) || num(b.seen_ts) - num(a.seen_ts));
+  ED = null;
+  $('edTitle').textContent = 'Who is online';
+  $('edBody').innerHTML = '<p class="muted" style="margin:0 0 8px">Green means the app is open on their phone right now (it checks in every two minutes).</p>' +
+    L.map(u => '<div class="member"><div class="av" style="position:relative">' + initials(u.name) +
+      '<span class="odot' + (isOn(u) ? ' on' : '') + '"></span></div><div class="who"><b>' + esc(u.name) + (S.auth.me && u.name === S.auth.me.name ? ' (you)' : '') + '</b><span>' +
+      (ROLE[u.role] || esc(u.role)) + ' · ' + (isOn(u) ? '<strong style="color:var(--accent)">online</strong>' + (u.here && VIEW_NAME[u.here] ? ' · on ' + VIEW_NAME[u.here] : '')
+        : u.seen_ts ? 'last seen ' + agoTxt(u.seen_ts) : 'not signed in yet') + '</span></div></div>').join('');
+  $('editor').classList.add('on');
+}
+
+/* ---------- start again from day one (CEO) ----------
+   Clears the farm's records — not the people. It uses the same delete as ✎ Edit → Delete, so every
+   line removed is copied into the audit trail first (nothing is lost for good), and it works with the
+   Code.gs the farm already has. Sent in small batches so the farm sheet keeps up. */
+const RESET_REASON = 'Start again from day one';
+const isResetAudit = a => String(a.reason || '').indexOf(RESET_REASON) === 0;
+function resetPlan(){
+  const T = ['records','sales','weights','health','feed','water','expenses','visitors','prices'];
+  const rows = [];
+  T.forEach(t => (S[t] || []).forEach(r => rows.push([t, r])));
+  const bank = bankState().cur.filter(x => x.status !== 'removed');
+  return { rows, bank };
+}
+async function resetFarm(){
+  if(myRole() !== 'ceo') return toast('Only the CEO can do this');
+  if(!navigator.onLine) return toast('This needs signal');
+  if(queued()) return toast('Sync first — ' + queued() + ' record(s) are still on this phone');
+  const P = resetPlan();
+  if(!P.rows.length && !P.bank.length) return toast('There are no records to clear');
+  const v = await ask({ title:'Clear all records and start again?', danger:true, ok:'Clear the records',
+    text:'This removes ' + P.rows.length + ' record' + (P.rows.length === 1 ? '' : 's') + ' (eggs, sales, weights, health, feed, water, money out, visitors, prices)' +
+      (P.bank.length ? ' and ' + P.bank.length + ' deposit/receipt' + (P.bank.length === 1 ? '' : 's') : '') + ' for everyone.\n\n' +
+      'Everyone stays signed in. The team, PINs, batches, Setup, buying list, suppliers and checklists stay.\n\n' +
+      'Nothing is lost for good: a full copy of every line goes into the audit trail first.\n\nAfter this you type every record in from the paper book, oldest first.\n\nType START AGAIN to confirm.',
+    fields:[{ label:'Type START AGAIN', placeholder:'START AGAIN' }] });
+  if(!v) return;
+  if(String(v[0]).trim().toUpperCase() !== 'START AGAIN') return toast('Not cleared — the words did not match');
+  const me = (S.auth.me && S.auth.me.name) || 'me', when = today();
+  const edits = P.rows.map(([t, r]) => ({ aid:uid('a'), table:t, id:String(recKey(t, r)), action:'delete', after:null,
+    reason:RESET_REASON + ' (' + me + ', ' + fmtD(when) + ')', by:me, ts:Date.now() }));
+  S.q.edits = S.q.edits || [];
+  let done = 0;
+  try{
+    for(let i = 0; i < edits.length; i += 40){
+      const chunk = edits.slice(i, i + 40);
+      chunk.forEach(e => { S.q.edits.push(e); applyEditLocal(e); });
+      setBar('pend', 'Clearing… ' + Math.min(edits.length, i + 40) + ' of ' + edits.length);
+      save(); await syncNow(true);
+      for(let k = 0; k < 4 && S.q.edits.length; k++){ await new Promise(r => setTimeout(r, 1500)); await syncNow(true); }
+      if(S.q.edits.length) throw new Error('The farm sheet did not take the last batch. Check the signal and tap the button again — it carries on where it stopped.');
+      done += chunk.length;
+    }
+    P.bank.forEach(x => queue('banking', { ...x, rid:uid('bk'), status:'removed', note:(x.note ? x.note + ' — ' : '') + RESET_REASON, by:me, ts:Date.now() }));
+    Object.assign(S.settings, { open_eggs:0, open_sold:0, open_rand:0, open_capex:0, open_feed_kg:0,
+      founding_import:'cleared ' + when + ' by ' + me + ' — records typed in from the paper book' });
+    S.settingsDirty = true; save();
+    for(let k = 0; k < 6 && (S.settingsDirty || queued()); k++){ await syncNow(true); if(S.settingsDirty || queued()) await new Promise(r => setTimeout(r, 1500)); }
+    renderAll();
+    ask({ title:'Cleared — check Setup first', cancel:false, ok:'Open Setup',
+      text:done + ' record(s) cleared. Every one is copied in Books → Audit.\n\nBefore typing anything, check Setup: each batch (name, number of birds received, ' +
+        'arrival date, age in weeks on arrival), prices, feed and running costs, and the health intervals. Every number the app works out starts from these.\n\n' +
+        'Then type in each day from the paper book, oldest first: Record → Today for eggs, Record → Sales for each sale, Books → Ledger for money out ' +
+        '(the cages and build as capital). Set the date on each form to the day it happened.' }).then(() => { go('setup'); const f = $('batchEdit'); if(f) f.scrollIntoView({ block:'start' }); });
+  }catch(e){
+    setBar('off', 'Stopped');
+    ask({ title:'Stopped part-way', cancel:false, ok:'OK', text:done + ' cleared so far. ' + e.message });
+  }
+}
+function setBar(cls,msg){ const b=$('syncbar'); b.className='syncbar '+cls; $('syncMsg').innerHTML=msg; const sb=$('syncBtn'); if(sb) sb.dataset.s=cls; }
 function queued(){ return Object.values(S.q).reduce((a,x)=>a+x.length,0); }
 
 /* ---------- gate ---------- */
@@ -2240,6 +2564,14 @@ async function signOut(){
 }
 
 /* ---------- sync ---------- */
+/* customer totals come from the sales on file, so they stay right after corrections or a fresh start */
+function custFromSales(){
+  const t = {};
+  S.sales.forEach(x => { const k = String(x.customer).toLowerCase(); const o = t[k] = t[k] || { eggs:0, rand:0, first:'', last:'' };
+    o.eggs += num(x.eggs); o.rand += num(x.amount); if(!o.first || x.date < o.first) o.first = x.date; if(!o.last || x.date > o.last) o.last = x.date; });
+  S.customers.forEach(c => { const o = t[String(c.name).toLowerCase()] || { eggs:0, rand:0, first:'', last:'' };
+    c.eggs = o.eggs; c.rand = o.rand; c.first = o.first; c.last = o.last; });
+}
 function normalise(j){
   S.records   = (j.records||[]).map(r => ({ date:String(r.date), eggs:num(r.eggs), broken:num(r.broken),
                   feed:(r.feed_kg===''||r.feed_kg==null)?'':num(r.feed_kg),
@@ -2261,6 +2593,7 @@ function normalise(j){
   S.customers = (j.customers||[]).map(c => ({ name:c.name||'', phone:String(c.phone||''), kind:c.kind||'',
                   standing:num(c.standing_trays), first:c.first_seen||'', last:c.last_seen||'',
                   eggs:num(c.total_eggs), rand:num(c.total_rand) }));
+  custFromSales();
   S.expenses  = (j.expenses||[]).map(x => ({ id:String(x.id), date:String(x.date), kind:x.kind||'operating',
                   category:x.category||'other', description:x.description||'', supplier:x.supplier||'',
                   invoice:String(x.invoice_no||''), amount:num(x.amount), vat:num(x.vat),
@@ -2297,7 +2630,8 @@ function normalise(j){
                   action:String(a.action||''), before:pj(a.before), after:pj(a.after), reason:String(a.reason||''),
                   after_signoff:String(a.after_signoff||''), status:String(a.status||''), by:String(a.by||''),
                   by_id:String(a.by_id||''), ts:num(a.ts) }));
-  if(j.settings) S.settings = { ...S.settings, ...j.settings };
+  /* a Setup change made while this sync was in flight is kept, not overwritten by the farm's older copy */
+  if(j.settings) S.settings = S.settingsDirty && !j.__sentSettings ? { ...j.settings, ...S.settings } : { ...S.settings, ...j.settings };
 }
 
 let syncing = false;
@@ -2313,9 +2647,12 @@ async function syncNow(quiet){
     const body = {};
     Object.keys(S.q).forEach(k => body[k] = S.q[k].slice());      // a snapshot of what is being sent
     if(isAdmin() && S.settingsDirty) body.settings = S.settings;
+    body.here = (document.querySelector('.view.on') || { id:'' }).id.replace('v-', '');
     const j = await api('sync', body);
+    j.__sentSettings = !!body.settings;
     if(j.waiting){ S.auth.me = j.me; save(); showGate('pending'); syncing=false; return; }
     S.auth.me = j.me; S.auth.farm = j.farm;
+    S.online = Array.isArray(j.online) ? j.online : null; renderOnline();
     normalise(j);
     /* anything tapped while this sync was in flight stays queued and stays on screen */
     Object.keys(S.q).forEach(k => {
@@ -2329,7 +2666,8 @@ async function syncNow(quiet){
       });
     });
     if(queued()) setTimeout(() => syncNow(true), 1500);
-    S.settingsDirty = false; S.lastSync = Date.now(); S.pending = num(j.pending);
+    if(body.settings) S.settingsDirty = false; else if(S.settingsDirty) setTimeout(() => syncNow(true), 1500);
+    S.lastSync = Date.now(); S.pending = num(j.pending);
     save(); renderAll();
     setBar('ok','Synced ' + new Date().toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'}) +
       ' · <span class="rolechip">' + (ROLE[j.me.role]||'') + '</span>');
@@ -2344,6 +2682,7 @@ async function syncNow(quiet){
 }
 function queue(kind, item){
   S.q[kind].push(item);
+  savedFromSheet(kind);
   if(kind==='records'){
     S.records = S.records.filter(r => r.date !== item.date);
     S.records.push(item);
@@ -2375,6 +2714,19 @@ function saveToday(){
   toast('Saved ' + fmtD(date));
 }
 
+/* ---------- one entry per real event ----------
+   Before saving, look for the same event already on file (including what is still waiting to sync).
+   The person sees it and chooses; nothing is silently added twice. */
+const lc = v => String(v || '').trim().toLowerCase();
+const near = (a, b) => Math.abs(num(a) - num(b)) < 0.005;
+function findDupExpense(date, total, invoice, supplier){
+  return S.expenses.find(x => (invoice && lc(x.invoice) === lc(invoice) && (!supplier || !x.supplier || lc(x.supplier) === lc(supplier))) ||
+    (String(x.date) === date && near(costOf(x), total)));
+}
+async function dupOK(title, line){
+  return await ask({ title, ok:'It is a different one — save', cancel:true,
+    text:'Already on file:\n' + line + '\n\nIf this is the same thing, cancel — saving it again would count it twice.' });
+}
 const WALKIN = /^\s*(walk\s*-?\s*in|walkin|cash|customer|anon|anonymous|n\/?a|-+)?\s*(customer|client)?\s*$/i;
 function priceSale(){
   const trays = num($('sTrays').value), singles = num($('sSingles').value);
@@ -2384,7 +2736,7 @@ function priceSale(){
   $('saleHint').textContent = eggs ? eggs + ' eggs · suggested ' + R2(amt) +
     ' at ' + R(stN('tray_price')) + '/tray' : 'Trays and loose eggs price themselves.';
 }
-function saveSale(){
+async function saveSale(){
   if(!can('write')) return toast('Auditors cannot record');
   const cust = $('sCust').value.trim();
   if(cust.length<2 || WALKIN.test(cust))
@@ -2392,6 +2744,13 @@ function saveSale(){
   const trays = num($('sTrays').value), singles = num($('sSingles').value);
   const eggs = trays*stN('tray_size') + singles;
   if(!eggs) return toast('Add trays or loose eggs first');
+  const sd = $('sDate').value||today(), amt = num($('sAmt').value);
+  const dupS = S.sales.find(x => String(x.date) === sd && lc(x.customer) === lc(cust) && num(x.eggs) === eggs && near(x.amount, amt));
+  const st0 = calc();
+  const short = eggs - (st0.eggsTotal - st0.soldTotal - S.records.reduce((a,r)=>a+num(r.broken),0));
+  if(short > 0 && !await ask({ title:'More eggs than the records show', ok:'Save the sale anyway',
+    text:'The egg records show ' + Math.max(0, eggs - short) + ' unsold eggs, and this sale is ' + eggs + '.\n\nIf the collection for those days is not typed in yet, save the sale and add the egg records too — otherwise check the numbers.' })) return;
+  if(dupS && !await dupOK('This sale is already recorded', fmtD(sd) + ' · ' + dupS.customer + ' · ' + eggs + ' eggs · ' + R2(amt) + ' (by ' + (dupS.by || '—') + ')')) return;
   queue('sales', { id:uid('s'), date:$('sDate').value||today(), customer:cust,
     trays, singles, eggs, amount:num($('sAmt').value), paid:$('sPaid').value,
     phone: $('sPhone').value.trim() ? e164($('sPhone').value.trim(), $('sCC').value) : '',
@@ -2461,15 +2820,19 @@ function saveHealth(){
   toast('Health record saved');
 }
 
-function saveFeed(){
+async function saveFeed(){
   if(!can('write')) return toast('Auditors cannot record');
+  const fd = $('fDate').value||today(), dupF = S.feed.find(f => String(f.date) === fd && num(f.bags) === num($('fBags').value));
+  if(dupF && !await dupOK('This feed delivery is already recorded', fmtD(fd) + ' · ' + num(dupF.bags) + ' bags' + (dupF.sup ? ' · ' + dupF.sup : ''))) return;
   queue('feed', { id:uid('f'), date:$('fDate').value||today(), bags:num($('fBags').value),
     price:num($('fPrice').value)||stN('bag_price'), sup:$('fSup').value.trim(),
     opened:'', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   toast('Feed added to the tank');
 }
-function saveWater(){
+async function saveWater(){
   if(!can('write')) return toast('Auditors cannot record');
+  const wd = $('waDate').value||today(), dupW = S.water.find(w => String(w.date) === wd && num(w.litres) === num($('waL').value));
+  if(dupW && !await dupOK('This water is already logged', fmtD(wd) + ' · ' + num(dupW.litres) + ' L')) return;
   queue('water', { id:uid('wa'), date:$('waDate').value||today(), litres:num($('waL').value),
     source:$('waSrc').value, cost:num($('waCost').value), note:'',
     by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
@@ -2502,7 +2865,7 @@ function renderHome(){
   $('kEggsSub').textContent = c.monEggs.toLocaleString('en-ZA') + ' eggs sold' + (c.monEggs ? ' · ' + R2(c.monRand / c.monEggs) + ' each' : '');
   $('kLay').textContent = c.layPct ? c.layPct.toFixed(0) + '%' : '—';
   const expPct = c.birds ? c.expectEggs/c.birds*100 : 0;
-  $('kLaySub').textContent = 'breed standard ' + expPct.toFixed(0) + '%';
+  $('kLaySub').textContent = c.last7.length ? 'last 7 days · standard ' + expPct.toFixed(0) + '%' : 'no egg records in the last 7 days';
   $('kLay').parentElement.className = 'tile ' + (c.layPct >= expPct-5 ? 'good' : c.layPct >= expPct-15 ? 'warn' : 'bad');
   $('kStock').textContent = c.stock;
   $('kStockSub').textContent = R(c.stock * stN('tray_price')/stN('tray_size')) + ' unsold';
@@ -2543,11 +2906,11 @@ function renderHome(){
 
   /* last 7 */
   $('last7').innerHTML = c.last7.length ? c.last7.map(r => {
-    const rate = c.birds ? (num(r.eggs)/c.birds*100).toFixed(0) : '—';
+    const bd = birdsOn(r.date), rate = bd ? (num(r.eggs)/bd*100).toFixed(0) : '—';
     return '<div class="rec"><span class="d">' + fmtD(r.date) + '</span><span class="m"><b>' +
       num(r.eggs) + '</b> eggs · ' + rate + '%' + (num(r.broken)?' · '+num(r.broken)+' broken':'') +
       (r.by?' · '+esc(r.by):'') + '</span></div>';
-  }).join('') : '<p class="muted">Nothing recorded yet.</p>';
+  }).join('') : '<p class="muted">No egg records in the last 7 days.</p>';
 
   renderAlerts(c);
   renderActions(c);
@@ -2556,6 +2919,8 @@ function renderHome(){
 let ALERTS_ALL = false;
 function renderAlerts(c){
   const A = [];
+  const gap = c.soldTotal + S.records.reduce((a,r)=>a+num(r.broken),0) - c.eggsTotal;
+  if(gap > 0) A.push(['gold','🧮','<b>The egg records are ' + gap + ' eggs short.</b> More eggs were sold or broken than were recorded as collected. Type in the missing collection days so the stock is right. <a href="#" onclick="openDays(\'farm\');return false">See the egg records</a>']);
   if(c.withdraw) A.push(['red','🚫','<b>Do not sell eggs.</b> Withdrawal period after ' +
     esc(c.withdraw.treatment||'treatment') + ' runs until <b>' + fmtD(c.withdraw.safe_from) + '</b>.']);
   if(c.nextArrival){
@@ -2567,11 +2932,13 @@ function renderAlerts(c){
       (bagsNeeded > 0 ? 'Have about <b>' + bagsNeeded + ' bags</b> on site before they arrive.'
                       : 'Feed on site is enough to start.')]);
   }
-  if(c.cover <= c.lead) A.push(['red','🌾','<b>Order feed today.</b> ' + Math.floor(c.cover) +
-    ' days left (' + c.onHand.toFixed(0) + ' kg). At ' + R(stN('bag_price')) + '/bag, 12 bags = ' +
+  const dd = n => n + (n === 1 ? ' day' : ' days');
+  if(!(c.boughtKg > 0)) A.push(['blue','🌾','<b>No feed deliveries recorded yet.</b> Record the feed you bought under Records → Feed, water so the app can count down the days left.']);
+  else if(c.cover <= c.lead) A.push(['red','🌾','<b>Order feed today.</b> ' + dd(Math.floor(c.cover)) +
+    ' left (' + c.onHand.toFixed(0) + ' kg). At ' + R(stN('bag_price')) + '/bag, 12 bags = ' +
     R(stN('bag_price')*12) + '.']);
-  else if(c.cover <= c.lead*2) A.push(['gold','🌾','Feed down to ' + Math.floor(c.cover) +
-    ' days. Order by <b>' + fmtD(addD(c.t, Math.floor(c.cover)-c.lead)) + '</b>.']);
+  else if(c.cover <= c.lead*2) A.push(['gold','🌾','Feed down to ' + dd(Math.floor(c.cover)) +
+    '. Order by <b>' + fmtD(addD(c.t, Math.floor(c.cover)-c.lead)) + '</b>.']);
 
   if(stN('tray_price') < c.beTrayMature) A.push(['red','💰',
     '<b>The tray price does not cover costs even at full lay.</b> Break-even is ' + R(c.beTrayMature) +
@@ -2634,22 +3001,32 @@ function renderActions(c){
 }
 
 /* ---------- lists ---------- */
+const LIST_ALL = {};
+function moreBtn(k, total, shown, word){
+  if(total <= shown) return '';
+  return '<button class="more-alerts" style="margin:10px 0 0" onclick="LIST_ALL.' + k + '=!LIST_ALL.' + k + ';renderLists()">' +
+    (LIST_ALL[k] ? 'Show fewer ▲' : 'Show all ' + total + ' ' + word + 's since day one ▼') + '</button>';
+}
 function renderLists(){
   const c = calc();
-  $('listToday').innerHTML = c.recs.slice(0,14).map(r =>
+  const nDays = LIST_ALL.days ? c.recs.length : 14;
+  $('listToday').innerHTML = c.recs.slice(0,nDays).map(r =>
     '<div class="rec"><span class="d">' + fmtD(r.date) + '</span><span class="m"><b>' + num(r.eggs) +
     '</b> eggs' + (num(r.broken)?' · '+num(r.broken)+' broken':'') +
     (r.feed!==''&&r.feed!=null?' · '+num(r.feed)+' kg feed':'') +
     (r.water!==''&&r.water!=null?' · '+num(r.water)+' L':'') +
     (r.note?' · '+esc(r.note):'') + (r.by?' · '+esc(r.by):'') + '</span>' + edBtn('records', r) + '</div>').join('')
     || '<p class="muted">Nothing yet.</p>';
+  $('listToday').innerHTML += moreBtn('days', c.recs.length, 14, 'day');
 
-  const sales = [...S.sales].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,20);
+  const allSales = [...S.sales].sort((a,b)=>String(b.date).localeCompare(String(a.date)) || num(b.ts) - num(a.ts));
+  const sales = LIST_ALL.sales ? allSales : allSales.slice(0,20);
   $('listSales').innerHTML = sales.map(s =>
     '<div class="rec"><span class="d">' + fmtD(s.date) + '</span><span class="m"><b>' + esc(s.customer) +
     '</b> · ' + num(s.eggs) + ' eggs · ' + R2(num(s.amount)) +
     ' <span class="muted">(' + R2(num(s.amount)/Math.max(1,num(s.eggs))) + '/egg)</span></span>' + edBtn('sales', s) + '</div>').join('')
     || '<p class="muted">No sales recorded yet.</p>';
+  $('listSales').innerHTML += moreBtn('sales', allSales.length, 20, 'sale');
 
   const cust = [...S.customers].sort((a,b)=>b.rand-a.rand);
   $('custList').innerHTML = cust.map(x => '<option value="' + esc(x.name) + '">').join('');
@@ -2730,7 +3107,7 @@ function renderMoney(){
     $('costNote').innerHTML += '<br><b style="color:var(--gold)">Weekly target on the wall is ' +
       R(stN('weekly_target')) + '; the real cover-your-costs number is now ' + R(wkNeeded) +
       '.</b> Update it in Setup.';
-  $('mCapex').textContent = R(stN('open_capex'));
+  $('mCapex').textContent = R(ledgerCapital());
   const prices = [60,70,75,80,90,105];
   const cur = stN('tray_price'), tgt = stN('target_tray_price');
   if(prices.indexOf(cur)<0) prices.push(cur);
@@ -2739,7 +3116,7 @@ function renderMoney(){
   $('ladder').innerHTML = prices.map(p => {
     const rev = c.eggsMonthMature * p / stN('tray_size');
     const profit = rev - c.costMonthFull;
-    const pay = profit > 0 ? (stN('open_capex')/profit) : 0;
+    const pay = profit > 0 ? (ledgerCapital()/profit) : 0;
     const cls = p===cur ? 'now' : (p===tgt ? 'tgt2' : '');
     return '<tr class="' + cls + '"><td>' + R(p) + '</td><td>' + R2(p/stN('tray_size')) + '</td><td>' +
       R(rev) + '</td><td class="' + (profit>=0?'pos':'neg') + '">' + R(profit) + '</td><td>' +
@@ -2761,7 +3138,59 @@ function renderMoney(){
 
 /* ---------- the company book ---------- */
 const CAT_ICON = { feed:'🌾', payroll:'👷', water:'💧', health:'🩺', transport:'🚚',
-  packaging:'📦', housing:'🏠', livestock:'🐔', equipment:'🔧', setup:'🏗️', other:'•' };
+  packaging:'📦', housing:'🏠', livestock:'🐔', equipment:'🔧', setup:'🏗️', other:'•',
+  land:'🗺️', structure:'🏠', cages:'🧱', utilities:'🔌', electricity:'💡', repairs:'🛠️' };
+/* old entries used housing / equipment / setup — they keep working and show under the matching heading */
+const CAT_NAME = { feed:'Feed', payroll:'Wages', water:'Water', electricity:'Electricity', health:'Vet & health', transport:'Transport',
+  packaging:'Trays & packaging', repairs:'Repairs & small tools', other:'Other',
+  land:'The stand (land)', structure:'Building & structure', housing:'Building & structure', cages:'Cages & equipment', equipment:'Cages & equipment',
+  livestock:'Birds (point-of-lay)', utilities:'Water & electrical install', setup:'Setup & other' };
+const RUN_CATS = ['feed','payroll','water','electricity','health','transport','packaging','repairs','equipment','other'];
+const CAPITAL_CATS = ['land','structure','cages','livestock','utilities','setup'];
+function fillCats(){
+  const k = $('xKind').value, keep = $('xCat').value, list = k === 'capital' ? CAPITAL_CATS : RUN_CATS;
+  $('xCat').innerHTML = list.map(c => '<option value="' + c + '">' + (CAT_ICON[c] || '') + ' ' + CAT_NAME[c] + '</option>').join('');
+  if(list.indexOf(keep) >= 0) $('xCat').value = keep;
+}
+function paidFromForm(){
+  const f = $('xFrom').value, who = $('xWho').value.trim();
+  return /partner|loan/.test(f) ? f + ':' + who : f;
+}
+function paidName(p){
+  const [f, who] = String(p || '').split(':');
+  if(!f || f === 'paid') return 'Not recorded yet — ✎ Edit to say';
+  return f === 'company' ? 'Company bank account' : f === 'cash' ? 'Cash from egg sales' :
+         f === 'partner' ? (who || 'A partner') + ' (own money)' : f === 'loan' ? 'Loan' + (who ? ' — ' + who : '') : String(p);
+}
+/* the capital card: one total, from the ledger lines only, split by what it bought and whose money paid */
+function renderCapital(){
+  const box = $('capBox'); if(!box) return;
+  const L = S.expenses.filter(x => x.kind === 'capital'), tot = L.reduce((a,x) => a + costOf(x), 0);
+  $('capPill').textContent = R(tot);
+  const group = f => { const g = {}; L.forEach(x => { const k = f(x); g[k] = (g[k] || 0) + costOf(x); }); return Object.entries(g).sort((a,b) => b[1] - a[1]); };
+  const bars = rows => rows.map(([k, v]) => '<div class="cap-row"><span>' + k + '</span><b>' + R2(v) + '</b><i style="width:' + (tot ? v / tot * 100 : 0).toFixed(1) + '%"></i></div>').join('');
+  const exp = stN('capital_expected'), land = L.filter(x => x.category === 'land').reduce((a,x) => a + costOf(x), 0);
+  box.innerHTML = (L.length ? '<h3 class="tsub">What it bought</h3>' + bars(group(x => (CAT_ICON[x.category] || '•') + ' ' + (CAT_NAME[x.category] || x.category))) +
+      '<h3 class="tsub">Whose money paid for it</h3>' + bars(group(x => paidName(x.paid))) +
+      (land ? '<p class="muted" style="margin:8px 0 0">The stand (' + R2(land) + ') keeps its value — it is part of what was invested, but it is not used up like cages and birds.</p>' : '')
+    : '<p class="muted">No capital lines yet. Add each purchase above with Type = Capital: the stand, the building, each cage, each batch of birds, the water and electrical install.</p>') +
+    '<div class="cap-goal">' + (exp > 0
+      ? '<div class="line"><span>Partners\' estimate of everything spent</span><b>' + R2(exp) + '</b></div>' +
+        '<div class="line"><span>In the ledger so far</span><b>' + R2(tot) + '</b></div>' +
+        '<div class="prog" style="margin:6px 0"><i style="width:' + Math.min(100, tot / exp * 100).toFixed(0) + '%"></i></div>' +
+        (tot < exp - 1 ? '<p class="muted" style="margin:0"><b style="color:var(--ink)">' + R2(exp - tot) + ' still to find and enter</b> — each with its date, supplier and invoice or receipt.</p>'
+                       : '<p class="muted" style="margin:0">✅ Everything the partners estimated is in the ledger.</p>')
+      : '<p class="muted" style="margin:0">Know roughly what has been spent in total? Set it as a target and the app shows how much is still to enter.</p>') +
+      (can('admin') ? '<button class="btn sm ghost" style="margin-top:8px" onclick="setCapGoal()">' + (exp > 0 ? 'Change the estimate' : 'Set the estimate') + '</button>' : '') +
+      '<p class="muted" style="margin:6px 0 0;font-size:11.5px">The estimate is only a checklist target. It is never added to any total.</p></div>';
+}
+async function setCapGoal(){
+  if(!can('admin')) return;
+  const v = await ask({ title:'Everything spent to build the farm', text:'Your best estimate of all capital spent so far — the stand, the building, cages, birds and installs. ' +
+    'It is only used to show how much is still to be entered. It is never added to any total.', fields:[{ label:'Estimate (R)', type:'number', value:stN('capital_expected') || '' }], ok:'Save' });
+  if(!v) return;
+  S.settings.capital_expected = num(v[0]); S.settingsDirty = true; save(); renderAll(); syncNow(true);
+}
 
 function months(){
   const set = new Set();
@@ -2784,8 +3213,8 @@ function bookFor(ym){
   const sold  = sales.reduce((a,x)=>a+num(x.eggs),0);
   const coll  = recs.reduce((a,x)=>a+num(x.eggs),0);
   const broke = recs.reduce((a,x)=>a+num(x.broken),0);
-  const opex  = exps.filter(x=>x.kind!=='capital').reduce((a,x)=>a+num(x.amount),0);
-  const capex = exps.filter(x=>x.kind==='capital').reduce((a,x)=>a+num(x.amount),0);
+  const opex  = exps.filter(x=>x.kind!=='capital').reduce((a,x)=>a+costOf(x),0);
+  const capex = exps.filter(x=>x.kind==='capital').reduce((a,x)=>a+costOf(x),0);
   return { ym, sales, recs, exps, cash, sold, coll, broke, opex, capex,
            net: cash - opex, unsold: coll - sold - broke,
            per: sold ? cash/sold : 0 };
@@ -2813,7 +3242,7 @@ function renderBooks(){
   $('ttCapex').textContent = R(tC);
   $('ttRecover').textContent = R(Math.max(0, tC - (tS - tO)));
 
-  const declared = stN('open_capex');
+  const declared = isCleared() ? 0 : stN('open_capex');
   const warn = [];
   if(declared && Math.abs(declared - tC) > 100)
     warn.push(['gold','⚖️','<b>Capital in the ledger is ' + R(tC) + ', but the figure on file is ' +
@@ -2830,14 +3259,17 @@ function renderBooks(){
   const list = [...S.expenses]
     .filter(x => filt === 'all' || x.kind === filt)
     .sort((a,b) => String(b.date).localeCompare(String(a.date)));
-  $('ledgerPill').textContent = list.length + ' entries · ' + R(list.reduce((a,x)=>a+num(x.amount),0));
+  $('ledgerPill').textContent = list.length + ' entries · ' + R(list.reduce((a,x)=>a+costOf(x),0));
   $('ledgerPill').className = 'pill b';
   $('ledgerBox').innerHTML = list.length ? list.map(x =>
     '<div class="rec"><span class="d">' + fmtD(x.date) + '</span><span class="m">' +
-    (CAT_ICON[x.category]||'•') + ' <b>' + R2(x.amount) + '</b> · ' + esc(x.description || x.category) +
+    (CAT_ICON[x.category]||'•') + ' <b>' + R2(costOf(x)) + '</b> · ' + esc(x.description || CAT_NAME[x.category] || x.category) +
+    ' <span class="muted">· ' + esc(paidName(x.paid)) + '</span>' +
     (x.supplier ? ' · ' + esc(x.supplier) : '') + (x.invoice ? ' · inv ' + esc(x.invoice) : '') +
     (x.kind === 'capital' ? ' <span class="pill b">capital</span>' : '') +
     '</span>' + receiptBtn(x.id) + edBtn('expenses', x) + '</div>').join('') : '<p class="muted">Nothing in the ledger yet.</p>';
+
+  renderCapital();
 
   /* ---- reconcile ---- */
   const sel = $('rcMonth');
@@ -2885,14 +3317,18 @@ function renderBooks(){
     : '<p class="muted">No sign-offs yet.</p>';
 }
 
-function saveExpense(){
+async function saveExpense(){
   if(!can('money')) return toast('Only the CEO or a manager can record money out');
   const amt = num($('xAmt').value);
   if(!(amt > 0)) return toast('Enter the amount');
   if(!$('xDesc').value.trim()) return toast('Say what it was for');
+  if(/partner|loan/.test($('xFrom').value) && $('xWho').value.trim().length < 2) return toast('Whose money was it?');
+  const xd = $('xDate').value||today(), dupX = findDupExpense(xd, amt + (S.settings.vat_registered === 'yes' ? 0 : num($('xVat').value)), $('xInv').value.trim(), $('xSup').value.trim());
+  if(dupX && !await dupOK('This looks like it is already in the ledger', fmtD(dupX.date) + ' · ' + (dupX.description || dupX.category) +
+    (dupX.supplier ? ' · ' + dupX.supplier : '') + (dupX.invoice ? ' · invoice ' + dupX.invoice : '') + ' · ' + R2(costOf(dupX)))) return;
   queue('expenses', { id:uid('x'), date:$('xDate').value||today(), kind:$('xKind').value,
     category:$('xCat').value, description:$('xDesc').value.trim(), supplier:$('xSup').value.trim(),
-    invoice:$('xInv').value.trim(), amount:amt, vat:num($('xVat').value), paid:'cash',
+    invoice:$('xInv').value.trim(), amount:amt, vat:num($('xVat').value), paid:paidFromForm(),
     by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   $('xAmt').value=''; $('xDesc').value=''; $('xInv').value=''; $('xVat').value=0;
   toast('Added to the ledger');
@@ -3537,7 +3973,7 @@ const TIPS = {
   approve:['<b>Who must approve</b>, from the Finance Policy: up to R500 any one partner with a receipt · R501–R2,500 Finance and Operations together · R2,501–R10,000 all partners in writing · above R10,000 or any loan all partners and the investor, signed. Feed never waits for approval.','finance-policy'],
   deposit:['<b>Banking</b> — the egg cash is counted against the sales and deposited every Friday or Sunday, never more than R1,500 kept overnight (Finance Policy). Record each deposit with a photo of the slip; the accountant ticks it off against the bank statement.','finance-policy'],
   receipt:['<b>Receipts</b> — every rand spent needs a receipt filed the same week (Finance Policy). Post the photo here; the CEO or a manager puts it in the ledger.','finance-policy'],
-  everyentry:['<b>Every entry</b> — the company record book, day by day. Tap ✎ Fix on any line to correct it; the old version goes to the audit trail.','records'],
+  everyentry:['<b>Every entry</b> — the company record book, day by day. Tap ✎ Edit on any line to correct it; the old version goes to the audit trail.','records'],
   kpi:['<b>Key numbers</b> from the last 7 recorded days. Feed per dozen and feed cost per egg use the feed you recorded, or the normal ration where the feed box was left blank.','key-numbers'],
   audit:['<b>Audit trail</b> — nothing is ever really deleted. A correction keeps the old version, the new one, the reason and the name. Someone else then accepts it or queries it.','records'],
   ndint:['<b>Newcastle booster interval</b>. Vaccination is compulsory in South Africa. Published guidance ranges from every 4–6 weeks to every 60–90 days — set what your vet recommends.','vaccination']
@@ -3821,6 +4257,8 @@ function savePurchase(id){
   delete row.hist;
   queue('purchases', row);
   const led = $('eLedger');
+  const dupB = status === 'bought' && x.status !== 'bought' && actual > 0 && can('money') && led && led.checked ? findDupExpense(date, actual, '', supplier) : null;
+  if(dupB){ toast('Saved — the ledger already has ' + R2(costOf(dupB)) + ' on ' + fmtD(dupB.date) + ', so it was not added again'); BUY_OPEN = ''; renderBuy(); return; }
   if(status === 'bought' && x.status !== 'bought' && actual > 0 && can('money') && led && led.checked){
     queue('expenses', { id:uid('x'), date, kind: x.category==='capital' ? 'capital' : 'operating',
       category: x.category==='feed' ? 'feed' : x.category==='vet' ? 'health' : x.category==='capital' ? 'setup' : 'equipment',
@@ -3957,9 +4395,9 @@ const EDIT_SPEC = {
   feed:     { title:'Feed delivery', fields:[['date','Date','date'],['bags','Bags','dec'],['price','Price per bag (R)','dec'],['sup','Supplier','text']] },
   water:    { title:'Water', fields:[['date','Date','date'],['litres','Litres','dec'],['source','Source','text'],['cost','Cost (R)','dec'],['note','Note','text']] },
   expenses: { title:'Ledger entry', money:true, fields:[['date','Date','date'],['kind','Type','sel:operating,capital'],
-              ['category','Category','sel:feed,payroll,water,health,transport,packaging,housing,livestock,equipment,setup,other'],
+              ['category','Category','sel:land,structure,cages,livestock,utilities,setup,feed,payroll,water,electricity,health,transport,packaging,repairs,equipment,housing,other'],
               ['description','What it was for','text'],['supplier','Supplier','text'],['invoice','Invoice no','text'],
-              ['amount','Amount (R)','dec'],['vat','VAT (R)','dec']] },
+              ['amount','Amount (R)','dec'],['vat','VAT (R)','dec'],['paid','Paid from','sel:,company,cash,partner,loan'],['paidwho','Whose money (partner or loan)','text']] },
   prices:   { title:'Market price', fields:[['date','Date','date'],['place','Where','text'],['what','What','text'],['qty','Eggs in it','int'],
               ['price','Price (R)','dec'],['note','Note','text']] },
   customers:{ title:'Customer', key:'name', fields:[['name','Name','text'],['phone','Phone','text'],
@@ -3989,16 +4427,29 @@ function corrections(table, id){
 /* the ✎ button on a list row — or a small marker when the entry has a correction history */
 function edBtn(table, r){
   const id = recKey(table, r), n = corrections(table, id).length;
-  const mark = n ? '<span class="pill y" style="margin-left:6px">corrected' + (n > 1 ? ' ×' + n : '') + '</span>' : '';
+  /* a neutral "edited" tag: the entry is correct now, it just has a history. Tap it to see what changed. */
+  const mark = n ? '<button class="edtag" onclick="showHistory(\'' + table + '\',\'' + esc(id) + '\')" aria-label="See what was changed">🕘 edited' + (n > 1 ? ' ×' + n : '') + '</button>' : '';
   if(!canEdit(table, r)) return n ? mark : '';
-  return mark + '<button class="edb" onclick="openEditor(\'' + table + '\',\'' + esc(id) + '\')" aria-label="Correct or delete">✎ Fix</button>';
+  return mark + '<button class="edb" onclick="openEditor(\'' + table + '\',\'' + esc(id) + '\')" aria-label="Correct or delete">✎ Edit</button>';
 }
 
+function showHistory(table, id){
+  const spec = EDIT_SPEC[table] || { title:table }, r = findRec(table, id), hist = corrections(table, id).sort((a,b) => b.ts - a.ts);
+  ED = null;
+  $('edTitle').textContent = 'History: ' + spec.title;
+  $('edBody').innerHTML = '<p class="muted" style="margin:0 0 10px">This entry is correct as it stands now. Below is every change made to it, newest first, ' +
+    'with who changed it and why.' + (r && !canEdit(table, r) ? ' Only the person who entered it, the CEO or a manager can change it.' : '') + '</p>' +
+    (hist.length ? hist.map(auditRow).join('') : '<p class="muted">No changes.</p>') +
+    (r && canEdit(table, r) ? '<button class="btn sm" style="margin-top:12px" onclick="openEditor(\'' + table + '\',\'' + esc(id) + '\')">✎ Edit this entry</button>' : '');
+  $('editor').classList.add('on');
+}
 function openEditor(table, id, prefill){
+  if(FS) closeForm();
   const spec = EDIT_SPEC[table], r = findRec(table, id);
   if(!spec || !r) return toast('That entry is not on this phone yet — sync first');
   ED = { table, id };
   const v = { ...r, ...(prefill || {}) };
+  if(table === 'expenses'){ const [f, who] = String(v.paid || '').split(':'); v.paid = f === 'paid' ? '' : (f || ''); v.paidwho = who || ''; }
   const bs = batches();
   $('edTitle').textContent = 'Correct: ' + spec.title;
   const hist = corrections(table, id);
@@ -4010,7 +4461,11 @@ function openEditor(table, id, prefill){
       let input;
       if(type === 'bool') input = '<select id="ef-' + k + '"><option value="yes"' + (val ? ' selected' : '') + '>Yes</option><option value="no"' + (!val ? ' selected' : '') + '>No</option></select>';
       else if(type === 'batch'){ const cur = batchOf(val); input = '<select id="ef-' + k + '">' + bs.map(b => '<option value="' + esc(b.name) + '"' + (cur && cur.id === b.id ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select>'; }
-      else if(type.indexOf('sel:') === 0) input = '<select id="ef-' + k + '">' + type.slice(4).split(',').map(o => '<option' + (o === String(val) ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+      else if(type.indexOf('sel:') === 0){
+        const lab = o => table !== 'expenses' ? o : k === 'category' ? (CAT_ICON[o] || '') + ' ' + (CAT_NAME[o] || o) + (CAPITAL_CATS.indexOf(o) >= 0 || o === 'housing' ? ' (capital)' : '') :
+          k === 'paid' ? ({ '':'Not recorded', company:'Company bank account', cash:'Cash from egg sales', partner:"A partner's own money", loan:'Bridge / shareholder loan' }[o] || o) :
+          k === 'kind' ? ({ operating:'Running cost', capital:'Capital' }[o] || o) : o;
+        input = '<select id="ef-' + k + '">' + type.slice(4).split(',').map(o => '<option value="' + o + '"' + (o === String(val) ? ' selected' : '') + '>' + esc(lab(o)) + '</option>').join('') + '</select>'; }
       else input = '<input id="ef-' + k + '" type="' + (type === 'date' ? 'date' : type === 'text' ? 'text' : 'number') + '"' +
         (type === 'dec' ? ' step="0.01" inputmode="decimal"' : type === 'int' ? ' inputmode="numeric"' : '') +
         ' value="' + esc(val) + '"' + (ro ? ' disabled' : '') + '>';
@@ -4052,6 +4507,7 @@ function readEditor(){
     if(b){ out.batch = b.name; out.verdict = verdictFor(batchAge(b, out.date), out.kg).v; }
     out.tag = String(out.tag).padStart(3,'0');
   }
+  if(ED.table === 'expenses'){ const f = String(out.paid || '').split(':')[0]; out.paid = /partner|loan/.test(f) && out.paidwho ? f + ':' + out.paidwho : f; delete out.paidwho; }
   if(ED.table === 'health') out.safe_from = num(out.withdraw) > 0 ? addD(out.date, num(out.withdraw)) : '';
   return out;
 }
@@ -4103,6 +4559,7 @@ async function deleteEntry(){
 function reviewsOf(aid){ return S.audit.filter(a => a.action === 'review' && a.record_id === aid).sort((a,b) => b.ts - a.ts); }
 function auditState(a){
   if(a.status === 'info') return ['Setup change','b'];
+  if(isResetAudit(a) && a.status !== 'rejected') return ['Cleared to start again','b'];
   if(a.status === 'rejected') return ['Not applied','r'];
   if(a.status === 'syncing') return ['Waiting to sync','b'];
   const rv = reviewsOf(a.id)[0];
@@ -4174,7 +4631,7 @@ function renderKPIs(){
   if(!$('kpiBox')) return;
   const c = calc(), r7 = c.last7;
   const eggs = r7.reduce((a,r)=>a+num(r.eggs),0), broken = r7.reduce((a,r)=>a+num(r.broken),0);
-  const feedKg = r7.reduce((a,r)=>a+(r.feed===''||r.feed==null ? c.dailyKg : num(r.feed)),0);
+  const feedKg = r7.reduce((a,r)=>a+(r.feed===''||r.feed==null ? birdsOn(r.date)*stN('grams_per_bird')/1000 : num(r.feed)),0);
   const perDozen = eggs ? feedKg/(eggs/12) : 0;
   const feedPerEgg = eggs ? feedKg*stN('bag_price')/(stN('bag_kg')||50)/eggs : 0;
   const price = c.monEggs ? c.monRand/c.monEggs : stN('tray_price')/(stN('tray_size')||30);
@@ -4192,7 +4649,14 @@ function renderKPIs(){
 /* =====================================================================
    EVERY ENTRY, DAY BY DAY — the whole record of the farm in one place
    ===================================================================== */
-let DAY_F = 'all';
+let DAY_F = 'all', DAY_M = '';
+/* open the record book already showing one kind of entry, from day one */
+function openDays(kind){
+  DAY_M = 'all'; DAY_F = kind || 'all';
+  if($('dayDate')) $('dayDate').value = '';
+  document.querySelectorAll('#dayFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === DAY_F));
+  jumpTo('money:days'); renderDays();
+}
 const tsDate = ts => { try{ return ts ? ymd(new Date(ts)) : ''; }catch(e){ return ''; } };
 function allEvents(){
   const E = [], add = (date, type, icon, text, by, table, rec) => { if(date) E.push({ date:String(date).slice(0,10), type, icon, text,
@@ -4242,7 +4706,10 @@ function allEvents(){
   S.recon.forEach(r => add(r.ts ? tsDate(r.ts) : r.period + '-28', 'money', r.status === 'matched' ? '📗' : '❓',
     '<b>' + monthName(r.period) + ' ' + (r.status === 'matched' ? 'signed off — matched' : 'queried') + '</b>' +
     [r.eggs_note, r.cash_note, r.note].filter(Boolean).map(n => '<br><span class="muted">' + esc(n) + '</span>').join(''), r.by === 'founding import' ? 'from the paper records' : r.by));
-  S.audit.filter(a => a.action !== 'review').forEach(a => add(tsDate(a.ts), 'audit', '✎',
+  const rs = {}; S.audit.filter(isResetAudit).forEach(a => { const d = tsDate(a.ts); (rs[d] = rs[d] || []).push(a); });
+  Object.keys(rs).forEach(d => add(d, 'audit', '🧹', '<b>All records cleared to start again</b> — ' + rs[d].length + ' line' + (rs[d].length === 1 ? '' : 's') +
+    ' removed. A copy of each is in Books → Audit.', rs[d][0].by));
+  S.audit.filter(a => a.action !== 'review' && !isResetAudit(a)).forEach(a => add(tsDate(a.ts), 'audit', '✎',
     '<b>' + (a.action === 'delete' ? 'Deleted' : 'Corrected') + ' a ' + esc((EDIT_SPEC[a.table]||{title:a.table}).title.toLowerCase()) + '</b> · ' + esc(a.reason) +
     ' · <span class="pill ' + auditState(a)[1] + '">' + auditState(a)[0] + '</span>', a.by));
   return E;
@@ -4256,22 +4723,23 @@ function renderDays(){
   renderFounding();
   const E = allEvents();
   const months = [...new Set(E.map(e => e.date.slice(0,7)).concat([today().slice(0,7)]))].filter(m => m <= today().slice(0,7)).sort().reverse();
-  const sel = $('dayMonth'), keep = sel.value;
-  sel.innerHTML = months.map(m => '<option value="' + m + '">' + monthName(m) + '</option>').join('');
-  sel.value = months.indexOf(keep) >= 0 ? keep : months[0];
+  const sel = $('dayMonth'), keep = DAY_M || sel.value;
+  sel.innerHTML = '<option value="all">All months — since day one</option>' + months.map(m => '<option value="' + m + '">' + monthName(m) + '</option>').join('');
+  sel.value = keep === 'all' || months.indexOf(keep) >= 0 ? keep : months[0];
+  DAY_M = sel.value;
   const one = $('dayDate').value, ym = sel.value;
   const q = ($('dayQ').value || '').trim().toLowerCase();
-  const list = E.filter(e => (one ? e.date === one : e.date.slice(0,7) === ym) && (DAY_F === 'all' || e.type === DAY_F) &&
+  const list = E.filter(e => (one ? e.date === one : ym === 'all' || e.date.slice(0,7) === ym) && (DAY_F === 'all' || e.type === DAY_F) &&
     (!q || (e.text + ' ' + e.by).toLowerCase().replace(/<[^>]+>/g,'').indexOf(q) >= 0));
   const byDay = {}; list.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
   const dayKeys = Object.keys(byDay).sort().reverse();
   $('dayPill').textContent = list.length + ' entr' + (list.length===1?'y':'ies');
   const order = { farm:0, sale:1, money:2, buy:3, check:4, audit:5 };
-  const paperNote = (!one && ym <= '2026-09') || (one && one <= '2026-09-19')
+  const paperNote = /^cleared/.test(String(st('founding_import') || '')) ? '' : (!one && (ym === 'all' || ym <= '2026-09')) || (one && one <= '2026-09-19')
     ? '<div class="alert gold"><span class="ic">📄</span><div><b>Before the app, the farm kept paper records.</b> August sales are in the app line by line. ' +
       'For 1–19 September only the weekly totals were on file, so sales are entered as period summaries (1–12 Sep and 13–19 Sep) and ' +
       'daily egg counts are held as the opening total. Type the individual September sales and days in from the paper register and ' +
-      'correct or delete the summaries with ✎ Fix.</div></div>' : '';
+      'correct or delete the summaries with ✎ Edit.</div></div>' : '';
   $('dayList').innerHTML = paperNote + (dayKeys.length ? dayKeys.map(d => {
     const ev = byDay[d].sort((a,b) => order[a.type] - order[b.type]);
     const sales = ev.filter(e => e.type === 'sale'), sr = sales.reduce((a,e)=>a+num(e.rec&&e.rec.amount),0), se = sales.reduce((a,e)=>a+num(e.rec&&e.rec.eggs),0);
@@ -4280,26 +4748,28 @@ function renderDays(){
       (sales.length ? '<p class="muted" style="margin:-4px 0 6px">Sales this day: ' + sales.length + ' · ' + se + ' eggs · <b>' + R2(sr) + '</b></p>' : '') +
       ev.map(e => '<div class="rec"><span class="d" style="width:26px;font-size:16px">' + e.icon + '</span><span class="m">' + e.text +
         (e.by ? '<br><span class="muted">' + esc(e.by) + '</span>' : '') + '</span>' + (e.table && e.rec ? edBtn(e.table, e.rec) : '') + '</div>').join('') + '</div>';
-  }).join('') : '<div class="card"><p class="muted">Nothing recorded ' + (one ? 'on ' + fmtD(one) : 'in ' + monthName(ym)) + (DAY_F !== 'all' || q ? ' that matches' : '') + '.</p></div>');
+  }).join('') : '<div class="card"><p class="muted">Nothing recorded ' + (one ? 'on ' + fmtD(one) : ym === 'all' ? 'yet' : 'in ' + monthName(ym)) + (DAY_F !== 'all' || q ? ' that matches' : '') + '.</p></div>');
 
   /* since day one */
-  const cap = S.expenses.filter(x => x.kind === 'capital').reduce((a,x)=>a+num(x.amount)+num(x.vat),0);
-  const run = S.expenses.filter(x => x.kind !== 'capital').reduce((a,x)=>a+num(x.amount)+num(x.vat),0);
+  const cap = ledgerCapital();
+  const run = S.expenses.filter(x => x.kind !== 'capital').reduce((a,x)=>a+costOf(x),0);
   const sold = S.sales.reduce((a,x)=>a+num(x.eggs),0), rand = S.sales.reduce((a,x)=>a+num(x.amount),0);
   const named = new Set(S.sales.map(x => String(x.customer).toLowerCase()).filter(n => !/walk/.test(n))).size;
   const first = E.map(e => e.date).sort()[0];
   const L = (k, v) => '<div class="line"><span>' + k + '</span><b>' + v + '</b></div>';
   $('sinceBox').innerHTML = L('First entry', first ? fmtD(first) + ' ' + first.slice(0,4) : '—') +
     L('Birds bought', batches().reduce((a,b)=>a+num(b.count),0) + ' in ' + batches().length + ' batches') +
-    L('Eggs collected (paper + app)', (stN('open_eggs') + S.records.reduce((a,r)=>a+num(r.eggs),0)).toLocaleString()) +
+    L(isCleared() ? 'Eggs collected' : 'Eggs collected (paper + app)', (openBal('open_eggs') + S.records.reduce((a,r)=>a+num(r.eggs),0)).toLocaleString()) +
     L('Eggs sold', sold.toLocaleString()) + L('Sales', R2(rand)) +
-    L('Named customers', named) + L('Capital spent (incl VAT)', R2(cap)) + L('Running costs (incl VAT)', R2(run)) +
+    L('Named customers', named) + L('Capital spent', R2(cap)) + L('Running costs', R2(run)) +
     L('Suppliers used', supState().cur.filter(x => x.status === 'used').length) +
     L('Corrections on the audit trail', S.audit.filter(a => a.action !== 'review').length);
 }
 function renderFounding(){
   const box = $('foundBox'); if(!box) return;
   const done = st('founding_import');
+  if(done && /^cleared/.test(String(done))){ box.innerHTML = '<div class="alert blue"><span class="ic">📒</span><div><b>Records ' + esc(String(done)) + '.</b> ' +
+      'Type each day in from the paper book, oldest first, with the date set to the day it happened.</div></div>'; return; }
   if(done){ box.innerHTML = can('admin') ? '<p class="muted" style="margin:0 0 8px">Day-one records loaded ' + esc(String(done)) +
       '. <a href="#" onclick="loadFounding();return false">Check for anything missing</a></p>' : ''; return; }
   box.innerHTML = '<div class="card" style="border:2px solid var(--gold)"><h2>📥 The records from day one are not loaded yet</h2>' +
@@ -4309,9 +4779,9 @@ function renderFounding(){
     (can('admin') ? '<button class="btn" onclick="loadFounding()">Load everything from day one</button>'
                   : '<p class="muted">The CEO or a manager loads these with one tap on this screen.</p>') + '</div>';
 }
-async function loadFounding(){
+async function loadFounding(skipAsk){
   if(!can('admin')) return toast('Only the CEO or a manager can do this');
-  if(!await ask({ title:'Load the records from day one?', text:'Everything from the paper records goes into the company book. Nothing is added twice.', ok:'Load them' })) return;
+  if(!skipAsk && !await ask({ title:'Load the records from day one?', text:'Everything from the paper records goes into the company book. Nothing is added twice.', ok:'Load them' })) return;
   try{
     toast('Loading…');
     const j = await api('importfounding', {});
@@ -4345,7 +4815,9 @@ function openQuick(){
     w && ['🛒','Buying list','Add or update','buy:list'],
     ['📜','Every entry','Look anything up','money:days']
   ].filter(Boolean);
-  $('quickGrid').innerHTML = items.map(x => '<button onclick="closeQuick();jumpTo(\'' + x[3] + '\')"><span class="ic">' + x[0] +
+  const FORM_OF = { 'rec:today':'today', 'rec:sales':'sales', 'rec:health':'health', 'rec:feed':'feed', 'rec:weights':'weights', 'rec:visitors':'visitors', 'money:ledger':'expense' };
+  items.forEach(x => { if(x[1] === 'A deposit') x[4] = 'deposit'; else if(x[1] === 'A receipt') x[4] = 'receipt'; else x[4] = FORM_OF[x[3]]; });
+  $('quickGrid').innerHTML = items.map(x => '<button onclick="closeQuick();' + (x[4] ? 'openForm(\'' + x[4] + '\')' : 'jumpTo(\'' + x[3] + '\')') + '"><span class="ic">' + x[0] +
     '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('');
   $('quick').classList.add('on');
 }
@@ -4423,7 +4895,7 @@ async function askText(title, text, placeholder, value){
    ===================================================================== */
 let PHOTO = { dep:null, rcp:null }, RCP_F = 'waiting';
 const FILECACHE = {};
-function bankState(){ return versions(S.banking); }
+function bankState(){ const v = versions(S.banking); v.cur = v.cur.filter(x => x.status !== 'removed'); return v; }
 function receiptBtn(expId){
   const r = bankState().cur.find(x => x.expense_id === expId && x.file_id);
   return r ? '<button class="edb" style="margin-right:4px" onclick="viewFile(\'' + esc(r.file_id) + '\')">📎</button>' : '';
@@ -4485,7 +4957,7 @@ async function saveDeposit(){
   ['dAmt','dRef','dNote'].forEach(i => $(i).value = ''); clearPhoto('dep');
   toast('Deposit of ' + R2(amount) + ' recorded');
 }
-const CAP_CATS = ['housing','livestock','setup'];
+const CAP_CATS = ['land','structure','cages','livestock','utilities','setup','housing'];
 async function saveReceipt(){
   if(!can('write')) return toast('Only the farm team posts receipts');
   const amount = num($('cAmt').value); if(!(amount > 0)) return toast('The amount on the receipt');
@@ -4495,7 +4967,14 @@ async function saveReceipt(){
   try{ file = await uploadPhoto('rcp', $('cSave')); }catch(e){ return toast(e.message); }
   const date = $('cDate').value || today(), sup = $('cSup').value.trim(), cat = $('cCat').value, me = (S.auth.me&&S.auth.me.name)||'me';
   let status = 'waiting', expense_id = '';
-  if(can('money') && $('cLedger').checked){
+  const dupR = can('money') && $('cLedger').checked ? findDupExpense(date, amount, '', sup) : null;
+  if(dupR){
+    const v = await ask({ title:'This may already be in the ledger', ok:'Link the photo to it — do not add again',
+      text:'In the ledger: ' + fmtD(dupR.date) + ' · ' + (dupR.description || dupR.category) + ' · ' + R2(costOf(dupR)) +
+        '\n\nIf it is the same purchase, the receipt is filed against that line and nothing is counted twice. Cancel if it is a different purchase.' });
+    if(v){ expense_id = dupR.id; status = 'booked'; }
+  }
+  if(!expense_id && can('money') && $('cLedger').checked){
     expense_id = uid('x'); status = 'booked';
     queue('expenses', { id:expense_id, date, kind: CAP_CATS.indexOf(cat) >= 0 ? 'capital' : 'operating', category:cat, description:what,
       supplier:sup, invoice:'', amount, vat:0, paid:'cash', by:me, ts:Date.now() });
@@ -4505,9 +4984,15 @@ async function saveReceipt(){
   ['cAmt','cWhat','cSup'].forEach(i => $(i).value = ''); clearPhoto('rcp');
   toast(status === 'booked' ? 'Receipt posted and in the ledger' : 'Receipt posted — a manager puts it in the ledger');
 }
-function bookReceipt(id){
+async function bookReceipt(id){
   if(!can('money')) return toast('Only the CEO or a manager writes to the ledger');
   const x = bankState().cur.find(r => r.id === id); if(!x) return;
+  const dup = findDupExpense(String(x.date), num(x.amount), x.reference, x.method);
+  if(dup && await ask({ title:'Already in the ledger?', ok:'Same purchase — link it', text:'In the ledger: ' + fmtD(dup.date) + ' · ' +
+      (dup.description || dup.category) + ' · ' + R2(costOf(dup)) + '\n\nLink this receipt to that line instead of adding it again? Cancel to add it as a new line.' })){
+    queue('banking', { ...x, rid:uid('bk'), status:'booked', expense_id:dup.id, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+    return toast('Receipt linked — counted once');
+  }
   const eid = uid('x');
   queue('expenses', { id:eid, date:x.date, kind: CAP_CATS.indexOf(x.category) >= 0 ? 'capital' : 'operating', category:x.category || 'other',
     description:x.note, supplier:x.method, invoice:x.reference, amount:x.amount, vat:0, paid:'cash', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
@@ -4600,7 +5085,7 @@ function renderBank(){
       '<span class="acts">' + (x.file_id ? '<button class="edb" onclick="viewFile(\'' + esc(x.file_id) + '\')">📎 Slip</button>' : '') +
       (can('recon') && x.status !== 'checked' ? '<button class="edb" onclick="checkDeposit(\'' + esc(x.id) + '\',\'checked\')">✓ On statement</button>' : '') +
       (can('recon') && x.status === 'recorded' ? '<button class="edb" onclick="checkDeposit(\'' + esc(x.id) + '\',\'query\')">Query</button>' : '') +
-      (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Fix</button>' : '') + '</span></span></div>';
+      (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Edit</button>' : '') + '</span></span></div>';
   }).join('') : '<p class="muted">No deposits recorded yet. The first one goes in on Friday or Sunday.</p>';
 
   const RS = { waiting:['Waiting for the ledger','y'], booked:['In the ledger','g'], filed:['Not for the ledger',''] };
@@ -4612,7 +5097,7 @@ function renderBank(){
       (x.method ? ' · ' + esc(x.method) : '') + '<br><span class="muted">' + esc(x.category) + ' · posted by ' + esc(x.by) + '</span> <span class="pill ' + st[1] + '">' + st[0] + '</span>' +
       '<span class="acts">' + (x.file_id ? '<button class="edb" onclick="viewFile(\'' + esc(x.file_id) + '\')">📎 Receipt</button>' : '') +
       (can('money') && x.status === 'waiting' ? '<button class="edb" onclick="bookReceipt(\'' + esc(x.id) + '\')">➕ To ledger</button><button class="edb" onclick="fileReceipt(\'' + esc(x.id) + '\')">Not needed</button>' : '') +
-      (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Fix</button>' : '') + '</span></span></div>';
+      (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Edit</button>' : '') + '</span></span></div>';
   }).join('') : '<p class="muted">' + (RCP_F === 'waiting' ? 'Nothing waiting. Receipts posted by the team appear here until they are in the ledger.' : 'No receipts yet.') + '</p>';
 }
 document.querySelectorAll('#rcpFilter button').forEach(b => b.onclick = () => {
@@ -5033,7 +5518,28 @@ async function makeCode(){
 }
 
 /* ---------- setup ---------- */
+/* Compares each entry's date with the moment it was typed in. If one kind of entry is mostly a day
+   EARLIER than it was typed, the farm sheet is shifting that column's dates (a time-zone setting). */
+function dateCheck(){
+  const T = [['records','Daily records'],['sales','Sales'],['weights','Weights'],['health','Health'],['feed','Feed'],['water','Water'],['expenses','Money out'],['visitors','Visitors']];
+  return T.map(([k, label]) => {
+    let same = 0, early = 0, late = 0, n = 0;
+    (S[k] || []).forEach(r => { const ts = num(r.ts); if(ts < 1.7e12) return; const t = tsDate(ts), d = String(r.date).slice(0,10); if(!/^\d{4}-\d\d-\d\d$/.test(d)) return;
+      n++; if(d === t) same++; else if(d === addD(t, -1)) early++; else if(d === addD(t, 1)) late++; });
+    return { k, label, n, same, early, late, flag: n >= 3 && early > same };
+  }).filter(x => x.n);
+}
+function renderDateCheck(){
+  const box = $('dateCheck'); if(!box) return;
+  const D = dateCheck(), bad = D.filter(x => x.flag);
+  box.innerHTML = '<p class="muted" style="margin:-4px 0 8px">For each kind of entry: how many carry the same date as the day they were typed in, and how many are one day earlier. ' +
+    'Back-dated entries are normal; a kind that is <b>mostly</b> one day early means the farm sheet is moving its dates.</p>' +
+    (bad.length ? '<div class="alert red"><span class="ic">📅</span><div><b>' + bad.map(x => x.label).join(', ') + ' look shifted a day early.</b> Send a screenshot of this card to Warren.</div></div>'
+                : '<div class="alert green"><span class="ic">✅</span><div>No shift found.</div></div>') +
+    D.map(x => '<div class="line"><span>' + x.label + '</span><b>' + x.same + ' same day · ' + x.early + ' a day early' + (x.late ? ' · ' + x.late + ' a day late' : '') + '</b></div>').join('');
+}
 function renderSetup(){
+  try{ renderDateCheck(); }catch(e){}
   $('acName').textContent = (S.auth.me && S.auth.me.name) || '—';
   $('acRole').textContent = ROLE[myRole()] || '—';
   $('acFarm').textContent = S.auth.farm || 'Zondi Horizon Farms';
@@ -5043,9 +5549,11 @@ function renderSetup(){
   const set = [['pTraySize','tray_size'],['pTray','tray_price'],['pSingle','single_price'],
     ['pTarget','target_tray_price'],['pBagKg','bag_kg'],['pBagPrice','bag_price'],
     ['pGrams','grams_per_bird'],['pPayroll','payroll_month'],['pWater','water_month'],
-    ['pOther','other_month'],['pTargetWk','weekly_target'],['pLead','lead_days'],['pCapex','open_capex'],
+    ['pOther','other_month'],['pTargetWk','weekly_target'],['pLead','lead_days'],
     ['pND','nd_interval'],['pWorm','deworm_interval'],['pMite','mite_interval'],['pWeigh','weigh_interval']];
   set.forEach(([id,k]) => { const el=$(id); if(el && document.activeElement!==el) el.value = S.settings[k]; });
+  if($('pVat') && document.activeElement !== $('pVat')) $('pVat').value = S.settings.vat_registered === 'yes' ? 'yes' : 'no';
+  if($('pCapexView')) $('pCapexView').textContent = R2(ledgerCapital()) + ' · ' + S.expenses.filter(x => x.kind === 'capital').length + ' line(s)';
 
   $('traySize').textContent = stN('tray_size');
   $('bagKg').textContent = stN('bag_kg');
@@ -5103,9 +5611,10 @@ function saveSettings(){
   const set = [['pTraySize','tray_size'],['pTray','tray_price'],['pSingle','single_price'],
     ['pTarget','target_tray_price'],['pBagKg','bag_kg'],['pBagPrice','bag_price'],
     ['pGrams','grams_per_bird'],['pPayroll','payroll_month'],['pWater','water_month'],
-    ['pOther','other_month'],['pTargetWk','weekly_target'],['pLead','lead_days'],['pCapex','open_capex'],
+    ['pOther','other_month'],['pTargetWk','weekly_target'],['pLead','lead_days'],
     ['pND','nd_interval'],['pWorm','deworm_interval'],['pMite','mite_interval'],['pWeigh','weigh_interval']];
   set.forEach(([id,k]) => { if($(id) && $(id).value !== '') S.settings[k] = num($(id).value); });
+  if($('pVat')) S.settings.vat_registered = $('pVat').value;
   S.settingsDirty = true; save(); renderAll(); syncNow(true);
   toast('Saved');
 }
@@ -5176,6 +5685,173 @@ async function copyLink(){
   catch(e){ ask({ title:'Copy this link', text:'Press and hold to copy.', fields:[{ label:'', value:appLink(), readonly:true }], ok:'Done', cancel:false }); }
 }
 
+
+/* =====================================================================
+   3.8 APP SHELL — stories, the farm feed, slide-up forms, pull to refresh
+   ===================================================================== */
+const FIRST = n => String(n || '').replace(/\(.*?\)/g, '').trim().split(/\s+/)[0] || '';
+function avColor(name){
+  const P = ['#3f6b3a','#c76f1e','#2c5f8a','#7a4fa0','#a8433a','#2f7d6d','#8a6d1e','#4f6d8a'];
+  let h = 0; String(name || '').split('').forEach(ch => h = (h * 31 + ch.charCodeAt(0)) >>> 0); return P[h % P.length];
+}
+function greet(){ const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+const VIEW_TITLE = { rec:['Records','Eggs, sales, weights, health, feed and visitors'], tasks:['Tasks','What to do today, this week and this month'],
+  money:['Books','Every entry, banking, the ledger and the money'], buy:['Buying','The buying list and every supplier'], research:['Research','Search, symptoms, calculators and prices'],
+  kb:['Knowledge','Everything about keeping layers'], help:['Help','How to use the app'], team:['Team','People, roles and invite codes'], setup:['Setup','The flock, prices, costs and your account'] };
+function setBigTitle(v){
+  if(!$('btH')) return;
+  if(v === 'home'){
+    const c = calc(), me = S.auth.me;
+    $('btH').textContent = greet() + (me ? ', ' + FIRST(me.name) : '');
+    $('btSub').textContent = new Date().toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long' }) + ' · ' + c.birds + ' birds';
+  } else { const t = VIEW_TITLE[v] || ['','']; $('btH').textContent = t[0]; $('btSub').textContent = t[1]; }
+}
+addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 44), { passive:true });
+
+/* ---- the avatar menu ---- */
+function renderMe(){
+  const me = S.auth.me; if(!me || !$('meIni')) return;
+  $('meIni').textContent = initials(me.name);
+  if($('profile')) $('profile').innerHTML = '<div class="pav">' + initials(me.name) + '</div><div class="pw"><b>' + esc(me.name) + '</b><span>' +
+    (ROLE[me.role] || '') + ' · ' + esc(S.auth.farm || 'Zondi Horizon Farms') + '</span><span>' +
+    (S.lastSync ? 'Synced ' + new Date(S.lastSync).toLocaleTimeString('en-ZA', { hour:'2-digit', minute:'2-digit' }) : 'Not synced yet') + ' · app ' + APP_VERSION + '</span></div>';
+  const card = document.querySelector('#sheet .sheet-card');
+  if(card && !card.querySelector('.sheet-foot')){ const f = document.createElement('div'); f.className = 'sheet-foot'; f.textContent = 'Flock Tracker · A Zai Sphere app'; card.appendChild(f); }
+}
+
+/* ---- stories: today at a glance, one ring each ---- */
+function renderStories(){
+  const box = $('stories'); if(!box) return;
+  const c = calc(), t = today(), w = can('write');
+  const rec = S.records.find(r => r.date === t);
+  const salesT = S.sales.filter(x => x.date === t), randT = salesT.reduce((a,x) => a + num(x.amount), 0);
+  indexTicks();
+  const D = dailyItems(c), jobs = D.filter(it => it[0] === 'record' ? !!rec : (tickOf('daily', t, it[0]) || {}).done).length;
+  const late = num((document.querySelector('.sb-tasks') || {}).textContent);
+  const ws = batches().map(b => wSessions(b.id)[0]).filter(Boolean).sort((a,b) => b.date.localeCompare(a.date))[0];
+  const weighDue = !ws || days(ws.date, t) >= (stN('weigh_interval') || 30);
+  const deps = bankState().cur.filter(x => x.kind === 'deposit').sort((a,b) => String(b.date).localeCompare(String(a.date)));
+  const cashSince = S.sales.filter(x => (x.paid || 'cash') === 'cash' && (!deps[0] || x.date > deps[0].date)).reduce((a,x) => a + num(x.amount), 0);
+  const depDay = [0,5].indexOf(new Date().getDay()) >= 0;
+  const S_ = [
+    ['eggs','🥚','Eggs', rec ? num(rec.eggs) : 'Due', rec ? 'done' : (new Date().getHours() >= 18 ? 'late' : 'due'), () => w ? openForm('today') : jumpTo('rec:today')],
+    ['sales','💵','Sales', salesT.length ? R(randT) : (c.stock >= 30 ? c.stock + ' eggs' : '—'), salesT.length ? 'done' : c.stock >= 60 ? 'due' : '', () => w ? openForm('sales') : jumpTo('rec:sales')],
+    ['jobs','✅','Jobs', jobs + '/' + D.length, jobs >= D.length ? 'done' : 'due', () => go('tasks')],
+    ['feed','🌾','Feed', c.boughtKg > 0 ? Math.floor(c.cover) + (Math.floor(c.cover) === 1 ? ' day' : ' days') : '—', !(c.boughtKg > 0) ? '' : c.cover <= c.lead ? 'late' : c.cover <= c.lead + 5 ? 'due' : 'done', () => w ? openForm('feed') : jumpTo('rec:feed')],
+    ['late','⏰','Overdue', late ? late : '✓', late ? 'late' : 'done', () => jumpTo(num((document.querySelector('.sb-tasks')||{dataset:{}}).dataset.health) ? 'tasks:health' : 'tasks:equip')],
+    ['weigh','⚖️','Weigh', ws ? ws.avg.toFixed(2) : 'Due', weighDue ? 'due' : 'done', () => w ? openForm('weights') : jumpTo('rec:weights')],
+    ['bank','🏦','Bank', cashSince > 0 ? R(cashSince) : '✓', cashSince > 0 && (depDay || cashSince > 1500) ? 'due' : cashSince > 0 ? '' : 'done', () => w ? openForm('deposit') : jumpTo('money:bank')]
+  ];
+  STORY_GO = S_.map(x => x[5]);
+  box.innerHTML = S_.map((x, i) => '<button class="story ' + x[4] + '" onclick="STORY_GO[' + i + ']()" aria-label="' + x[2] + ': ' + esc(String(x[3])) + '">' +
+    '<span class="ring"><span class="face">' + x[1] + '</span><span class="val">' + esc(String(x[3])) + '</span></span><small>' + x[2] + '</small></button>').join('');
+}
+let STORY_GO = [];
+
+/* ---- the farm feed: everything the team records, newest first ---- */
+let FEED_N = 15, FEED_IO = null;
+function feedKey(e){
+  if(e.table && e.rec) return e.table + ':' + recKey(e.table, e.rec);
+  let h = 0; String(e.date + e.text).split('').forEach(ch => h = (h * 31 + ch.charCodeAt(0)) >>> 0); return 'x:' + h.toString(36);
+}
+function kudosFor(k){ return liveChecks().filter(c => c.list === 'kudos' && c.period === k && c.done); }
+function giveKudos(k){
+  if(!can('write')) return toast('Only the farm team can give a well done');
+  const me = (S.auth.me && S.auth.me.name) || 'me', mine = tickOf('kudos', k, me);
+  queue('checks', { id:uid('k'), list:'kudos', period:k, item:me, done: !(mine && mine.done), note:'', by:me, ts:Date.now() });
+  try{ navigator.vibrate && navigator.vibrate(10); }catch(e){}
+}
+function feedItems(){
+  const t = today();
+  return allEvents().filter(e => e.date <= t && e.type !== 'audit').map(e => {
+    const ts = e.rec && num(e.rec.ts) > 1.7e12 ? num(e.rec.ts) : Date.parse(e.date + 'T12:00:00');
+    return { ...e, ts, key: feedKey(e) };
+  }).sort((a,b) => b.ts - a.ts);
+}
+function dayLabel(d){
+  const t = today(); if(d === t) return 'Today'; if(d === addD(t, -1)) return 'Yesterday';
+  return new Date(d + 'T00:00:00').toLocaleDateString('en-ZA', { weekday:'short', day:'numeric', month:'short', year: d.slice(0,4) === t.slice(0,4) ? undefined : 'numeric' });
+}
+function renderFeed(){
+  const box = $('feed'); if(!box) return;
+  indexTicks();
+  const all = feedItems(), show = all.slice(0, FEED_N), me = (S.auth.me && S.auth.me.name) || '';
+  let lastDay = '';
+  const KIND = { farm:'Farm', sale:'Sale', money:'Money', buy:'Buying', check:'Checks' };
+  box.innerHTML = show.length ? show.map(e => {
+    const day = tsDate(e.ts), head = day !== lastDay ? '<div class="feed-day"><span>' + dayLabel(day) + '</span></div>' : '';
+    lastDay = day;
+    const author = e.by || 'Zondi Horizon', paper = /paper/.test(author);
+    const k = kudosFor(e.key), mineOn = k.some(x => x.item === me);
+    const late = e.date !== day ? ' · for ' + fmtD(e.date) : '';
+    return head + '<article class="post"><div class="post-h"><span class="pav" style="background:' + (paper ? '#9a917f' : avColor(author)) + '">' + (paper ? '📄' : initials(author)) + '</span>' +
+      '<span class="who"><b>' + esc(author === 'from the paper records' ? 'Paper records' : author) + '</b><span>' + (e.ts > 1.7e12 && e.rec && num(e.rec.ts) > 1.7e12 ? agoTxt(e.ts) : fmtD(e.date)) + late + ' · ' + (KIND[e.type] || '') + '</span></span>' +
+      '<span class="kind">' + e.icon + '</span></div><div class="post-b">' + e.text + '</div>' +
+      '<div class="post-f"><button class="kudos' + (mineOn ? ' on' : '') + '" onclick="giveKudos(\'' + esc(e.key) + '\')"' + (can('write') ? '' : ' disabled') + '>🙌 <span>' + (mineOn ? 'You said well done' : 'Well done') + '</span>' +
+        (k.length ? ' <span class="n">· ' + k.length + '</span>' : '') + '</button><span class="grow"></span>' +
+        '<a href="#" onclick="openDay(\'' + e.date + '\');return false">Open the day →</a></div></article>';
+  }).join('') + (all.length > FEED_N ? '<button class="feed-more" id="feedMore" onclick="moreFeed()">Show more</button>' : '<div class="feed-end">That is everything since day one 🌱</div>')
+    : '<div class="post"><div class="post-b">Nothing recorded yet. Tap ＋ to record the first eggs, sale or feed delivery and it shows up here for the whole team.</div></div>';
+  if(FEED_IO) FEED_IO.disconnect();
+  const more = $('feedMore');
+  if(more && 'IntersectionObserver' in window){ FEED_IO = new IntersectionObserver(es => { if(es[0].isIntersecting) moreFeed(); }, { rootMargin:'300px' }); FEED_IO.observe(more); }
+}
+function moreFeed(){ FEED_N += 15; renderFeed(); }
+function openDay(d){ DAY_M = d.slice(0,7); DAY_F = 'all'; jumpTo('money:days'); if($('dayDate')){ $('dayDate').value = d; } document.querySelectorAll('#dayFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === 'all')); renderDays(); }
+
+/* ---- forms that slide up from the bottom ---- */
+const FORMS = { today:['saveToday','Eggs today'], sales:['saveSale','A sale'], weights:['saveWeight','Weigh birds'], health:['saveHealth','Death or treatment'],
+  feed:['saveFeed','Feed or water'], visitors:['saveVisitor','A visitor'], expense:['saveExpense','Money out'], deposit:['saveDeposit','A deposit'], receipt:['saveReceipt','A receipt'] };
+const BURST = { records:'Day saved', sales:'Sale saved', weights:'', health:'Saved', feed:'Feed added', water:'Water logged', visitors:'Visitor signed in', expenses:'In the ledger', banking:'Posted' };
+let FS = null;
+function openForm(key){
+  const f = FORMS[key]; if(!f) return;
+  if(key === 'expense' ? !can('money') : !can('write')) return toast('Your role can look but not record');
+  if(FS) closeForm();
+  const btn = document.querySelector('[onclick^="' + f[0] + '("]'); if(!btn) return;
+  const card = btn.closest('.card'), ph = document.createComment('form-' + key);
+  card.parentNode.insertBefore(ph, card);
+  FS = { key, card, ph };
+  $('fsTitle').textContent = f[1]; $('fsBody').appendChild(card);
+  card.classList.remove('locked');
+  $('formSheet').classList.add('on'); document.body.classList.add('sheet-open');
+  if(key === 'weights') renderWeighLive();
+}
+function closeForm(){
+  if(!FS) return;
+  FS.ph.parentNode.insertBefore(FS.card, FS.ph); FS.ph.remove(); FS = null;
+  $('formSheet').classList.remove('on'); document.body.classList.remove('sheet-open');
+  applyRole();
+}
+function burst(txt){
+  const b = $('burst'); if(!b) return;
+  $('burstTxt').textContent = txt || 'Saved';
+  b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  try{ navigator.vibrate && navigator.vibrate([12, 40, 18]); }catch(e){}
+}
+function savedFromSheet(kind){
+  if(!FS || !(kind in BURST)) return;
+  if(FS.key === 'weights' && kind === 'weights') return;
+  setTimeout(() => { closeForm(); burst(BURST[kind]); }, 60);
+}
+
+/* ---- pull down to sync ---- */
+(function(){
+  let y0 = null, dy = 0, busy = false;
+  const ptr = $('ptr'); if(!ptr) return;
+  addEventListener('touchstart', e => { y0 = (scrollY <= 0 && !document.body.classList.contains('sheet-open') && !document.querySelector('.modal.on,.sheet.on')) ? e.touches[0].clientY : null; dy = 0; }, { passive:true });
+  addEventListener('touchmove', e => { if(y0 === null || busy) return; dy = Math.max(0, e.touches[0].clientY - y0);
+    ptr.style.opacity = Math.min(1, dy / 60); ptr.style.transform = 'translateY(' + (Math.min(dy, 90) - 60) + 'px) rotate(' + dy * 3 + 'deg)'; }, { passive:true });
+  addEventListener('touchend', async () => {
+    if(y0 === null || busy){ y0 = null; return; }
+    y0 = null;
+    if(dy > 70 && S.auth.token){ busy = true; ptr.classList.add('go'); ptr.style.transform = 'translateY(20px)';
+      try{ await syncNow(); }catch(e){}
+      busy = false; ptr.classList.remove('go'); }
+    ptr.style.opacity = 0; ptr.style.transform = 'translateY(-60px)';
+  });
+})();
+
 /* ---------- render + nav ---------- */
 function applyRole(){
   const write = can('write'), admin = can('admin');
@@ -5186,13 +5862,15 @@ function applyRole(){
   document.querySelectorAll('.money-only').forEach(el => el.classList.toggle('locked', !can('money')));
   document.querySelectorAll('.recon-only').forEach(el => el.classList.toggle('locked', !can('recon')));
   document.querySelectorAll('.adm').forEach(el => el.style.display = isAdmin() ? '' : 'none');
+  document.querySelectorAll('.ceo-only').forEach(el => el.style.display = myRole() === 'ceo' ? '' : 'none');
   document.querySelectorAll('.write-only').forEach(el => el.style.display = write ? '' : 'none');
   if(!isAdmin() && $('v-team').classList.contains('on')) go('home');
 }
 function renderAll(){
   const parts = [renderHome, renderLists, renderMoney, renderBooks, renderSetup, renderTasks,
                  renderVisitors, renderBuyQuiet, renderAudit, renderKPIs, renderDays, renderToday, renderBank, renderResearchQuiet, renderSelling,
-                 renderEggChart, renderPLChart, renderTodayDone, applyRole, decorateTips];
+                 renderEggChart, renderPLChart, renderTodayDone, applyRole, decorateTips, renderStories, renderMe,
+                 () => { if($('v-home').classList.contains('on')) renderFeed(); }, () => setBigTitle((document.querySelector('.view.on') || {id:'v-home'}).id.slice(2))];
   parts.forEach(fn => { try{ fn(); }catch(e){ console.error(fn.name, e); } });
 }
 
@@ -5200,6 +5878,8 @@ function renderAll(){
 const MORE_VIEWS = ['buy','research','kb','help','team','setup'];
 function go(v){
   if(v === 'more'){ openSheet(); return; }
+  if(v === 'create'){ openQuick(); return; }
+  if(FS) closeForm();
   closeSheet();
   if(!$('v-'+v)) v = 'home';
   document.querySelectorAll('#side button, nav#bottom button').forEach(x => {
@@ -5216,6 +5896,8 @@ function go(v){
   if(v==='research') renderResearch();
   const VT = { home:'Zondi Horizon Farms', rec:'Record', tasks:'Tasks', money:'Books', buy:'Buying', research:'Research', kb:'Knowledge', help:'Help', team:'Team', setup:'Setup' };
   const h1 = document.querySelector('header .brand h1'); if(h1) h1.textContent = VT[v] || 'Zondi Horizon Farms';
+  setBigTitle(v); document.body.dataset.view = v;
+  if(v === 'home') renderFeed();
   try{ history.replaceState(null,'','#'+v); }catch(e){}
   window.scrollTo({ top:0, behavior:'smooth' });
 }
@@ -5223,7 +5905,7 @@ function openSheet(){ $('sheet').classList.add('on'); }
 function closeSheet(){ $('sheet').classList.remove('on'); }
 document.querySelectorAll('#side button, nav#bottom button, #sheet button[data-v]')
   .forEach(b => b.onclick = () => go(b.dataset.v));
-document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeSheet(); hideTip(); closeEditor(); closeQuick(); closeViewer(); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeSheet(); hideTip(); closeEditor(); closeQuick(); closeViewer(); closeForm(); } });
 document.querySelectorAll('#bookTabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#bookTabs button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
@@ -5238,7 +5920,7 @@ document.querySelectorAll('#recTabs button').forEach(b => b.onclick = () => {
   $('r-'+b.dataset.r).classList.add('on');
 });
 refreshInstall();
-fillCountries('gCC','27'); fillCountries('gCC2','27'); fillCountries('sCC','27');
+fillCountries('gCC','27'); fillCountries('gCC2','27'); fillCountries('sCC','27'); fillCats();
 ['gPhone','gCC'].forEach(id => $(id).addEventListener('input', () => phoneHint('gPhone','gCC','gPhoneHint')));
 ['gPhone2','gCC2'].forEach(id => $(id).addEventListener('input', () => phoneHint('gPhone2','gCC2','gPhoneHint2')));
 ['sTrays','sSingles'].forEach(id => $(id).addEventListener('input', priceSale));
