@@ -1,4 +1,24 @@
-# Zondi Horizon Flock Tracker — app 3.8 (18 November 2026)
+# Zondi Horizon Flock Tracker — app 3.8.1 (21 November 2026)
+
+## ⚠️ Do this first: update the farm sheet (Code.gs) — once
+On 21 November the live farm sheet was still running **Code.gs 3.4**. Deposits, receipts, photos,
+research notes and shop prices only arrived in **Code.gs 3.6**, so the 3.4 sheet quietly ignored
+them. That is why a deposit showed for a moment and then disappeared.
+
+1. Find **`backend/Code.gs`** inside the **3.6 zip** (zondi-horizon-app.zip, sent with version 3.6).
+2. Open the farm Google Sheet → **Extensions → Apps Script** → select **everything** in Code.gs → delete → paste the 3.6 Code.gs → **Save**.
+3. **Deploy → Manage deployments → ✏️ → Version: New version → Deploy.** (Never "New deployment".)
+4. In the Apps Script editor pick **setup** in the function list and **Run** it once, then allow access. This creates the Banking, Research and Prices tabs and the private photo folder.
+5. Check: open the farm address in a browser — it should say version **3.6**. In the app, Setup → My account → **Farm sheet** should say *up to date*.
+
+## App 3.8.1 (GitHub only)
+- **Nothing that the farm sheet cannot store is thrown away any more.** Deposits, receipts, notes and prices the sheet does not accept now stay on the phone, on screen, with a red notice, and are sent automatically after the update. Photos stay on the phone too until the sheet can take them.
+- **Setup → My account** shows which Code.gs the farm sheet runs. The CEO and managers get a notice on Home while it is too old.
+- Deposits typed in **before this version** were lost by the old sheet and need typing in again after the update.
+
+---
+
+# Earlier: app 3.8 (18 November 2026)
 
 **GitHub only — do not touch Code.gs.** Upload `index.html`, `kb.js`, `sw.js` and the whole `icons`
 folder. Netlify updates every phone by itself; Setup → My account should then say app 3.8.

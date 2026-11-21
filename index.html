@@ -1685,6 +1685,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
       <div class="line"><span>Role</span><b id="acRole">—</b></div>
       <div class="line"><span>Farm</span><b id="acFarm">—</b></div>
       <div class="line"><span>Last sync</span><b id="acSync">—</b></div>
+      <div class="line"><span>Farm sheet (Code.gs)</span><b id="acBackend">—</b></div>
     </div>
     <div class="sp"></div>
     <button class="btn ghost sm" onclick="signOut()">Sign out</button>
@@ -1857,7 +1858,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.8';
+const APP_VERSION = '3.8.1';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -2382,6 +2383,13 @@ async function api(action, payload){
   if(!j.ok) throw new Error(j.error || 'Something went wrong');
   return j;
 }
+/* the farm sheet says which Code.gs it runs; deposits, receipts, notes and prices need 3.6 or later */
+let BACKEND_CHECKED = false;
+function checkBackend(){
+  if(BACKEND_CHECKED) return; BACKEND_CHECKED = true;
+  const url = farmUrl(); if(!/^https:/.test(url)) return;
+  fetch(url, { redirect:'follow' }).then(r => r.json()).then(j => { if(j && j.version){ S.backendVer = String(j.version); save(); renderAll(); } }).catch(() => {});
+}
 /* ---------- who is online — everyone's last sync, kept by the farm sheet ---------- */
 const VIEW_NAME = { home:'Home', rec:'Record', tasks:'Tasks', money:'Books', buy:'Buying', research:'Research', kb:'Knowledge', help:'Help', team:'Team', setup:'Setup' };
 function agoTxt(ts){
@@ -2644,8 +2652,14 @@ async function syncNow(quiet){
   }
   syncing = true; setBar('pend','Syncing…');
   try{
+    /* photos kept on the phone go first; an entry is only sent once its photo is safely stored */
+    for(const x of (S.q.banking || [])){
+      if(!x.pending_photo) continue;
+      try{ const u = await api('upload', x.pending_photo); x.file_id = u.file_id; x.file_name = u.file_name; delete x.pending_photo; save(); }
+      catch(e){ if(!/unknown action/i.test(e.message)) break; }
+    }
     const body = {};
-    Object.keys(S.q).forEach(k => body[k] = S.q[k].slice());      // a snapshot of what is being sent
+    Object.keys(S.q).forEach(k => body[k] = S.q[k].filter(x => !x.pending_photo));      // a snapshot of what is being sent
     if(isAdmin() && S.settingsDirty) body.settings = S.settings;
     body.here = (document.querySelector('.view.on') || { id:'' }).id.replace('v-', '');
     const j = await api('sync', body);
@@ -2653,10 +2667,15 @@ async function syncNow(quiet){
     if(j.waiting){ S.auth.me = j.me; save(); showGate('pending'); syncing=false; return; }
     S.auth.me = j.me; S.auth.farm = j.farm;
     S.online = Array.isArray(j.online) ? j.online : null; renderOnline();
+    checkBackend();
     normalise(j);
-    /* anything tapped while this sync was in flight stays queued and stays on screen */
+    /* anything tapped while this sync was in flight stays queued and stays on screen.
+       An older farm sheet ignores kinds of records it does not know (it sends no list back for them):
+       those stay queued on this phone, and show, until the farm sheet is updated — they are never dropped. */
+    const heldKinds = Object.keys(S.q).filter(k => (body[k] || []).length && !['edits','reviews'].includes(k) && j[k] === undefined);
+    S.held = heldKinds.concat((S.q.banking || []).some(x => x.pending_photo) && heldKinds.indexOf('banking') < 0 ? ['banking'] : []);
     Object.keys(S.q).forEach(k => {
-      const sent = body[k] || [];
+      const sent = heldKinds.indexOf(k) >= 0 ? [] : (body[k] || []);
       S.q[k] = S.q[k].filter(x => sent.indexOf(x) < 0);
       S.q[k].forEach(x => {
         if(k === 'edits') applyEditLocal(x);
@@ -2665,7 +2684,9 @@ async function syncNow(quiet){
         else if(!S[k].some(y => (y.rid || y.id) === (x.rid || x.id))) S[k].push(x);
       });
     });
-    if(queued()) setTimeout(() => syncNow(true), 1500);
+    /* try again soon only for records the farm sheet can take; held ones wait for the next normal sync */
+    const retry = Object.keys(S.q).filter(k => heldKinds.indexOf(k) < 0).reduce((a,k) => a + S.q[k].filter(x => !x.pending_photo).length, 0);
+    if(retry) setTimeout(() => syncNow(true), 1500);
     if(body.settings) S.settingsDirty = false; else if(S.settingsDirty) setTimeout(() => syncNow(true), 1500);
     S.lastSync = Date.now(); S.pending = num(j.pending);
     save(); renderAll();
@@ -2919,6 +2940,15 @@ function renderHome(){
 let ALERTS_ALL = false;
 function renderAlerts(c){
   const A = [];
+  if(S.backendVer && parseFloat(S.backendVer) < 3.6 && isAdmin())
+    A.push(['red','🛠️','<b>The farm sheet runs Code.gs ' + esc(S.backendVer) + '.</b> Deposits, receipts, photos, research notes and shop prices need Code.gs 3.6 or later, ' +
+      'so they are not being stored on the farm sheet. Paste the newer Code.gs into Apps Script and deploy a new version (steps in NEXT-STEPS).']);
+  if(S.held && S.held.length){
+    const NM = { banking:'deposits and receipts', research:'research notes', prices:'shop prices' };
+    const n = S.held.reduce((a,k) => a + (S.q[k] || []).length, 0);
+    A.push(['red','📲','<b>' + n + ' record' + (n === 1 ? '' : 's') + ' (' + S.held.map(k => NM[k] || k).join(', ') + ') ' + (n === 1 ? 'is' : 'are') + ' saved on this phone only.</b> The farm sheet is on an older version and cannot store them yet. ' +
+      'Keep this phone signed in. The CEO or a manager updates the farm sheet (Code.gs) once, and they are sent automatically.']);
+  }
   const gap = c.soldTotal + S.records.reduce((a,r)=>a+num(r.broken),0) - c.eggsTotal;
   if(gap > 0) A.push(['gold','🧮','<b>The egg records are ' + gap + ' eggs short.</b> More eggs were sold or broken than were recorded as collected. Type in the missing collection days so the stock is right. <a href="#" onclick="openDays(\'farm\');return false">See the egg records</a>']);
   if(c.withdraw) A.push(['red','🚫','<b>Do not sell eggs.</b> Withdrawal period after ' +
@@ -4943,6 +4973,11 @@ async function uploadPhoto(which, btn){
   try{ const j = await api('upload', { name:ph.name, mime:ph.mime, data:ph.data });
        if(ph.preview) FILECACHE[j.file_id] = ph.preview;
        return { file_id:j.file_id, file_name:j.file_name }; }
+  catch(e){
+    /* the farm sheet cannot take photos yet (older Code.gs): keep the photo on this phone and send it later */
+    if(/unknown action/i.test(e.message)){ toast('Photo kept on this phone — it is sent when the farm sheet is updated'); return { pending_photo:{ name:ph.name, mime:ph.mime, data:ph.data } }; }
+    throw e;
+  }
   finally{ btn.disabled = false; btn.textContent = old; }
 }
 async function saveDeposit(){
@@ -5543,6 +5578,8 @@ function renderSetup(){
   $('acName').textContent = (S.auth.me && S.auth.me.name) || '—';
   $('acRole').textContent = ROLE[myRole()] || '—';
   $('acFarm').textContent = S.auth.farm || 'Zondi Horizon Farms';
+  if($('acBackend')) $('acBackend').innerHTML = !S.backendVer ? '—' : esc(S.backendVer) +
+    (parseFloat(S.backendVer) < 3.6 ? ' <span class="pill r">update needed</span>' : ' <span class="pill g">up to date</span>');
   $('acSync').textContent = S.lastSync ? new Date(S.lastSync).toLocaleString('en-ZA',
     { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : 'never';
 
