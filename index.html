@@ -488,6 +488,42 @@ nav#bottom .badge{top:3px}
 .cap-row span,.cap-row b{position:relative;z-index:1}.cap-row i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft)}
 .cap-goal .line b,#capCard h2 .pill{white-space:nowrap}
 .cap-goal{margin-top:12px;padding:11px 12px;border-radius:14px;border:1.5px dashed var(--line)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 8px}
+.cal-head b{font-size:17px}
+.cal-nav{width:38px;height:38px;border-radius:99px;border:none;background:var(--bg);font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
+.cal-nav[disabled]{opacity:.3;cursor:default}
+.cal-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-w{font-size:10.5px;font-weight:700;color:var(--ink-3);text-align:center;text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px}
+.cal-d{aspect-ratio:1/1.05;min-width:0;border:none;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:inherit;color:var(--ink);padding:2px}
+.cal-d b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.cal-d.ok{background:var(--accent-soft)}.cal-d.ok b{color:var(--accent)}
+.cal-d.miss{background:var(--red-soft);box-shadow:inset 0 0 0 1.5px #e6a597}.cal-d.miss b{color:var(--red)}
+.cal-d.before,.cal-d.future{opacity:.4}
+.cal-d.due{background:var(--gold-soft)}.cal-d.due b{color:#8a6209}
+.cal-d.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal-d.sel{background:var(--ink)!important}.cal-d.sel b{color:#fff!important}
+.cal-dots{display:flex;gap:2px;min-height:6px;flex-wrap:wrap;justify-content:center}
+.cal-dots i{width:6px;height:6px;border-radius:99px;display:block}
+.cal-key{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11.5px;color:var(--ink-2)}
+.cal-key span{display:inline-flex;align-items:center;gap:5px}
+.cal-key i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.cal-key .k-ok{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}.cal-key .k-miss{background:var(--red-soft);box-shadow:inset 0 0 0 1px #e6a597}
+.cal-miss{display:flex;flex-wrap:wrap;gap:6px}
+.cal-miss button{border:none;background:var(--red-soft);color:var(--red);font:inherit;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:99px;cursor:pointer}
+.cal-add{display:grid;gap:6px;margin-top:12px}
+.cal-add button{border:none;background:var(--bg);border-radius:12px;padding:11px 12px;text-align:left;font:inherit;font-weight:650;font-size:14px;cursor:pointer;color:var(--ink)}
+.cal-add button.need{background:var(--red-soft);color:var(--red)}
+.cash-sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start}
+@media (max-width:420px){ .cash-sum{grid-template-columns:1fr} }
+.cash-big{background:var(--accent-soft);border-radius:16px;padding:12px}
+.cash-big.neg{background:var(--red-soft)}
+.cash-big .k{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.cash-big b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}
+.cash-big.neg b{color:var(--red)}
+.cash-big .s{display:block;font-size:12px;color:var(--ink-2);line-height:1.35}
+.cash-flow .line b{font-variant-numeric:tabular-nums}
+.cash-lines{margin-top:8px}.cash-lines summary{font-size:13px;font-weight:650;color:var(--accent)}
 /* ---- knowledge & help ---- */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chips button{border:1.5px solid var(--line);background:#fcfbf8;border-radius:99px;padding:6px 11px;
@@ -969,6 +1005,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
     <button data-r="health"><span class="ti-ic">🩺</span>Health</button>
     <button data-r="feed"><span class="ti-ic">🌾</span>Feed, water</button>
     <button data-r="visitors"><span class="ti-ic">🚪</span>Visitors</button>
+    <button data-r="cal"><span class="ti-ic">📅</span>Calendar</button>
   </div>
 
   <div class="rsec on" id="r-today">
@@ -1138,6 +1175,10 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
     </div>
     <div class="card"><h2>Recent visitors</h2><div id="listVisitors"></div><a href="#" class="seeall" onclick="jumpTo('money:days');return false">📜 See every entry since day one →</a></div>
   </div>
+  <div class="rsec" id="r-cal">
+    <div class="card span" id="calCard"><h2>Calendar — find the missing days</h2><div id="calBox"></div></div>
+    <div id="calDay" class="span"></div>
+  </div>
 </section>
 
 <!-- ============ MONEY ============ -->
@@ -1306,6 +1347,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
   <!-- ---- reconcile ---- -->
   <div class="bsec" id="b-bank">
     <div class="card bank-sum" id="bankSum"></div>
+    <div class="card" id="cashBox"></div>
 
     <div class="card write-only" id="depCard">
       <h2 data-tip="deposit">Record a deposit</h2>
@@ -1348,6 +1390,12 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
           <option value="water">Water</option><option value="electricity">Electricity</option><option value="repairs">Repairs & small tools</option><option value="payroll">Wages</option>
           <option value="land">The stand (land) — capital</option><option value="structure">Building & structure — capital</option><option value="cages">Cages & equipment — capital</option>
           <option value="livestock">Birds — capital</option><option value="utilities">Water & electrical install — capital</option><option value="other">Other</option></select></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label>Paid with</label><select id="cFrom" onchange="$('cWhoRow').style.display = /partner|loan/.test(this.value) ? '' : 'none'">
+          <option value="cash">Cash from egg sales</option><option value="company">Company bank account or card</option>
+          <option value="partner">A partner's own money</option><option value="loan">Bridge / shareholder loan</option></select></div>
+        <div class="field" id="cWhoRow" style="display:none"><label>Whose money?</label><input type="text" id="cWho" placeholder="e.g. Olwethu"></div>
       </div>
       <label class="money-only-row" id="cLedgerRow" style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:0 0 10px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600">
         <input type="checkbox" id="cLedger" checked style="width:auto"> Put it in the ledger now</label>
@@ -1757,7 +1805,22 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
     </div>
     <div class="sp"></div>
     <button class="btn ghost sm" onclick="exportAll()">⬇ Full backup (JSON)</button>
+    <div class="sp"></div>
+    <div class="btn-row"><button class="btn sm" onclick="showReport()">🩺 Report for checking</button>
+      <button class="btn ghost sm" onclick="exportReport()">⬇ Save the full report</button></div>
     <p class="muted center" style="margin-top:10px" id="saveState">—</p>
+  </div>
+  <div class="card admin" id="clockCard">
+    <h2>Farm clock</h2>
+    <p class="muted" style="margin:-4px 0 10px">Every date in the app — "today", the checklists, when an entry belongs — follows the farm's clock,
+      so a record typed in London late at night still lands on the right farm day.</p>
+    <div class="field"><label>The farm's time zone</label><select id="pTz">
+      <option value="Africa/Johannesburg">South Africa (Johannesburg)</option><option value="Africa/Harare">Zimbabwe (Harare)</option>
+      <option value="Europe/London">United Kingdom (London)</option><option value="Africa/Gaborone">Botswana (Gaborone)</option>
+      <option value="Africa/Maputo">Mozambique (Maputo)</option><option value="Africa/Lusaka">Zambia (Lusaka)</option>
+      <option value="Africa/Nairobi">Kenya (Nairobi)</option><option value="Africa/Lagos">Nigeria (Lagos)</option></select></div>
+    <div class="lines" id="clockNow" style="margin-bottom:10px"></div>
+    <button class="btn" onclick="saveSettings()">Save farm clock</button>
   </div>
   <div class="card adm" id="dateCheckCard"><h2>Dates check</h2><div id="dateCheck"></div></div>
   <div class="card ceo-only" id="resetCard" style="border:1.5px solid #f0cfc7"><h2>Clear all records and start again</h2>
@@ -1858,7 +1921,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.8.1';
+const APP_VERSION = '3.9.1';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -1905,7 +1968,7 @@ const DEF = {
     bag_kg:50, bag_price:390, grams_per_bird:125, lead_days:5,
     weekly_target:2436, payroll_month:2700, water_month:0, other_month:1000,
     open_eggs:513, open_sold:513, open_rand:1066.5, open_capex:78564.43, open_feed_kg:112.5,
-    nd_interval:60, deworm_interval:75, mite_interval:30, weigh_interval:30
+    nd_interval:60, deworm_interval:75, mite_interval:30, weigh_interval:30, farm_tz:'Africa/Johannesburg'
   },
   records:[], sales:[], weights:[], health:[], feed:[], water:[], customers:[],
   expenses:[], recon:[], checks:[], visitors:[], purchases:[], suppliers:[], audit:[], banking:[], research:[], prices:[],
@@ -1945,7 +2008,23 @@ const R2 = n => { const v = Math.round(n*100)/100, p = Math.abs(v).toFixed(2).sp
 /* Local calendar day. toISOString() is UTC, which in South Africa (UTC+2) gave yesterday's
    date before 2 am and made every addD() land one day early. */
 const ymd = t => t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
-const today = () => ymd(new Date());
+/* The farm's clock. The team is in South Africa, the UK and Zimbabwe: a record typed in London at
+   23:30 belongs to the farm's day, not the phone's. Every "today", every entry's day and every
+   time-of-day rule follows the farm's time zone (Setup → Farm clock), whatever phone it is on. */
+const FARM_TZ = () => { try{ return (S && S.settings && S.settings.farm_tz) || 'Africa/Johannesburg'; }catch(e){ return 'Africa/Johannesburg'; } };
+const PHONE_TZ = (() => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ return ''; } })();
+function farmParts(when){
+  const d = when || new Date();
+  try{
+    const o = {}; new Intl.DateTimeFormat('en-GB', { timeZone:FARM_TZ(), year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', weekday:'short' })
+      .formatToParts(d).forEach(x => o[x.type] = x.value);
+    const dow = { Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6, Sun:7 }[o.weekday] || 1;
+    return { date:o.year + '-' + o.month + '-' + o.day, hour:+o.hour, minute:+o.minute, dow, time:o.hour + ':' + o.minute };
+  }catch(e){ return { date:ymd(d), hour:d.getHours(), minute:d.getMinutes(), dow:((d.getDay()+6)%7)+1, time:String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') }; }
+}
+/* true when this phone's clock shows a different time from the farm's right now */
+const awayFromFarm = () => { const f = farmParts(), n = new Date(); return f.hour !== n.getHours() || f.date !== ymd(n); };
+const today = () => farmParts().date;
 const d2 = s => new Date(String(s) + 'T00:00:00');
 const days = (a,b) => Math.round((d2(b) - d2(a)) / 864e5);
 const addD = (s,n) => { const t = d2(s); t.setDate(t.getDate()+n); return ymd(t); };
@@ -2698,7 +2777,7 @@ async function syncNow(quiet){
     if(isAdmin()) loadTeam(true);
   }catch(e){
     if(/sign in again|removed/i.test(e.message)){ S.auth.token=''; save(); showGate('signin'); }
-    else setBar('off','Sync failed — ' + (queued()? queued()+' record(s) safe on this phone' : 'will retry'));
+    else { logErr('sync', e); } if(!/sign in again|removed/i.test(e.message)) setBar('off','Sync failed — ' + (queued()? queued()+' record(s) safe on this phone' : 'will retry'));
   }finally{ syncing = false; }
 }
 function queue(kind, item){
@@ -2866,7 +2945,7 @@ function renderHome(){
   const c = calc();
   $('hdrSub').textContent = st('site') + ' · ' + c.birds + ' birds' +
     (c.comingBirds ? ' (+' + c.comingBirds + ' coming)' : '');
-  $('hdrDay').textContent = new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
+  $('hdrDay').textContent = d2(today()).toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
   $('hdrFlock').textContent = c.bs.length + ' batches';
 
   /* weekly target */
@@ -2940,6 +3019,10 @@ function renderHome(){
 let ALERTS_ALL = false;
 function renderAlerts(c){
   const A = [];
+  { const t0 = today(), st0 = farmStart(), f0 = t0.slice(0,7) + '-01' > st0 ? t0.slice(0,7) + '-01' : st0;
+    const yd = addD(t0, -1), mm = f0 <= yd ? missingDays(f0, yd) : [];
+    if(mm.length) A.push(['gold','📅','<b>' + mm.length + ' day' + (mm.length === 1 ? '' : 's') + ' this month with no egg record</b> (' + mm.slice(0, 6).map(fmtD).join(', ') + (mm.length > 6 ? '…' : '') + '). ' +
+      '<a href="#" onclick="CAL_M=\'' + t0.slice(0,7) + '\';CAL_D=\'' + mm[0] + '\';jumpTo(\'rec:cal\');return false">Open the calendar</a>']); }
   if(S.backendVer && parseFloat(S.backendVer) < 3.6 && isAdmin())
     A.push(['red','🛠️','<b>The farm sheet runs Code.gs ' + esc(S.backendVer) + '.</b> Deposits, receipts, photos, research notes and shop prices need Code.gs 3.6 or later, ' +
       'so they are not being stored on the farm sheet. Paste the newer Code.gs into Apps Script and deploy a new version (steps in NEXT-STEPS).']);
@@ -3281,6 +3364,9 @@ function renderBooks(){
   if(!S.expenses.some(x => x.category === 'payroll'))
     warn.push(['gold','👷','<b>No payroll in the ledger.</b> Wages of ' + R(stN('payroll_month')) +
       ' a month are being paid but never recorded as money out, so every net figure above is flattering.']);
+  const waitR = bankState().cur.filter(x => x.kind === 'receipt' && x.status === 'waiting');
+  if(waitR.length) warn.push(['gold','🧾','<b>' + waitR.length + ' receipt' + (waitR.length === 1 ? '' : 's') + ' (' + R2(waitR.reduce((a,x) => a + num(x.amount), 0)) + ') not in the ledger yet.</b> ' +
+    'The costs above leave them out until the CEO or a manager puts them in. <a href="#" onclick="jumpTo(\'money:bank\');return false">Banking → Receipts</a>']);
   $('plWarn').innerHTML = warn.map(w =>
     '<div class="alert ' + w[0] + '"><span class="ic">' + w[1] + '</span><div>' + w[2] + '</div></div>').join('');
 
@@ -3388,7 +3474,7 @@ function isoWeek(ds){
   const wk = 1 + Math.round(((d - jan4)/864e5 - 3 + ((jan4.getDay()+6)%7)) / 7);
   return d.getFullYear() + '-W' + String(wk).padStart(2,'0');
 }
-function weekday(){ return ((new Date().getDay()+6)%7) + 1; }   // 1 Monday … 7 Sunday
+function weekday(){ return farmParts().dow; }   // 1 Monday … 7 Sunday, on the farm's clock
 
 function dailyItems(c){
   const half = (c.dailyKg/2).toFixed(1);
@@ -4003,6 +4089,7 @@ const TIPS = {
   approve:['<b>Who must approve</b>, from the Finance Policy: up to R500 any one partner with a receipt · R501–R2,500 Finance and Operations together · R2,501–R10,000 all partners in writing · above R10,000 or any loan all partners and the investor, signed. Feed never waits for approval.','finance-policy'],
   deposit:['<b>Banking</b> — the egg cash is counted against the sales and deposited every Friday or Sunday, never more than R1,500 kept overnight (Finance Policy). Record each deposit with a photo of the slip; the accountant ticks it off against the bank statement.','finance-policy'],
   receipt:['<b>Receipts</b> — every rand spent needs a receipt filed the same week (Finance Policy). Post the photo here; the CEO or a manager puts it in the ledger.','finance-policy'],
+  cashbox:['<b>Cash box</b> — egg money that was not banked straight away. It starts from the last cash count, adds cash sales, and takes off what was banked and what was bought with the cash. Count the cash now and then: the app shows straight away if it is short.','finance-policy'],
   everyentry:['<b>Every entry</b> — the company record book, day by day. Tap ✎ Edit on any line to correct it; the old version goes to the audit trail.','records'],
   kpi:['<b>Key numbers</b> from the last 7 recorded days. Feed per dozen and feed cost per egg use the feed you recorded, or the normal ration where the feed box was left blank.','key-numbers'],
   audit:['<b>Audit trail</b> — nothing is ever really deleted. A correction keeps the old version, the new one, the reason and the name. Someone else then accepts it or queries it.','records'],
@@ -4687,7 +4774,7 @@ function openDays(kind){
   document.querySelectorAll('#dayFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === DAY_F));
   jumpTo('money:days'); renderDays();
 }
-const tsDate = ts => { try{ return ts ? ymd(new Date(ts)) : ''; }catch(e){ return ''; } };
+const tsDate = ts => { try{ return ts ? farmParts(new Date(ts)).date : ''; }catch(e){ return ''; } };
 function allEvents(){
   const E = [], add = (date, type, icon, text, by, table, rec) => { if(date) E.push({ date:String(date).slice(0,10), type, icon, text,
     by: by === 'founding import' ? 'from the paper records' : (by||''), table, rec }); };
@@ -4729,7 +4816,8 @@ function allEvents(){
   Object.keys(ck).forEach(d => { const done = Object.values(ck[d]).filter(c => c.done);
     if(done.length) add(d, 'check', '✅', '<b>Daily checklist: ' + done.length + ' job' + (done.length===1?'':'s') + ' ticked</b> · ' +
       [...new Set(done.map(c => c.by))].map(esc).join(', ')); });
-  bankState().cur.forEach(x => add(x.date, 'money', x.kind === 'deposit' ? '🏦' : '🧾',
+  bankState().cur.filter(x => x.kind === 'count').forEach(x => add(x.date, 'money', '🧮', '<b>Cash counted: ' + R2(x.amount) + '</b>' + (x.note ? ' · ' + esc(x.note) : ''), x.by));
+  bankState().cur.filter(x => x.kind !== 'count').forEach(x => add(x.date, 'money', x.kind === 'deposit' ? '🏦' : '🧾',
     '<b>' + (x.kind === 'deposit' ? 'Deposit ' : 'Receipt ') + R2(x.amount) + '</b> · ' + esc(x.kind === 'deposit' ? x.method : x.note) +
     (x.kind === 'deposit' && x.reference ? ' · ref ' + esc(x.reference) : '') + (x.kind === 'receipt' && x.method ? ' · ' + esc(x.method) : '') +
     (x.file_id ? ' · <a href="#" onclick="viewFile(\'' + esc(x.file_id) + '\');return false">see the ' + (x.kind === 'deposit' ? 'slip' : 'receipt') + '</a>' : ''), x.by));
@@ -4843,6 +4931,7 @@ function openQuick(){
     w && ['🔎','Research','Search, symptoms, prices','research'],
     w && ['✅','Today\'s jobs','The daily checklist','tasks'],
     w && ['🛒','Buying list','Add or update','buy:list'],
+    ['📅','Calendar','Find days with nothing recorded','rec:cal'],
     ['📜','Every entry','Look anything up','money:days']
   ].filter(Boolean);
   const FORM_OF = { 'rec:today':'today', 'rec:sales':'sales', 'rec:health':'health', 'rec:feed':'feed', 'rec:weights':'weights', 'rec:visitors':'visitors', 'money:ledger':'expense' };
@@ -4896,8 +4985,9 @@ function ask(o){
     $('askText').textContent = o.text || '';
     $('askText').style.display = o.text ? '' : 'none';
     $('askFields').innerHTML = (o.fields || []).map((f, i) => '<div class="field"><label>' + esc(f.label || '') + '</label>' +
+      (f.type === 'textarea' ? '<textarea id="askIn' + i + '" rows="12" style="font:12px/1.45 ui-monospace,Menlo,monospace"' + (f.readonly ? ' readonly' : '') + '>' + esc(f.value == null ? '' : f.value) + '</textarea>' :
       '<input id="askIn' + i + '" type="' + (f.type || 'text') + '"' + (f.type === 'number' ? ' inputmode="numeric"' : '') +
-      ' value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' + (f.readonly ? ' readonly' : '') + '></div>').join('');
+      ' value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' + (f.readonly ? ' readonly' : '') + '>') + '</div>').join('');
     $('askOk').textContent = o.ok || 'OK';
     $('askOk').className = 'btn' + (o.danger ? ' red' : '');
     $('askCancel').style.display = o.cancel === false ? 'none' : '';
@@ -5001,6 +5091,9 @@ async function saveReceipt(){
   let file = {};
   try{ file = await uploadPhoto('rcp', $('cSave')); }catch(e){ return toast(e.message); }
   const date = $('cDate').value || today(), sup = $('cSup').value.trim(), cat = $('cCat').value, me = (S.auth.me&&S.auth.me.name)||'me';
+  const pf = $('cFrom') ? $('cFrom').value : 'cash', who = $('cWho') ? $('cWho').value.trim() : '';
+  if(/partner|loan/.test(pf) && who.length < 2) return toast('Whose money was it?');
+  const paidWith = /partner|loan/.test(pf) ? pf + ':' + who : pf;
   let status = 'waiting', expense_id = '';
   const dupR = can('money') && $('cLedger').checked ? findDupExpense(date, amount, '', sup) : null;
   if(dupR){
@@ -5012,9 +5105,9 @@ async function saveReceipt(){
   if(!expense_id && can('money') && $('cLedger').checked){
     expense_id = uid('x'); status = 'booked';
     queue('expenses', { id:expense_id, date, kind: CAP_CATS.indexOf(cat) >= 0 ? 'capital' : 'operating', category:cat, description:what,
-      supplier:sup, invoice:'', amount, vat:0, paid:'cash', by:me, ts:Date.now() });
+      supplier:sup, invoice:'', amount, vat:0, paid:paidWith, by:me, ts:Date.now() });
   }
-  queue('banking', { rid:uid('bk'), id:uid('rc'), kind:'receipt', date, amount, method:sup, reference:'', category:cat, note:what,
+  queue('banking', { rid:uid('bk'), id:uid('rc'), kind:'receipt', date, amount, method:sup, reference:'paid:' + paidWith, category:cat, note:what,
     ...file, status, expense_id, by:me, ts:Date.now() });
   ['cAmt','cWhat','cSup'].forEach(i => $(i).value = ''); clearPhoto('rcp');
   toast(status === 'booked' ? 'Receipt posted and in the ledger' : 'Receipt posted — a manager puts it in the ledger');
@@ -5022,7 +5115,7 @@ async function saveReceipt(){
 async function bookReceipt(id){
   if(!can('money')) return toast('Only the CEO or a manager writes to the ledger');
   const x = bankState().cur.find(r => r.id === id); if(!x) return;
-  const dup = findDupExpense(String(x.date), num(x.amount), x.reference, x.method);
+  const dup = findDupExpense(String(x.date), num(x.amount), /^paid:/.test(String(x.reference || '')) ? '' : x.reference, x.method);
   if(dup && await ask({ title:'Already in the ledger?', ok:'Same purchase — link it', text:'In the ledger: ' + fmtD(dup.date) + ' · ' +
       (dup.description || dup.category) + ' · ' + R2(costOf(dup)) + '\n\nLink this receipt to that line instead of adding it again? Cancel to add it as a new line.' })){
     queue('banking', { ...x, rid:uid('bk'), status:'booked', expense_id:dup.id, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
@@ -5030,7 +5123,7 @@ async function bookReceipt(id){
   }
   const eid = uid('x');
   queue('expenses', { id:eid, date:x.date, kind: CAP_CATS.indexOf(x.category) >= 0 ? 'capital' : 'operating', category:x.category || 'other',
-    description:x.note, supplier:x.method, invoice:x.reference, amount:x.amount, vat:0, paid:'cash', by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
+    description:x.note, supplier:x.method, invoice:/^paid:/.test(String(x.reference || '')) ? '' : x.reference, amount:x.amount, vat:0, paid:receiptPaid(x), by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   queue('banking', { ...x, rid:uid('bk'), status:'booked', expense_id:eid, by:(S.auth.me&&S.auth.me.name)||'me', ts:Date.now() });
   toast('In the ledger');
 }
@@ -5089,22 +5182,23 @@ function nextDepositDay(){
 function renderBank(){
   if(!$('bankSum')) return;
   const { cur } = bankState();
+  renderCashBox();
   const deps = cur.filter(x => x.kind === 'deposit').sort((a,b) => String(b.date).localeCompare(String(a.date)) || b.ts - a.ts);
   const rcps = cur.filter(x => x.kind === 'receipt').sort((a,b) => String(b.date).localeCompare(String(a.date)) || b.ts - a.ts);
   const last = deps[0], t = today(), ym = t.slice(0,7);
-  const cashSince = S.sales.filter(x => (x.paid || 'cash') === 'cash' && (!last || x.date > last.date)).reduce((a,x) => a + num(x.amount), 0);
+  const cashSince = Math.max(0, cashBook().expected);   /* what should be in hand: cash sales less what was banked and spent */
   const monDep = deps.filter(x => x.date.slice(0,7) === ym).reduce((a,x) => a + x.amount, 0);
   const monCash = S.sales.filter(x => (x.paid || 'cash') === 'cash' && String(x.date).slice(0,7) === ym).reduce((a,x) => a + num(x.amount), 0);
   const nd = nextDepositDay(), overdue = last ? days(last.date, t) > 7 : true;
   const waiting = rcps.filter(x => x.status === 'waiting').length, unchecked = deps.filter(x => x.status === 'recorded').length;
   $('bankSum').innerHTML = '<h2 data-tip="deposit">Cash and the bank</h2><div class="bank-grid">' +
     '<div><span class="k">Last deposit</span><b>' + (last ? R2(last.amount) : '—') + '</b><span class="s">' + (last ? fmtD(last.date) + ' · ' + esc(last.by === 'founding import' ? 'from the paper records' : last.by) : 'none recorded yet') + '</span></div>' +
-    '<div class="' + (cashSince > 1500 ? 'warn' : '') + '"><span class="k">Cash sales since</span><b>' + R2(cashSince) + '</b><span class="s">' + (cashSince > 1500 ? 'over the R1,500 limit — bank it' : 'to bank next') + '</span></div>' +
+    '<div class="' + (cashSince > 1500 ? 'warn' : '') + '"><span class="k">Cash in hand</span><b>' + R2(cashSince) + '</b><span class="s">' + (cashSince > 1500 ? 'over the R1,500 limit — bank it' : 'to bank next') + '</span></div>' +
     '<div class="' + (overdue ? 'warn' : '') + '"><span class="k">Next deposit day</span><b>' + (nd === t ? 'Today' : fmtD(nd)) + '</b><span class="s">Friday or Sunday</span></div>' +
     '<div><span class="k">' + monthName(ym) + '</span><b>' + R2(monDep) + '</b><span class="s">banked · cash sales ' + R2(monCash) + '</span></div></div>';
   if($('dDate') && !$('dDate').value) $('dDate').value = t;
   if($('cDate') && !$('cDate').value) $('cDate').value = t;
-  if($('dHint')) $('dHint').innerHTML = cashSince > 0 ? '<button type="button" class="edb" style="margin-left:0" onclick="$(\'dAmt\').value=\'' + cashSince.toFixed(2) + '\'">Fill in the cash sales since the last deposit: ' + R2(cashSince) + '</button>' : '';
+  if($('dHint')) $('dHint').innerHTML = cashSince > 0 ? '<button type="button" class="edb" style="margin-left:0" onclick="$(\'dAmt\').value=\'' + cashSince.toFixed(2) + '\'">Fill in the cash in hand: ' + R2(cashSince) + '</button>' : '';
   if($('supNames2')) $('supNames2').innerHTML = supState().cur.map(x => '<option value="' + esc(x.name) + '">').join('');
   if($('cLedgerRow')) $('cLedgerRow').style.display = can('money') ? 'flex' : 'none';
   document.querySelectorAll('.sb-bank').forEach(el => { const n = can('money') ? waiting : can('recon') ? unchecked : 0;
@@ -5129,7 +5223,7 @@ function renderBank(){
   $('rcpList').innerHTML = list.length ? list.map(x => {
     const st = RS[x.status] || [x.status, ''];
     return '<div class="rec bankrow"><span class="d">' + fmtD(x.date) + '</span><span class="m"><b>' + R2(x.amount) + '</b> · ' + esc(x.note) +
-      (x.method ? ' · ' + esc(x.method) : '') + '<br><span class="muted">' + esc(x.category) + ' · posted by ' + esc(x.by) + '</span> <span class="pill ' + st[1] + '">' + st[0] + '</span>' +
+      (x.method ? ' · ' + esc(x.method) : '') + '<br><span class="muted">' + esc(CAT_NAME[x.category] || x.category) + ' · ' + esc(paidName(receiptPaid(x))) + ' · posted by ' + esc(x.by) + '</span> <span class="pill ' + st[1] + '">' + st[0] + '</span>' +
       '<span class="acts">' + (x.file_id ? '<button class="edb" onclick="viewFile(\'' + esc(x.file_id) + '\')">📎 Receipt</button>' : '') +
       (can('money') && x.status === 'waiting' ? '<button class="edb" onclick="bookReceipt(\'' + esc(x.id) + '\')">➕ To ledger</button><button class="edb" onclick="fileReceipt(\'' + esc(x.id) + '\')">Not needed</button>' : '') +
       (can('admin') ? '<button class="edb" onclick="fixBanking(\'' + esc(x.id) + '\')">✎ Edit</button>' : '') + '</span></span></div>';
@@ -5589,6 +5683,10 @@ function renderSetup(){
     ['pOther','other_month'],['pTargetWk','weekly_target'],['pLead','lead_days'],
     ['pND','nd_interval'],['pWorm','deworm_interval'],['pMite','mite_interval'],['pWeigh','weigh_interval']];
   set.forEach(([id,k]) => { const el=$(id); if(el && document.activeElement!==el) el.value = S.settings[k]; });
+  if($('pTz') && document.activeElement !== $('pTz')) $('pTz').value = FARM_TZ();
+  if($('clockNow')){ const f = farmParts(), n = new Date();
+    $('clockNow').innerHTML = '<div class="line"><span>On the farm now</span><b>' + fmtD(f.date) + ' · ' + f.time + '</b></div>' +
+      '<div class="line"><span>On this phone' + (PHONE_TZ ? ' (' + esc(PHONE_TZ) + ')' : '') + '</span><b>' + fmtD(ymd(n)) + ' · ' + String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0') + '</b></div>'; }
   if($('pVat') && document.activeElement !== $('pVat')) $('pVat').value = S.settings.vat_registered === 'yes' ? 'yes' : 'no';
   if($('pCapexView')) $('pCapexView').textContent = R2(ledgerCapital()) + ' · ' + S.expenses.filter(x => x.kind === 'capital').length + ' line(s)';
 
@@ -5652,6 +5750,7 @@ function saveSettings(){
     ['pND','nd_interval'],['pWorm','deworm_interval'],['pMite','mite_interval'],['pWeigh','weigh_interval']];
   set.forEach(([id,k]) => { if($(id) && $(id).value !== '') S.settings[k] = num($(id).value); });
   if($('pVat')) S.settings.vat_registered = $('pVat').value;
+  if($('pTz')) S.settings.farm_tz = $('pTz').value;
   S.settingsDirty = true; save(); renderAll(); syncNow(true);
   toast('Saved');
 }
@@ -5740,7 +5839,8 @@ function setBigTitle(v){
   if(v === 'home'){
     const c = calc(), me = S.auth.me;
     $('btH').textContent = greet() + (me ? ', ' + FIRST(me.name) : '');
-    $('btSub').textContent = new Date().toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long' }) + ' · ' + c.birds + ' birds';
+    $('btSub').textContent = d2(today()).toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long' }) + ' · ' + c.birds + ' birds' +
+      (awayFromFarm() ? ' · farm time ' + farmParts().time : '');
   } else { const t = VIEW_TITLE[v] || ['','']; $('btH').textContent = t[0]; $('btSub').textContent = t[1]; }
 }
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 44), { passive:true });
@@ -5768,10 +5868,10 @@ function renderStories(){
   const ws = batches().map(b => wSessions(b.id)[0]).filter(Boolean).sort((a,b) => b.date.localeCompare(a.date))[0];
   const weighDue = !ws || days(ws.date, t) >= (stN('weigh_interval') || 30);
   const deps = bankState().cur.filter(x => x.kind === 'deposit').sort((a,b) => String(b.date).localeCompare(String(a.date)));
-  const cashSince = S.sales.filter(x => (x.paid || 'cash') === 'cash' && (!deps[0] || x.date > deps[0].date)).reduce((a,x) => a + num(x.amount), 0);
-  const depDay = [0,5].indexOf(new Date().getDay()) >= 0;
+  const cashSince = Math.max(0, cashBook().expected);
+  const depDay = [5,7].indexOf(farmParts().dow) >= 0;
   const S_ = [
-    ['eggs','🥚','Eggs', rec ? num(rec.eggs) : 'Due', rec ? 'done' : (new Date().getHours() >= 18 ? 'late' : 'due'), () => w ? openForm('today') : jumpTo('rec:today')],
+    ['eggs','🥚','Eggs', rec ? num(rec.eggs) : 'Due', rec ? 'done' : (farmParts().hour >= 18 ? 'late' : 'due'), () => w ? openForm('today') : jumpTo('rec:today')],
     ['sales','💵','Sales', salesT.length ? R(randT) : (c.stock >= 30 ? c.stock + ' eggs' : '—'), salesT.length ? 'done' : c.stock >= 60 ? 'due' : '', () => w ? openForm('sales') : jumpTo('rec:sales')],
     ['jobs','✅','Jobs', jobs + '/' + D.length, jobs >= D.length ? 'done' : 'due', () => go('tasks')],
     ['feed','🌾','Feed', c.boughtKg > 0 ? Math.floor(c.cover) + (Math.floor(c.cover) === 1 ? ' day' : ' days') : '—', !(c.boughtKg > 0) ? '' : c.cover <= c.lead ? 'late' : c.cover <= c.lead + 5 ? 'due' : 'done', () => w ? openForm('feed') : jumpTo('rec:feed')],
@@ -5889,6 +5989,222 @@ function savedFromSheet(kind){
   });
 })();
 
+
+/* =====================================================================
+   CALENDAR — every day since the birds arrived, so a missing day stands out.
+   Green = eggs recorded. Red = no egg record (a gap to fill). Dots = what else
+   happened that day. Tap a day to see it and fill what is missing, on that date.
+   ===================================================================== */
+let CAL_M = '', CAL_D = '';
+function farmStart(){ const a = batches().map(b => String(b.arrived)).filter(Boolean).sort()[0]; return a || today(); }
+function dayIndex(){
+  const ix = {}, put = (d, k) => { d = String(d || '').slice(0,10); if(!d) return; (ix[d] = ix[d] || {})[k] = (ix[d][k] || 0) + 1; };
+  S.records.forEach(r => put(r.date, 'eggs'));
+  S.sales.forEach(x => put(x.date, 'sale'));
+  S.expenses.forEach(x => put(x.date, 'money'));
+  bankState().cur.forEach(x => put(x.date, 'money'));
+  S.feed.forEach(x => put(x.date, 'feed')); S.water.forEach(x => put(x.date, 'feed'));
+  S.health.forEach(x => put(x.date, 'health'));
+  S.weights.forEach(x => put(x.date, 'weigh'));
+  S.visitors.forEach(x => put(x.date, 'visit'));
+  liveChecks().forEach(c => { if(c.list === 'daily' && c.done) put(c.period, 'jobs'); });
+  return ix;
+}
+function missingDays(from, to){
+  const have = new Set(S.records.map(r => String(r.date))), out = [];
+  for(let d = from; d <= to; d = addD(d, 1)) if(!have.has(d)) out.push(d);
+  return out;
+}
+const CAL_DOT = [['sale','#d0812e','Sale'],['money','#2c5f8a','Money'],['feed','#8a6d1e','Feed or water'],['health','#c0442f','Health'],['weigh','#7a4fa0','Weigh-in'],['jobs','#3f6b3a','Jobs ticked']];
+function renderCalendar(){
+  const box = $('calBox'); if(!box) return;
+  const t = today(), start = farmStart();
+  if(!CAL_M) CAL_M = t.slice(0,7);
+  const ix = dayIndex(), first = d2(CAL_M + '-01'), y = first.getFullYear(), m = first.getMonth();
+  const dim = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const mEnd = CAL_M + '-' + String(dim).padStart(2,'0');
+  /* today is not missing yet — the day is not over */
+  const yd = addD(t, -1), from = CAL_M + '-01' > start ? CAL_M + '-01' : start, to = mEnd < yd ? mEnd : yd;
+  const miss = from <= to ? missingDays(from, to) : [];
+  const allMiss = start <= yd ? missingDays(start, yd) : [];
+  const counted = from <= to ? days(from, to) + 1 : 0;
+  let cells = '';
+  for(let i = 0; i < lead; i++) cells += '<span class="cal-x"></span>';
+  for(let n = 1; n <= dim; n++){
+    const d = CAL_M + '-' + String(n).padStart(2,'0'), e = ix[d] || {};
+    const st = d > t ? 'future' : d < start ? 'before' : e.eggs ? 'ok' : d === t ? 'due' : 'miss';
+    const dots = CAL_DOT.filter(x => e[x[0]]).map(x => '<i style="background:' + x[1] + '"></i>').join('');
+    cells += '<button class="cal-d ' + st + (d === t ? ' today' : '') + (d === CAL_D ? ' sel' : '') + '" onclick="calPick(\'' + d + '\')" aria-label="' + fmtD(d) +
+      (st === 'miss' ? ', no egg record' : st === 'ok' ? ', recorded' : '') + '"><b>' + n + '</b><span class="cal-dots">' + dots + '</span></button>';
+  }
+  const ym = (k) => { const d = d2(CAL_M + '-01'); d.setMonth(d.getMonth() + k); return ymd(d).slice(0,7); };
+  box.innerHTML = '<div class="cal-head"><button class="cal-nav" onclick="CAL_M=\'' + ym(-1) + '\';CAL_D=\'\';renderCalendar()" aria-label="Previous month">‹</button>' +
+    '<b>' + d2(CAL_M + '-01').toLocaleDateString('en-ZA', { month:'long', year:'numeric' }) + '</b>' +
+    '<button class="cal-nav" onclick="CAL_M=\'' + ym(1) + '\';CAL_D=\'\';renderCalendar()"' + (ym(1) > t.slice(0,7) ? ' disabled' : '') + ' aria-label="Next month">›</button></div>' +
+    '<div class="cal-sum">' + (counted ? '<span class="pill ' + (miss.length ? 'r' : 'g') + '">' + (counted - miss.length) + ' of ' + counted + ' days recorded</span>' +
+      (miss.length ? ' <span class="pill r">' + miss.length + ' missing</span>' : ' <span class="pill g">nothing missing</span>') : '<span class="pill">Before the birds arrived</span>') + '</div>' +
+    '<div class="cal-grid">' + ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x => '<span class="cal-w">' + x + '</span>').join('') + cells + '</div>' +
+    '<div class="cal-key"><span><i class="k-ok"></i>Eggs recorded</span><span><i class="k-miss"></i>No egg record</span>' +
+      CAL_DOT.map(x => '<span><i style="background:' + x[1] + ';border-radius:99px;width:8px;height:8px"></i>' + x[2] + '</span>').join('') + '</div>' +
+    (miss.length ? '<h3 class="tsub">Missing this month</h3><div class="cal-miss">' + miss.map(d => '<button onclick="calPick(\'' + d + '\')">' + fmtD(d) + '</button>').join('') + '</div>' : '') +
+    '<p class="muted" style="margin:10px 0 0">Since the birds arrived (' + fmtD(start) + ' ' + start.slice(0,4) + '): <b>' + allMiss.length + '</b> day' + (allMiss.length === 1 ? '' : 's') + ' without an egg record' +
+      (allMiss.length ? ' · <a href="#" onclick="CAL_M=\'' + allMiss[0].slice(0,7) + '\';calPick(\'' + allMiss[0] + '\');return false">go to the first one</a>' : '') + '.</p>';
+  renderCalDay();
+}
+function calPick(d){ CAL_D = d; CAL_M = d.slice(0,7); renderCalendar(); const el = $('calDay'); if(el && el.scrollIntoView) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+function renderCalDay(){
+  const box = $('calDay'); if(!box) return;
+  if(!CAL_D){ box.innerHTML = ''; return; }
+  const d = CAL_D, t = today(), E = allEvents().filter(e => e.date === d), rec = S.records.find(r => r.date === d), w = can('write');
+  const wanted = [];
+  if(d <= t && d >= farmStart() && !rec) wanted.push(['today','🥚', d === t ? 'Record today\'s eggs' : 'Eggs collected — not recorded']);
+  if(w && d <= t){ wanted.push(['sales','💵','Add a sale on this day']); wanted.push(['feed','🌾','Feed or water on this day']); wanted.push(['health','🩺','A death or treatment']); }
+  box.innerHTML = '<div class="card"><h2>' + d2(d).toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) +
+    (rec ? ' <span class="pill g">eggs recorded</span>' : d > t ? '' : d < farmStart() ? ' <span class="pill">before the birds</span>' : ' <span class="pill r">no egg record</span>') + '</h2>' +
+    (E.length ? E.map(e => '<div class="rec"><span class="d" style="width:26px;font-size:16px">' + e.icon + '</span><span class="m">' + e.text +
+      (e.by ? '<br><span class="muted">' + esc(e.by) + '</span>' : '') + '</span>' + (e.table && e.rec ? edBtn(e.table, e.rec) : '') + '</div>').join('')
+      : '<p class="muted">Nothing recorded on this day.</p>') +
+    (w && wanted.length ? '<div class="cal-add">' + wanted.map(x => '<button class="' + (x[0] === 'today' && !rec ? 'need' : '') + '" onclick="formOn(\'' + x[0] + '\',\'' + d + '\')">' + x[1] + ' ' + x[2] + '</button>').join('') + '</div>' : '') +
+    '</div>';
+}
+/* open a form already set to a given day */
+const FORM_DATE = { today:'tDate', sales:'sDate', weights:'wDate', health:'hDate', feed:'fDate', visitors:'vDate', expense:'xDate', deposit:'dDate', receipt:'cDate' };
+function formOn(key, d){
+  openForm(key);
+  const id = FORM_DATE[key]; if(id && $(id)){ $(id).value = d; $(id).dispatchEvent(new Event('change')); }
+  if(key === 'feed' && $('waDate')) $('waDate').value = d;
+}
+
+
+/* =====================================================================
+   REPORT FOR CHECKING — everything needed to find a fault, in one go.
+   Setup → Data → "Report for checking". Copy it into a message, or save the
+   full file (it includes every record on this phone) and send that.
+   ===================================================================== */
+function logErr(where, e){
+  try{
+    S.errlog = (S.errlog || []).slice(-49);
+    S.errlog.push({ ts:Date.now(), where:String(where || ''), msg:String((e && (e.message || e.reason)) || e).slice(0, 300), app:APP_VERSION });
+    save();
+  }catch(x){}
+}
+addEventListener('error', e => logErr('page', e.error || e.message));
+addEventListener('unhandledrejection', e => logErr('promise', e.reason));
+function debugReport(){
+  const c = calc(), t = today(), f = farmParts(), st = farmStart();
+  const span = k => { const ds = (S[k] || []).map(x => String(x.date || x.period || '')).filter(Boolean).sort(); return ds.length ? ds[0] + ' → ' + ds[ds.length - 1] : '—'; };
+  const T = ['records','sales','weights','health','feed','water','expenses','visitors','banking','purchases','suppliers','checks','recon','audit','research','prices','customers'];
+  const miss = st <= t ? missingDays(st, t) : [];
+  const L = [];
+  L.push('ZONDI HORIZON FLOCK TRACKER — REPORT FOR CHECKING');
+  L.push('Made ' + new Date().toISOString() + ' by ' + ((S.auth.me && S.auth.me.name) || '—') + ' (' + (ROLE[myRole()] || myRole() || '—') + ')');
+  L.push('App ' + APP_VERSION + ' · farm sheet Code.gs ' + (S.backendVer || 'not checked') + ' · last sync ' + (S.lastSync ? new Date(S.lastSync).toISOString() : 'never'));
+  L.push('Farm clock ' + FARM_TZ() + ' (' + f.date + ' ' + f.time + ') · phone clock ' + (PHONE_TZ || '?') + ' (' + ymd(new Date()) + ' ' + new Date().toTimeString().slice(0,5) + ')');
+  L.push('Phone: ' + navigator.userAgent);
+  L.push('Installed as an app: ' + (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'yes' : 'no') + ' · online: ' + (navigator.onLine ? 'yes' : 'no'));
+  L.push('');
+  L.push('WAITING ON THIS PHONE (not yet on the farm sheet)');
+  L.push(Object.keys(S.q).map(k => k + ' ' + S.q[k].length).filter(x => !/ 0$/.test(x)).join(', ') || 'nothing');
+  if(S.held && S.held.length) L.push('Held because the farm sheet cannot store them: ' + S.held.join(', '));
+  L.push('');
+  L.push('RECORDS ON THIS PHONE (count · first → last date)');
+  T.forEach(k => L.push('  ' + k + ': ' + ((S[k] || []).length) + ' · ' + span(k)));
+  L.push('');
+  L.push('CALENDAR: birds since ' + st + ' · ' + miss.length + ' day(s) with no egg record' + (miss.length ? ': ' + miss.slice(0, 40).join(', ') + (miss.length > 40 ? ' …' : '') : ''));
+  L.push('');
+  L.push('KEY FIGURES AS THE APP WORKS THEM OUT');
+  L.push('  birds ' + c.birds + ' (deaths ' + c.deaths + ') · lay ' + c.layPct.toFixed(1) + '% over ' + c.last7.length + ' recorded day(s) of the last 7');
+  L.push('  eggs collected ' + c.eggsTotal + ' · sold ' + c.soldTotal + ' · unsold ' + c.stock + ' · sales R' + c.randTotal.toFixed(2));
+  L.push('  feed bought ' + c.boughtKg.toFixed(1) + ' kg · on hand ' + c.onHand.toFixed(1) + ' kg · ' + c.cover.toFixed(1) + ' days');
+  L.push('  capital in the ledger R' + ledgerCapital().toFixed(2) + ' · VAT registered ' + (S.settings.vat_registered || 'no'));
+  L.push('  this week R' + c.wkRand.toFixed(2) + ' of target R' + c.target + ' · this month R' + c.monRand.toFixed(2));
+  L.push('');
+  L.push('DATES CHECK (same day as typed / a day early / a day late)');
+  try{ dateCheck().forEach(x => L.push('  ' + x.label + ': ' + x.same + ' / ' + x.early + ' / ' + x.late)); }catch(e){}
+  L.push('');
+  L.push('SETUP');
+  ['farm','site','tray_size','tray_price','single_price','target_tray_price','bag_kg','bag_price','grams_per_bird','payroll_month','water_month','other_month','weekly_target','lead_days','founding_import','farm_tz','batches']
+    .forEach(k => L.push('  ' + k + ' = ' + String(S.settings[k] == null ? '' : S.settings[k]).slice(0, 400)));
+  L.push('');
+  L.push('PROBLEMS THE APP NOTICED (newest last)');
+  (S.errlog || []).slice(-25).forEach(x => L.push('  ' + new Date(x.ts).toISOString().slice(0,16) + ' [' + x.where + '] ' + x.msg));
+  if(!(S.errlog || []).length) L.push('  none');
+  return L.join('\n');
+}
+async function showReport(){
+  const txt = debugReport();
+  const v = await ask({ title:'Report for checking', ok:'Copy the report', fields:[{ label:'', value:txt, readonly:true, type:'textarea' }],
+    text:'Copy this and send it with a screenshot of the problem. "Save the full file" in Setup → Data adds every record on this phone, for a deeper check.' });
+  if(v){ try{ await navigator.clipboard.writeText(txt); toast('Report copied — paste it into the message'); }catch(e){ toast('Press and hold the text to copy it'); } }
+}
+function exportReport(){
+  dl('zondi-report-' + today() + '.json', JSON.stringify({ report:debugReport(), app:APP_VERSION, backend:S.backendVer || '', made:new Date().toISOString(), data:S }, null, 2), 'application/json');
+  toast('Full report saved — send the file');
+}
+
+
+/* =====================================================================
+   THE CASH BOX — egg money that is not banked straight away.
+   Cash comes in from cash sales. It leaves three ways: banked (a deposit),
+   spent (a receipt or a ledger line paid "from egg-sale cash"), or it is
+   still in hand. Expected cash in hand = last count (or the opening amount)
+   + cash sales − deposits − cash spent since then. Counting the cash and
+   recording the count shows any shortfall straight away.
+   Sales stay income in the books whether or not they are banked; what was
+   bought with the cash is a cost in the ledger. Nothing is counted twice:
+   a receipt counts here until it is in the ledger, then the ledger line does.
+   ===================================================================== */
+const receiptPaid = x => /^paid:/.test(String(x.reference || '')) ? String(x.reference).slice(5) : 'cash';
+const fromCash = p => String(p || '').split(':')[0] === 'cash';
+const depFromCash = x => !/eft|transfer/i.test(String(x.method || ''));
+function cashBook(){
+  const cur = bankState().cur, t = today();
+  const counts = cur.filter(x => x.kind === 'count').sort((a,b) => String(a.date).localeCompare(String(b.date)) || a.ts - b.ts);
+  const last = counts[counts.length - 1];
+  const after = (d, ts) => !last || String(d) > last.date || (String(d) === last.date && num(ts) > num(last.ts));
+  const L = [];
+  S.sales.filter(x => (x.paid || 'cash') === 'cash' && after(x.date, x.ts)).forEach(x => L.push({ d:x.date, a:num(x.amount), k:'in', t:'Cash sale · ' + x.customer }));
+  cur.filter(x => x.kind === 'deposit' && depFromCash(x) && after(x.date, x.ts)).forEach(x => L.push({ d:x.date, a:-num(x.amount), k:'bank', t:'Banked' + (x.reference ? ' · ref ' + x.reference : '') }));
+  S.expenses.filter(x => fromCash(x.paid) && after(x.date, x.ts)).forEach(x => L.push({ d:x.date, a:-costOf(x), k:'spent', t:(x.description || CAT_NAME[x.category] || x.category) + (x.supplier ? ' · ' + x.supplier : '') }));
+  cur.filter(x => x.kind === 'receipt' && x.status === 'waiting' && fromCash(receiptPaid(x)) && after(x.date, x.ts)).forEach(x => L.push({ d:x.date, a:-num(x.amount), k:'spent', t:(x.note || 'Receipt') + ' · not in the ledger yet' }));
+  L.sort((a,b) => String(a.d).localeCompare(String(b.d)));
+  const start = last ? num(last.amount) : num(S.settings.cash_open);
+  const sum = k => L.filter(x => x.k === k).reduce((a,x) => a + x.a, 0);
+  const cin = sum('in'), banked = -sum('bank'), spent = -sum('spent');
+  const prev = counts.length > 1 ? counts[counts.length - 2] : null;
+  return { last, prev, counts, start, cin, banked, spent, expected: start + cin - banked - spent, lines:L, t };
+}
+async function countCash(){
+  if(!can('write')) return toast('Only the farm team counts the cash');
+  const cb = cashBook();
+  const v = await ask({ title:'Count the cash', ok:'Save the count', fields:[{ label:'Cash in hand now (R)', type:'number', value:'' }, { label:'Note (optional)', value:'', placeholder:'e.g. counted with Thandi' }],
+    text:'Count every note and coin from egg sales that has not been banked yet.\n\nThe records say there should be ' + R2(cb.expected) + '.' });
+  if(!v) return;
+  const amt = num(v[0]); if(!(amt >= 0) || v[0] === '') return toast('Type the amount counted');
+  const diff = amt - cb.expected;
+  queue('banking', { rid:uid('bk'), id:uid('cc'), kind:'count', date:today(), amount:amt, method:'Cash count', reference:'', category:'',
+    note:(v[1] || '').trim() + (Math.abs(diff) >= 0.5 ? (v[1] ? ' · ' : '') + (diff < 0 ? 'short ' : 'over ') + R2(Math.abs(diff)) + ' against the records' : ''), status:'recorded', expense_id:'',
+    by:(S.auth.me && S.auth.me.name) || 'me', ts:Date.now() });
+  toast(Math.abs(diff) < 0.5 ? 'Counted — it matches the records' : (diff < 0 ? 'Counted — ' + R2(-diff) + ' short of the records' : 'Counted — ' + R2(diff) + ' more than the records'));
+}
+function renderCashBox(){
+  const box = $('cashBox'); if(!box) return;
+  const cb = cashBook(), neg = cb.expected < -0.5;
+  const lastTxt = cb.last ? 'Counted ' + R2(cb.last.amount) + ' on ' + fmtD(cb.last.date) + (cb.last.note ? ' · ' + esc(cb.last.note) : '') : (num(S.settings.cash_open) ? 'Started with ' + R2(num(S.settings.cash_open)) : 'Not counted yet — starts from R0');
+  box.innerHTML = '<h2 data-tip="cashbox">Cash box — egg money not yet banked</h2>' +
+    '<div class="cash-sum"><div class="cash-big ' + (neg ? 'neg' : '') + '"><span class="k">Should be in hand now</span><b>' + R2(cb.expected) + '</b><span class="s">' + lastTxt + '</span></div>' +
+    '<div class="cash-flow"><div class="line"><span>' + (cb.last ? 'Counted' : 'Start') + '</span><b>' + R2(cb.start) + '</b></div>' +
+      '<div class="line"><span>+ Cash sales</span><b class="pos">' + R2(cb.cin) + '</b></div>' +
+      '<div class="line"><span>− Banked</span><b>' + R2(cb.banked) + '</b></div>' +
+      '<div class="line"><span>− Spent from the cash</span><b>' + R2(cb.spent) + '</b></div>' +
+      '<div class="line" style="border-top:1.5px solid var(--line)"><span><b>= In hand</b></span><b>' + R2(cb.expected) + '</b></div></div></div>' +
+    (neg ? '<div class="alert red" style="margin-top:10px"><span class="ic">⚠️</span><div><b>More was banked or spent than came in as cash.</b> A cash sale is probably not recorded yet, or something was paid with a partner\'s own money — record it as that, not as egg-sale cash.</div></div>' : '') +
+    (cb.lines.length ? '<details class="cash-lines"><summary>See the ' + cb.lines.length + ' movement' + (cb.lines.length === 1 ? '' : 's') + (cb.last ? ' since the last count' : '') + '</summary>' +
+      cb.lines.slice().reverse().slice(0, 60).map(x => '<div class="rec"><span class="d">' + fmtD(x.d) + '</span><span class="m">' + esc(x.t) + '</span><b class="' + (x.a >= 0 ? 'pos' : '') + '">' + (x.a >= 0 ? '+' : '−') + R2(Math.abs(x.a)).replace(/^−/, '') + '</b></div>').join('') + '</details>' : '') +
+    (can('write') ? '<button class="btn sm" style="margin-top:10px" onclick="countCash()">🧮 Count the cash</button>' : '') +
+    '<p class="muted" style="margin:8px 0 0">Buying something with egg money? Post the receipt and choose <b>Paid with: cash from egg sales</b>. It comes out of the cash box and goes into the books as a cost — once.</p>';
+}
+
 /* ---------- render + nav ---------- */
 function applyRole(){
   const write = can('write'), admin = can('admin');
@@ -5906,9 +6222,9 @@ function applyRole(){
 function renderAll(){
   const parts = [renderHome, renderLists, renderMoney, renderBooks, renderSetup, renderTasks,
                  renderVisitors, renderBuyQuiet, renderAudit, renderKPIs, renderDays, renderToday, renderBank, renderResearchQuiet, renderSelling,
-                 renderEggChart, renderPLChart, renderTodayDone, applyRole, decorateTips, renderStories, renderMe,
+                 renderEggChart, renderPLChart, renderTodayDone, applyRole, decorateTips, renderStories, renderMe, renderCalendar,
                  () => { if($('v-home').classList.contains('on')) renderFeed(); }, () => setBigTitle((document.querySelector('.view.on') || {id:'v-home'}).id.slice(2))];
-  parts.forEach(fn => { try{ fn(); }catch(e){ console.error(fn.name, e); } });
+  parts.forEach(fn => { try{ fn(); }catch(e){ console.error(fn.name, e); logErr('screen ' + (fn.name || ''), e); } });
 }
 
 /* ---------- navigation: bottom bar, sidebar and the More sheet ---------- */
@@ -5955,6 +6271,7 @@ document.querySelectorAll('#recTabs button').forEach(b => b.onclick = () => {
   b.classList.add('on');
   document.querySelectorAll('.rsec').forEach(x => x.classList.remove('on'));
   $('r-'+b.dataset.r).classList.add('on');
+  if(b.dataset.r === 'cal') renderCalendar();
 });
 refreshInstall();
 fillCountries('gCC','27'); fillCountries('gCC2','27'); fillCountries('sCC','27'); fillCats();
