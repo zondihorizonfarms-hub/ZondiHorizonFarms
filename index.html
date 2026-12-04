@@ -524,6 +524,20 @@ nav#bottom .badge{top:3px}
 .cash-big .s{display:block;font-size:12px;color:var(--ink-2);line-height:1.35}
 .cash-flow .line b{font-variant-numeric:tabular-nums}
 .cash-lines{margin-top:8px}.cash-lines summary{font-size:13px;font-weight:650;color:var(--accent)}
+.period{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:6px;margin-bottom:11px;flex-wrap:wrap}
+.per-nav{width:38px;height:38px;border:none;border-radius:12px;background:var(--bg);font-size:22px;font-weight:700;color:var(--ink);cursor:pointer;flex:none}
+.per-nav[disabled]{opacity:.3;cursor:default}
+.per-mid{flex:1;min-width:110px;text-align:center;line-height:1.2}
+.per-mid b{display:block;font-size:15px}.per-mid span{font-size:12px;color:var(--ink-3)}
+.per-mode{display:flex;background:var(--bg);border-radius:12px;padding:3px;flex:none}
+.per-mode button{border:none;background:none;font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;color:var(--ink-2);cursor:pointer}
+.per-mode button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.bcard{border-radius:16px;background:var(--bg);padding:12px;margin-bottom:9px}
+.bc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.bc-top b{font-size:15.5px}
+.bc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.bc-grid span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)}
+.bc-grid b{font-size:14.5px;font-variant-numeric:tabular-nums}
+.bc-acts{display:flex;gap:6px;margin-top:10px}.bc-acts .edb{margin-left:0}
 /* ---- knowledge & help ---- */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chips button{border:1.5px solid var(--line);background:#fcfbf8;border-radius:99px;padding:6px 11px;
@@ -925,8 +939,15 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
   <div id="sellHome"></div>
   <div id="alerts"></div>
 
+  <div class="period span" id="periodBar">
+    <button class="per-nav" onclick="perStep(-1)" aria-label="Earlier">‹</button>
+    <div class="per-mid"><b id="perLbl">This week</b><span id="perDates"></span></div>
+    <button class="per-nav" id="perNext" onclick="perStep(1)" aria-label="Later">›</button>
+    <div class="per-mode"><button data-m="W" class="on" onclick="perMode('W')">Week</button><button data-m="M" onclick="perMode('M')">Month</button></div>
+  </div>
+
   <div class="card hero">
-    <h2 data-tip="target">This week against target</h2>
+    <h2 data-tip="target" id="tgtTitle">This week against target</h2>
     <div class="tgt">
       <div class="ring">
         <svg width="96" height="96">
@@ -944,14 +965,14 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
   </div>
 
   <div class="grid">
-    <div class="tile"><div class="k">Sales this month</div><div class="v" id="kEggs">—</div><div class="s" id="kEggsSub">—</div></div>
-    <div class="tile"><div class="k" data-tip="lay">Lay rate</div><div class="v" id="kLay">—</div><div class="s" id="kLaySub">—</div></div>
+    <div class="tile"><div class="k" id="kEggsK">Sales this month</div><div class="v" id="kEggs">—</div><div class="s" id="kEggsSub">—</div></div>
+    <div class="tile"><div class="k" data-tip="lay" id="kLayK">Lay rate</div><div class="v" id="kLay">—</div><div class="s" id="kLaySub">—</div></div>
     <div class="tile"><div class="k" data-tip="unsold">Unsold stock</div><div class="v" id="kStock">—</div><div class="s" id="kStockSub">—</div></div>
     <div class="tile"><div class="k">Birds</div><div class="v" id="kBirds">—</div><div class="s" id="kBirdsSub">—</div></div>
   </div>
 
   <div class="card chart-card">
-    <h2>Eggs a day — last 30 days</h2>
+    <h2 id="eggChartT">Eggs a day — last 30 days</h2>
     <div id="eggChart"></div>
     <div id="last7" hidden></div>
   </div>
@@ -1741,10 +1762,11 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
 
   <div class="card admin">
     <h2>The flock</h2>
-    <p class="muted" style="margin:0 0 10px">Each batch has its own age, so the lay curve is right
-      for both. Point-of-lay birds arrive at 18 weeks.</p>
+    <p class="muted" style="margin:0 0 10px">Each batch has its own arrival date and age, so the lay standard, feed and bird
+      numbers are right for each. Take the numbers from the delivery note.</p>
     <div id="batchEdit"></div>
-    <button class="btn ghost sm" onclick="addBatch()">+ Add a batch</button>
+    <div id="batchSaved"></div>
+    <button class="btn sm" onclick="batchForm(-1)">＋ Add a batch</button>
   </div>
 
   <div class="card admin">
@@ -1921,7 +1943,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.9.2';
+const APP_VERSION = '3.9.3';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -2941,32 +2963,62 @@ async function saveWater(){
 }
 
 /* ---------- home ---------- */
+/* ---------- looking back: Home can show any past week or month ---------- */
+let HP_MODE = 'W', HP_OFF = 0;
+function homePeriod(){
+  const t = today();
+  if(HP_MODE === 'W'){
+    const mon = addD(t, -((d2(t).getDay() + 6) % 7) + 7 * HP_OFF), sun = addD(mon, 6);
+    const lbl = HP_OFF === 0 ? 'This week' : HP_OFF === -1 ? 'Last week' : 'Week of ' + fmtD(mon);
+    return { start:mon, end: sun < t ? sun : t, full:sun, lbl, dates: fmtD(mon) + ' – ' + fmtD(sun) + (mon.slice(0,4) !== t.slice(0,4) ? ' ' + mon.slice(0,4) : ''), cur: HP_OFF === 0 };
+  }
+  const d = d2(t.slice(0,7) + '-01'); d.setMonth(d.getMonth() + HP_OFF);
+  const start = ymd(d), last = ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0));
+  return { start, end: last < t ? last : t, full:last, lbl: HP_OFF === 0 ? 'This month' : d.toLocaleDateString('en-ZA', { month:'long', year:'numeric' }),
+           dates: HP_OFF === 0 ? d.toLocaleDateString('en-ZA', { month:'long', year:'numeric' }) : fmtD(start) + ' – ' + fmtD(last), cur: HP_OFF === 0 };
+}
+function perStep(k){ if(HP_OFF + k > 0) return; HP_OFF += k; renderHome(); renderEggChart(); }
+function perMode(m){ HP_MODE = m; HP_OFF = 0; document.querySelectorAll('#periodBar .per-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); renderHome(); renderEggChart(); }
+function periodStats(P){
+  const inP = d => d >= P.start && d <= P.end;
+  const sales = S.sales.filter(x => inP(String(x.date))), rand = sales.reduce((a,x) => a + num(x.amount), 0), eggsSold = sales.reduce((a,x) => a + num(x.eggs), 0);
+  const recs = S.records.filter(r => inP(String(r.date)));
+  const eggs = recs.reduce((a,r) => a + num(r.eggs), 0), bd = recs.reduce((a,r) => a + birdsOn(r.date), 0), sd = recs.reduce((a,r) => a + stdEggsOn(r.date), 0);
+  const daysIn = Math.max(1, days(P.start, P.full) + 1);
+  const target = HP_MODE === 'W' ? stN('weekly_target') : Math.round(stN('weekly_target') * daysIn / 7);
+  return { rand, eggsSold, recs, eggs, lay: bd ? eggs / bd * 100 : 0, std: bd ? sd / bd * 100 : 0, target, n: sales.length };
+}
 function renderHome(){
   const c = calc();
+  const HP = homePeriod(), PS = periodStats(HP);
+  if($('perLbl')){ $('perLbl').textContent = HP.lbl; $('perDates').textContent = HP.dates; $('perNext').disabled = HP.cur; }
   $('hdrSub').textContent = st('site') + ' · ' + c.birds + ' birds' +
     (c.comingBirds ? ' (+' + c.comingBirds + ' coming)' : '');
   $('hdrDay').textContent = d2(today()).toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
   $('hdrFlock').textContent = c.bs.length + ' batches';
 
-  /* weekly target */
-  const pct = c.target ? Math.min(100, c.wkRand/c.target*100) : 0;
+  /* target for the chosen week or month (this week by default) */
+  const pct = PS.target ? Math.min(100, PS.rand/PS.target*100) : 0;
   $('tgtArc').style.strokeDashoffset = 251 - 251*(pct/100);
   $('tgtArc').style.stroke = pct>=100 ? '#4ade80' : pct>=60 ? '#ec9f53' : '#f87171';
   $('tgtPct').textContent = Math.round(pct) + '%';
-  $('tgtRand').textContent = R(c.wkRand) + ' / ' + R(c.target);
-  const left = Math.max(0, c.target - c.wkRand);
+  $('tgtRand').textContent = R(PS.rand) + ' / ' + R(PS.target);
+  if($('tgtTitle')) $('tgtTitle').firstChild.textContent = (HP.cur ? (HP_MODE === 'W' ? 'This week' : 'This month') : HP.lbl) + ' against target';
+  const left = Math.max(0, PS.target - PS.rand);
   const traysLeft = Math.ceil(left / Math.max(1, stN('tray_price')));
-  $('tgtSub').innerHTML = left > 0
-    ? R(left) + ' still to find this week — about <b>' + traysLeft + ' trays</b>.'
-    : 'Target met. Everything above this is profit.';
+  $('tgtSub').innerHTML = left <= 0 ? 'Target met. Everything above this is profit.'
+    : HP.cur ? R(left) + ' still to find ' + (HP_MODE === 'W' ? 'this week' : 'this month') + ' — about <b>' + traysLeft + ' trays</b>.'
+    : R(left) + ' short of the target · ' + PS.n + ' sale' + (PS.n === 1 ? '' : 's') + ' recorded.';
 
-  /* tiles */
-  $('kEggs').textContent = R(c.monRand);
-  $('kEggsSub').textContent = c.monEggs.toLocaleString('en-ZA') + ' eggs sold' + (c.monEggs ? ' · ' + R2(c.monRand / c.monEggs) + ' each' : '');
-  $('kLay').textContent = c.layPct ? c.layPct.toFixed(0) + '%' : '—';
-  const expPct = c.birds ? c.expectEggs/c.birds*100 : 0;
-  $('kLaySub').textContent = c.last7.length ? 'last 7 days · standard ' + expPct.toFixed(0) + '%' : 'no egg records in the last 7 days';
-  $('kLay').parentElement.className = 'tile ' + (c.layPct >= expPct-5 ? 'good' : c.layPct >= expPct-15 ? 'warn' : 'bad');
+  /* tiles: sales and lay follow the chosen period; stock and birds are always now */
+  $('kEggsK').textContent = 'Sales · ' + (HP.cur ? (HP_MODE === 'W' ? 'this week' : 'this month') : HP.lbl.toLowerCase().replace('week of', 'week of'));
+  $('kEggs').textContent = R(PS.rand);
+  $('kEggsSub').textContent = PS.eggsSold.toLocaleString('en-ZA') + ' eggs sold' + (PS.eggsSold ? ' · ' + R2(PS.rand / PS.eggsSold) + ' each' : '');
+  const useP = !(HP.cur && HP_MODE === 'W');
+  const layV = useP ? PS.lay : c.layPct, expPct = useP ? PS.std : (c.birds ? c.expectEggs/c.birds*100 : 0), nRec = useP ? PS.recs.length : c.last7.length;
+  $('kLay').textContent = layV ? layV.toFixed(0) + '%' : '—';
+  $('kLaySub').textContent = nRec ? (useP ? HP.dates : 'last 7 days') + ' · standard ' + expPct.toFixed(0) + '%' : 'no egg records ' + (useP ? 'in this period' : 'in the last 7 days');
+  $('kLay').parentElement.className = 'tile ' + (!layV ? '' : layV >= expPct-5 ? 'good' : layV >= expPct-15 ? 'warn' : 'bad');
   $('kStock').textContent = c.stock;
   $('kStockSub').textContent = R(c.stock * stN('tray_price')/stN('tray_size')) + ' unsold';
   $('kBirds').textContent = c.birds;
@@ -5487,11 +5539,15 @@ function barPath(x, y, w, h, r){
          'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z';
 }
 function stdEggsOn(d){
-  return batches().reduce((a, b) => String(b.arrived) <= d ? a + num(b.count) * layRate(batchAge(b, d)) / 100 : a, 0);
+  /* the breed standard for the birds alive that day (deaths taken off in proportion) */
+  const arrived = batches().filter(b => String(b.arrived) <= d), n = arrived.reduce((a, b) => a + num(b.count), 0);
+  const std = arrived.reduce((a, b) => a + num(b.count) * layRate(batchAge(b, d)) / 100, 0);
+  return n ? std * birdsOn(d) / n : 0;
 }
 function renderEggChart(){
   const box = $('eggChart'); if(!box) return;
-  const t = today(), N = 30, rec = {};
+  const HPc = homePeriod(), t = HPc.cur ? today() : HPc.full > today() ? today() : HPc.full, N = 30, rec = {};
+  if($('eggChartT')) $('eggChartT').textContent = HPc.cur ? 'Eggs a day — last 30 days' : 'Eggs a day — 30 days to ' + fmtD(t);
   S.records.forEach(r => rec[r.date] = r);
   const ds = Array.from({ length:N }, (_, i) => addD(t, i - N + 1));
   const eggs = ds.map(d => rec[d] ? num(rec[d].eggs) : null), std = ds.map(stdEggsOn);
@@ -5509,7 +5565,7 @@ function renderEggChart(){
   const endLbl = lastI != null && lastI >= 0 ? '<text x="' + (X(lastI) + bw / 2) + '" y="' + (Y(eggs[lastI]) - 5) + '" class="ch-val" text-anchor="middle">' + eggs[lastI] + '</text>' : '';
   const xl = [0, 14, N - 1].map(i => '<text x="' + (L + i * band + band / 2) + '" y="' + (H - 6) + '" class="ch-ax" text-anchor="' + (i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle') + '">' + fmtD(ds[i]) + '</text>').join('');
   const hits = ds.map((d, i) => '<rect x="' + (L + i * band) + '" y="' + T + '" width="' + band + '" height="' + ph + '" fill="transparent" data-i="' + i + '"/>').join('');
-  const lay = c => { const b = calc().birds; return b ? ' · ' + Math.round(c / b * 100) + '% lay' : ''; };
+  const lay = (c, i) => { const b = birdsOn(ds[i] || today()); return b ? ' · ' + Math.round(c / b * 100) + '% lay' : ''; };
   box.innerHTML = '<div class="ch-legend"><span><i class="sw a"></i>Eggs collected</span><span><i class="sw b-line"></i>Hy-Line standard for our birds</span></div>' +
     '<div class="ch-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="Eggs collected each day for the last 30 days, with the Hy-Line standard">' +
     g + bars + line + endLbl + xl + '<line class="ch-cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" style="display:none"/>' + hits + '</svg><div class="ch-tip" hidden></div></div>' +
@@ -5522,7 +5578,7 @@ function renderEggChart(){
     const cx = L + i * band + band / 2;
     cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.style.display = '';
     tip.hidden = false;
-    tip.innerHTML = '<b>' + fmtD(ds[i]) + '</b><br>' + (eggs[i] == null ? 'not recorded' : eggs[i] + ' eggs' + lay(eggs[i])) + '<br><span>Standard ' + Math.round(std[i]) + '</span>';
+    tip.innerHTML = '<b>' + fmtD(ds[i]) + '</b><br>' + (eggs[i] == null ? 'not recorded' : eggs[i] + ' eggs' + lay(eggs[i], i)) + '<br><span>Standard ' + Math.round(std[i]) + '</span>';
     const px = cx / W * svg.getBoundingClientRect().width;
     tip.style.left = Math.min(Math.max(0, px - 70), svg.getBoundingClientRect().width - 140) + 'px';
   };
@@ -5695,23 +5751,18 @@ function renderSetup(){
   $('autoFeed').textContent = calc().dailyKg.toFixed(2);
 
   /* batch editor */
-  $('batchEdit').innerHTML = batches().map((b,i) =>
-    '<div style="border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px">' +
-    '<div class="f2"><div class="field"><label>Name</label>' +
-    '<input type="text" value="' + esc(b.name) + '" onchange="editBatch(' + i + ',\'name\',this.value)"></div>' +
-    '<div class="field"><label>Birds</label><input type="number" inputmode="numeric" value="' + num(b.count) +
-    '" onchange="editBatch(' + i + ',\'count\',this.value)"></div></div>' +
-    '<div class="f2"><div class="field"><label>Arrived</label>' +
-    '<input type="date" value="' + esc(b.arrived) + '" onchange="editBatch(' + i + ',\'arrived\',this.value)"></div>' +
-    '<div class="field"><label>Age then (weeks)</label><input type="number" inputmode="numeric" value="' +
-    num(b.ageAtArrival) + '" onchange="editBatch(' + i + ',\'ageAtArrival\',this.value)"></div></div>' +
-    '<p class="muted">' + (String(b.arrived) <= today()
-      ? 'On the farm · now week ' + batchAge(b).toFixed(1) + ' · should lay ' + layRate(batchAge(b)).toFixed(0) + '%'
-      : '<b style="color:var(--blue)">Not here yet</b> — expected ' + fmtD(b.arrived) +
-        '. Not counted in birds, feed or lay until that date. Change it to the real day they land.')
-    + (batches().length>1 ?
-    ' &nbsp;<a href="#" onclick="removeBatch(' + i + ');return false" style="color:var(--red)">remove</a>' : '') +
-    '</p></div>').join('');
+  /* the flock: read-only cards; changes go through one form with a Save button */
+  $('batchEdit').innerHTML = batches().map((b, i) => {
+    const here = String(b.arrived) <= today(), age = batchAge(b), lay = layRate(age);
+    return '<div class="bcard"><div class="bc-top"><b>' + esc(b.name) + '</b><span class="pill ' + (here ? 'g' : 'b') + '">' + (here ? 'on the farm' : 'expected') + '</span></div>' +
+      '<div class="bc-grid"><div><span>Birds received</span><b>' + num(b.count) + '</b></div>' +
+      '<div><span>' + (here ? 'Arrived' : 'Expected') + '</span><b>' + (b.arrived ? d2(b.arrived).toLocaleDateString('en-ZA', { day:'numeric', month:'short', year:'numeric' }) : '—') + '</b></div>' +
+      '<div><span>Age then</span><b>' + num(b.ageAtArrival) + ' wk</b></div>' +
+      '<div><span>' + (here ? 'Age now' : 'Age on arrival') + '</span><b>' + (here ? 'week ' + age.toFixed(1) : num(b.ageAtArrival) + ' wk') + '</b></div></div>' +
+      '<p class="muted" style="margin:6px 0 0">' + (here ? 'Hy-Line standard now: <b>' + lay.toFixed(0) + '%</b> lay' : 'Not counted in birds, feed or lay until ' + fmtD(b.arrived) + '.') + '</p>' +
+      (can('admin') ? '<div class="bc-acts"><button class="edb" onclick="batchForm(' + i + ')">✎ Edit</button>' +
+        (batches().length > 1 ? '<button class="edb" style="color:var(--red)" onclick="removeBatch(' + i + ')">Remove</button>' : '') + '</div>' : '') + '</div>';
+  }).join('') || '<p class="muted">No batches yet. Add the first one from its delivery note.</p>';
 
   /* batch pickers */
   ['wBatch','hBatch'].forEach(id => {
@@ -5726,20 +5777,53 @@ function renderSetup(){
   if($('fPrice') && !$('fPrice').value) $('fPrice').value = stN('bag_price');
   priceSale();
 }
-function editBatch(i, k, v){
-  const list = batches();
-  list[i][k] = (k==='count'||k==='ageAtArrival') ? num(v) : v;
-  setBatches(list); save(); renderAll(); syncNow(true);
-}
-function addBatch(){
-  const list = batches();
-  list.push({ id:'b'+(list.length+1)+Date.now().toString(36).slice(-3), name:'Batch '+(list.length+1),
-              count:0, arrived:today(), ageAtArrival:18 });
+/* add or change a batch: one form, checked, saved, then confirmed against the farm sheet */
+async function batchForm(i){
+  if(!can('admin')) return toast('Only the CEO or a manager can change the flock');
+  const list = batches(), old = i >= 0 ? list[i] : null;
+  const b = old || { name:'Batch ' + (list.length + 1), count:'', arrived:today(), ageAtArrival:18 };
+  const v = await ask({ title: old ? 'Change ' + old.name : 'Add a batch', ok:'Save batch',
+    text:'Take these from the delivery note. "Age when they arrived" is the age in weeks on the day they came to the farm — point-of-lay hens are usually 16–18 weeks.',
+    fields:[{ label:'Name', value:b.name }, { label:'Birds received', type:'number', value:b.count },
+            { label:'Date they arrived (or are expected)', type:'date', value:b.arrived }, { label:'Age when they arrived (weeks)', type:'number', value:b.ageAtArrival }] });
+  if(!v) return;
+  const name = String(v[0]).trim(), count = Math.round(num(v[1])), arrived = String(v[2]).trim(), age = num(v[3]);
+  if(name.length < 1) return toast('Give the batch a name');
+  if(!(count > 0 && count <= 200000)) return toast('How many birds were delivered?');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(arrived) || isNaN(d2(arrived))) return toast('Pick the date they arrived');
+  if(!(age >= 1 && age <= 100)) return toast('Age in weeks, for example 18');
+  if(list.some((x, j) => j !== i && String(x.name).trim().toLowerCase() === name.toLowerCase())) return toast('Another batch already has that name');
+  const nb = { ...(old || {}), id: old ? old.id : 'b' + (list.length + 1) + Date.now().toString(36).slice(-3), name, count, arrived, ageAtArrival:age };
+  const ageNow = batchAge(nb), here = arrived <= today();
+  if(!await ask({ title:'Is this right?', ok:'Yes, save it', text: name + ' · ' + count + ' birds\n' + (here ? 'Arrived ' : 'Expected ') +
+      d2(arrived).toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + ' at ' + age + ' weeks\n\n' +
+      (here ? 'That makes them week ' + ageNow.toFixed(1) + ' today, with a Hy-Line standard of ' + layRate(ageNow).toFixed(0) + '% lay.' : 'They are counted from that day.') })) return;
+  if(old) list[i] = nb; else list.push(nb);
   setBatches(list); save(); renderAll();
+  await saveBatchesToFarm(list);
 }
 async function removeBatch(i){
-  if(!await ask({ title:'Remove this batch?', text:'The flock numbers, lay curve and feed plan recalculate without it.', ok:'Remove', danger:true })) return;
-  const list = batches(); list.splice(i,1); setBatches(list); save(); renderAll(); syncNow(true);
+  if(!can('admin')) return;
+  const list = batches(), b = list[i];
+  if(!await ask({ title:'Remove ' + b.name + '?', text:'The flock numbers, lay standard and feed plan recalculate without it. Its egg, sale and weight records stay.', ok:'Remove', danger:true })) return;
+  list.splice(i, 1); setBatches(list); save(); renderAll();
+  await saveBatchesToFarm(list);
+}
+/* send the flock to the farm sheet and check it came back exactly as saved */
+async function saveBatchesToFarm(want){
+  const box = $('batchSaved');
+  if(box) box.innerHTML = '<div class="alert blue"><span class="ic">⏳</span><div>Saving to the farm sheet…</div></div>';
+  for(let k = 0; k < 6 && S.settingsDirty; k++){ await syncNow(true); if(S.settingsDirty) await new Promise(r => setTimeout(r, 1500)); }
+  const norm = l => JSON.stringify((l || []).map(b => [String(b.id), String(b.name), num(b.count), String(b.arrived).slice(0,10), num(b.ageAtArrival)]));
+  const okFarm = !S.settingsDirty && norm(batches()) === norm(want);
+  if(!okFarm){
+    setBatches(want); save(); renderAll();
+    logErr('batches', new Error('farm sheet did not keep the flock: sent ' + norm(want) + ' got ' + norm(batches())));
+  }
+  if(box) box.innerHTML = okFarm ? '<div class="alert green"><span class="ic">✅</span><div><b>Saved on the farm sheet.</b> Every phone gets these dates on its next sync.</div></div>'
+    : '<div class="alert red"><span class="ic">⚠️</span><div><b>Saved on this phone, but the farm sheet has not confirmed it yet.</b> ' + (navigator.onLine ? 'It will try again on the next sync. If this stays, send Setup → Data → Report for checking.' : 'No signal — it is sent when the phone is back online.') + '</div></div>';
+  setTimeout(() => { if(box && okFarm) box.innerHTML = ''; }, 6000);
+  return okFarm;
 }
 function saveSettings(){
   if(!can('admin')) return toast('Only the CEO or a manager can change these');

@@ -1,4 +1,19 @@
-# Zondi Horizon Flock Tracker — app 3.9.2 (4 December 2026)
+# Zondi Horizon Flock Tracker — app 3.9.3 (4 December 2026)
+
+## New in 3.9.3
+- **Look back on Home.** A bar above the target card: ‹ › steps back a week or a month at a time,
+  and Week / Month switches between them. The target, Sales and Lay rate follow the chosen period, and
+  the egg chart shows the 30 days up to its end. Unsold stock and Birds always show today.
+- **The flock is now edited in one form** (Setup → The flock → ✎ Edit or ＋ Add a batch): name, birds
+  received, the date they arrived (a date picker) and age on arrival, then a "Is this right?" check that
+  shows the week and Hy-Line standard it gives. **Save** sends it to the farm sheet and checks it came
+  back the same: green "Saved on the farm sheet", or a red notice if the sheet did not keep it.
+  Before, every keystroke rebuilt the form and a sync could overwrite a date half-way through editing.
+- The breed standard on Home and in the chart now takes deaths into account.
+
+---
+
+# Earlier: app 3.9.2 (4 December 2026)
 
 ## Upload — every file sits at the top level now (no folders)
 GitHub → your repo → **Add file → Upload files** → choose these **8 files** together → **Commit changes**:
