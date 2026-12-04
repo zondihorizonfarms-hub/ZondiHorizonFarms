@@ -1944,7 +1944,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.9.4';
+const APP_VERSION = '3.9.5';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -5987,6 +5987,8 @@ function renderMe(){
     (S.lastSync ? 'Synced ' + new Date(S.lastSync).toLocaleTimeString('en-ZA', { hour:'2-digit', minute:'2-digit' }) : 'Not synced yet') + ' · app ' + APP_VERSION + '</span></div>';
   const card = document.querySelector('#sheet .sheet-card');
   if(card && !card.querySelector('.sheet-foot')){ const f = document.createElement('div'); f.className = 'sheet-foot'; f.textContent = 'Flock Tracker · A Zai Sphere app'; card.appendChild(f); }
+  if(card && !card.querySelector('.upd-btn')){ const b = document.createElement('button'); b.className = 'btn ghost upd-btn'; b.style.cssText = 'width:100%;margin-top:8px';
+    b.textContent = '⟳ Check for update (app ' + APP_VERSION + ')'; b.onclick = () => checkUpdate(true); card.appendChild(b); }
 }
 
 /* ---- stories: today at a glance, one ring each ---- */
@@ -6423,15 +6425,22 @@ $('hDays').addEventListener('input', healthPreview);
 async function boot(){
   if(!farmUrl()){ showGate('farm'); return; }
   if(!S.auth.token){ showGate('welcome'); return; }
-  setBar('pend','Connecting…');
+  /* open straight away from what is saved on this phone; check the account in the background.
+     A slow or failed check never signs anyone out — only the farm sheet saying "sign in again" does. */
+  const known = S.auth.me && S.auth.me.status === 'active';
+  if(known){ openApp(); setBar('pend','Connecting…'); }
+  else setBar('pend','Connecting…');
   try{
     const j = await api('me',{});
-    S.auth.me = j.me; S.auth.farm = j.farm; save();
-    if(j.me.status==='active'){ openApp(); syncNow(true); }
+    S.auth.me = j.me; S.auth.farm = j.farm || S.auth.farm; save();
+    if(j.me.status === 'active'){ if(!known) openApp(); syncNow(true); }
     else showGate('pending');
   }catch(e){
-    if(navigator.onLine){ S.auth.token=''; save(); showGate('welcome'); }
-    else { openApp(); setBar('off','Offline — showing last synced data'); }
+    logErr('open', e);
+    if(/sign in again|removed/i.test(e.message || '')){ S.auth.token = ''; save(); showGate('signin'); return; }
+    if(!known && S.auth.me) openApp();
+    if(!S.auth.me){ showGate('welcome'); return; }
+    setBar('off', navigator.onLine ? 'Could not reach the farm sheet — showing what is on this phone · tap ↻ to try again' : 'Offline — showing last synced data');
   }
 }
 window.addEventListener('online', () => syncNow(true));
@@ -6450,7 +6459,7 @@ boot();
   const h = (location.hash || '').replace('#','');
   if(h && document.getElementById('v-' + h)) setTimeout(() => { try { go(h); } catch(e){} }, 0);
 })();
-setTimeout(() => { const sp=$('splash'); if(sp){ sp.classList.add('gone'); setTimeout(()=>sp.remove(),450); } }, 850);
+setTimeout(() => { const sp=$('splash'); if(sp){ sp.classList.add('gone'); setTimeout(()=>sp.remove(),450); } }, 400);
 /* offline mode and instant updates. (The demo turns this off: an artifact page cannot run a service worker.) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').then(reg => {
@@ -6467,6 +6476,27 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     });
   }).catch(()=>{});
 }
+/* ---- updates: ask the website which version is live; if it is newer, clear the old copy and reload ---- */
+async function liveVersion(){
+  if(!location.protocol.startsWith('http')) return '';
+  const r = await fetch('index.html?v=' + Date.now(), { cache:'no-store' });
+  const m = (await r.text()).match(/APP_VERSION = '([^']+)'/); return m ? m[1] : '';
+}
+async function forceUpdate(){
+  try{ if(navigator.serviceWorker){ const regs = await navigator.serviceWorker.getRegistrations(); for(const g of regs) await g.unregister(); } }catch(e){}
+  try{ if(window.caches){ for(const k of await caches.keys()) await caches.delete(k); } }catch(e){}
+  location.replace(location.pathname + '?u=' + Date.now());   // your records stay on the phone: only the app's saved copy is cleared
+}
+async function checkUpdate(asked){
+  try{
+    const v = await liveVersion();
+    if(v && v !== APP_VERSION){ toast('Updating to ' + v + '…'); setTimeout(forceUpdate, 600); return; }
+    if(asked) toast(v ? 'You have the latest app (' + APP_VERSION + ')' : 'Could not check — no signal?');
+  }catch(e){ if(asked) toast('Could not check — no signal?'); }
+}
+setTimeout(() => checkUpdate(false), 4000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') checkUpdate(false); });
+if(/[?&]u=\d/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 save();
 </script>
 </body>

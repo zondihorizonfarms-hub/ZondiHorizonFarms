@@ -1,3 +1,29 @@
+# Zondi Horizon Flock Tracker — app 3.9.5 (4 December 2026)
+
+## Upload — the app only (the farm sheet stays as it is)
+GitHub → your repo → **Add file → Upload files** → choose these **8 files** together → **Commit changes**:
+`index.html`, `kb.js`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`,
+`apple-touch-icon.png`, `maskable-512.png`. Wait 1–2 minutes for Netlify to say **Published**.
+
+## Which number is which
+- **App version** (avatar menu, under your name): should say **app 3.9.5** after the upload.
+- **Farm sheet add-on** (Setup → My account): says **3.9.1**. That is correct — it did not change.
+
+## If a phone still shows the old app
+Close the app fully (swipe it away), open it, wait 5 seconds, close and open once more.
+From 3.9.5 on: avatar menu → **⟳ Check for update** forces the newest version. Records on the phone are kept.
+Last resort (iPhone): delete the home-screen icon, open zondihorizonfarms.netlify.app in Safari,
+Share → Add to Home Screen, sign in again.
+
+## Fixed in 3.9.5
+- **Signed out by accident.** The app used to sign a person out whenever the farm sheet could not be reached
+  on opening (weak signal, slow Google). Now it only signs out if the farm sheet says the account was removed.
+- **Slow to open.** The app opens from what is saved on the phone straight away and syncs behind;
+  it never waits more than 2.5 seconds for the website.
+- **Updates arrive by themselves.** Each time the app is opened it checks the live version and updates itself.
+
+---
+
 # Zondi Horizon Flock Tracker — app 3.9.4 + farm sheet add-on 3.9.1 (4 December 2026)
 
 ## Do both

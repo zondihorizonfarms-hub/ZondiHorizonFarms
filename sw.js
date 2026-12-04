@@ -12,7 +12,7 @@
    cached page is served immediately.
    --------------------------------------------------------------- */
 
-const CACHE = 'zondi-v3-9-4';
+const CACHE = 'zondi-v3-9-5';
 const SHELL = ['./', './index.html', './kb.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
@@ -45,29 +45,33 @@ self.addEventListener('fetch', e => {
 
   /* the page: network first, so a new deploy is picked up straight away */
   if (isPage(e.request)) {
-    e.respondWith(
-      fetch(e.request)
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put('./index.html', copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html').then(hit => hit || caches.match('./')))
-    );
+    /* network first, but never wait more than 3 seconds on a slow connection: show the saved copy
+       and let the download finish in the background for next time */
+    const net = fetch(e.request).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
+      return res;
+    });
+    const cached = caches.match('./index.html').then(hit => hit || caches.match('./'));
+    e.respondWith(new Promise(resolve => {
+      let done = false;
+      const t = setTimeout(() => cached.then(hit => { if (hit && !done) { done = true; resolve(hit); } }), 2500);
+      net.then(res => { if (!done) { done = true; clearTimeout(t); resolve(res); } })
+         .catch(() => cached.then(hit => { if (!done) { done = true; clearTimeout(t); resolve(hit || Response.error()); } }));
+    }));
     return;
   }
 
-  /* the knowledge library: network first too, so new articles arrive with the deploy */
+  /* the knowledge library */
   if (url.origin === location.origin && url.pathname.endsWith('/kb.js')) {
     e.respondWith(
-      fetch(e.request)
-        .then(res => {
+      /* the knowledge library changes rarely: use the saved copy at once and refresh it for next time */
+      caches.match('./kb.js').then(hit => {
+        const net = fetch(e.request).then(res => {
           if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./kb.js', copy)); }
           return res;
-        })
-        .catch(() => caches.match('./kb.js'))
+        });
+        return hit || net.catch(() => Response.error());
+      })
     );
     return;
   }
