@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Zondi Horizon">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
   --bg:#faf7f1; --card:#fff; --ink:#1f170b; --ink-2:#6b6152; --ink-3:#9a917f;
@@ -1921,7 +1921,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.9.1';
+const APP_VERSION = '3.9.2';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -6318,7 +6318,8 @@ boot();
   if(h && document.getElementById('v-' + h)) setTimeout(() => { try { go(h); } catch(e){} }, 0);
 })();
 setTimeout(() => { const sp=$('splash'); if(sp){ sp.classList.add('gone'); setTimeout(()=>sp.remove(),450); } }, 850);
-if(false){
+/* offline mode and instant updates. (The demo turns this off: an artifact page cannot run a service worker.) */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').then(reg => {
     reg.addEventListener('updatefound', () => {
       const sw = reg.installing;

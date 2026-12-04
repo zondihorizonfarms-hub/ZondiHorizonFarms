@@ -1,4 +1,27 @@
-# Zondi Horizon Flock Tracker — app 3.9.1 (4 December 2026)
+# Zondi Horizon Flock Tracker — app 3.9.2 (4 December 2026)
+
+## Upload — every file sits at the top level now (no folders)
+GitHub → your repo → **Add file → Upload files** → choose these **8 files** together → **Commit changes**:
+`index.html`, `kb.js`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`,
+`apple-touch-icon.png`, `maskable-512.png`.
+On a phone: tap "choose your files", then pick the files from the Files app (unzip first). Pictures
+cannot be copied and pasted into GitHub as text — they must be uploaded as files.
+If an earlier attempt left an `icons` folder or pasted files with broken content, delete them.
+
+## Fixed in 3.9.2
+- **Offline mode was switched off** in versions 3.6.1–3.9.1 (a setting from the demo build slipped
+  into the real app). It is back on: the app opens and records with no signal again.
+- **Offline mode no longer depends on the icons.** Before, one missing picture stopped it installing.
+- Icons moved to the top level, so no folder has to be uploaded.
+
+## The farm sheet
+On 4 December the farm address answered **3.9 (add-on on Code.gs 3.4)** — the ZH_Upgrade.gs add-on
+is live. Deposits, receipts, cash counts, photos, notes, prices and "who's online" are stored.
+The add-on and its steps are in the `backend` folder of this zip for safe keeping.
+
+---
+
+# Earlier: app 3.9.1 (4 December 2026)
 
 ## New in 3.9.1 — the cash box
 Egg money that is spent before it is banked is now part of the full picture.

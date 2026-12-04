@@ -12,12 +12,15 @@
    cached page is served immediately.
    --------------------------------------------------------------- */
 
-const CACHE = 'zondi-v3-9-1';
+const CACHE = 'zondi-v3-9-2';
 const SHELL = ['./', './index.html', './kb.js', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  /* each file on its own: one missing file (an icon, say) must never stop the app working offline */
+  e.waitUntil(caches.open(CACHE)
+    .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
