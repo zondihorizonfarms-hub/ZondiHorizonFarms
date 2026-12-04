@@ -12,7 +12,7 @@
    cached page is served immediately.
    --------------------------------------------------------------- */
 
-const CACHE = 'zondi-v3-9-5';
+const CACHE = 'zondi-v3-9-6';
 const SHELL = ['./', './index.html', './kb.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 

@@ -1944,7 +1944,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.9.5';
+const APP_VERSION = '3.9.6';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -5712,7 +5712,10 @@ function drawTeam(users, codes, mine){
     return '<div class="member"><div class="av">' + initials(u.name) + '</div>' +
       '<div class="who"><b>' + esc(u.name) + '</b><span>' + esc(u.phone) + ' · ' + (ROLE[u.role]||u.role) +
       (u.status==='blocked'?' · removed':'') + (u.seen?' · seen '+esc(u.seen):'') + '</span></div>' +
-      '<div class="acts">' + (locked
+      '<div class="acts">' + (u.status==='blocked' && !locked
+        ? '<button class="go" onclick="letBack(\'' + u.id + '\',\'' + u.role + '\')">Let back in</button>' +
+          (mine==='ceo' ? '<button class="no" onclick="delUser(\'' + u.id + '\',\'' + esc(u.name).replace(/'/g,'') + '\')">Delete account</button>' : '')
+        : locked
         ? '<button disabled style="opacity:.4">' + (ROLE[u.role]||u.role) + '</button>'
         : '<button onclick="cycleRole(\'' + u.id + '\',\'' + u.role + '\')">' +
             (u.role==='ops'?'→ Auditor':'→ Operations') + '</button>' +
@@ -5723,7 +5726,8 @@ function drawTeam(users, codes, mine){
 
   $('codeBox').innerHTML = (codes && codes.length)
     ? codes.map(c => '<div class="rec"><span class="m"><span class="code">' + esc(c.code) +
-        '</span> &nbsp;<span class="muted">' + (ROLE[c.role]||c.role) + ' · unused</span></span></div>').join('')
+        '</span> &nbsp;<span class="muted">' + (ROLE[c.role]||c.role) + ' · unused</span></span>' +
+        '<button class="btn ghost" style="padding:4px 10px" title="Delete this code" onclick="delCode(\'' + esc(c.code) + '\')">✕ Delete</button></div>').join('')
     : '<p class="muted">No unused codes.</p>';
   $('cvRole').parentElement.parentElement.style.display = mine==='ceo' ? '' : '';
 }
@@ -5736,6 +5740,21 @@ async function decline(id){
   if(!await ask({ title:'Remove this person\'s access?', text:'They are signed out at once and cannot sign in again until you let them back.', ok:'Remove access', danger:true })) return;
   try{ const j = await api('setstatus',{ id, status:'blocked' }); drawTeam(j.users,j.codes,j.myRole); toast('Access removed'); }
   catch(e){ toast(e.message); }
+}
+async function letBack(id, role){
+  try{ const j = await api('setstatus',{ id, status:'active', role: role || 'ops' }); drawTeam(j.users,j.codes,j.myRole); toast('Access given back'); }
+  catch(e){ toast(e.message); }
+}
+function addonOld(e){ return /unknown action|not recogni|invalid action/i.test(e.message || '') ? 'The farm sheet add-on needs updating to 3.9.2 first (see NEXT-STEPS)' : e.message; }
+async function delUser(id, name){
+  if(!await ask({ title:'Delete ' + name + '\'s account for good?', text:'Their records stay, under their name. They can then sign up again with the same number and a new PIN — give them an invite code so they go straight in.', ok:'Delete account', danger:true })) return;
+  try{ const j = await api('zhdeluser',{ id }); drawTeam(j.users,j.codes,j.myRole); toast('Account deleted — make them an invite code'); }
+  catch(e){ toast(addonOld(e)); }
+}
+async function delCode(code){
+  if(!await ask({ title:'Delete code ' + code + '?', text:'Nobody will be able to sign up with it.', ok:'Delete code', danger:true })) return;
+  try{ const j = await api('zhdelcode',{ code }); drawTeam(j.users,j.codes,j.myRole); toast('Code deleted'); }
+  catch(e){ toast(addonOld(e)); }
 }
 async function cycleRole(id, cur){
   try{ const j = await api('setrole',{ id, role: cur==='ops'?'audit':'ops' }); drawTeam(j.users,j.codes,j.myRole); toast('Role changed'); }

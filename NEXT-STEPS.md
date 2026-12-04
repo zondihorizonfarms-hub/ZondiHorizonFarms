@@ -1,3 +1,26 @@
+# Zondi Horizon Flock Tracker — app 3.9.6 + farm sheet add-on 3.9.2 (4 December 2026)
+
+## Do both
+1. **App:** upload the 8 top-level files from this zip to GitHub together (same as always).
+2. **Farm sheet:** Extensions → Apps Script → open **ZH_Upgrade** → select all → delete → paste the new
+   `backend/ZH_Upgrade.gs` → Save → **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**.
+   Do not touch Code.gs.
+
+## New in 3.9.6 — Team tidy-up (CEO)
+- A removed person now shows **Let back in** (same PIN) and **Delete account**.
+- **Delete account** deletes the account for good. Their records stay, under their name. They then sign
+  up again with the same number and a **new PIN** — give them an invite code so they go straight in.
+  This is the way to reset a forgotten PIN.
+- Every unused invite code has **✕ Delete**. A used code cannot be deleted.
+
+## Bringing Warren back (CEO)
+Team → Warren → **Delete account** → make an **Operations** invite code → send it to Warren →
+he opens the app → Create account with the same number, a new PIN and the code.
+Before the add-on is updated, the same can be done by hand: in the farm Google Sheet, **Users** tab,
+delete Warren's row (+447311320483), then make the invite code in the app.
+
+---
+
 # Zondi Horizon Flock Tracker — app 3.9.5 (4 December 2026)
 
 ## Upload — the app only (the farm sheet stays as it is)
