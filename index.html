@@ -1256,7 +1256,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
       <h2>Since day one</h2>
       <div class="lines">
         <div class="line"><span>Eggs sold</span><b id="ttEggs">—</b></div>
-        <div class="line"><span>Sales banked</span><b id="ttSales">—</b></div>
+        <div class="line"><span>Sales recorded</span><b id="ttSales">—</b></div>
         <div class="line"><span>Running costs recorded</span><b id="ttOpex">—</b></div>
         <div class="line"><span><b>Trading result</b></span><b id="ttNet">—</b></div>
         <div class="line"><span>Capital invested</span><b id="ttCapex">—</b></div>
@@ -1450,11 +1450,12 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
       <h2 data-tip="recon">Reconcile a month</h2>
       <div class="field"><label>Month</label><select id="rcMonth" onchange="renderBooks()"></select></div>
       <div class="lines">
-        <div class="line"><span>Eggs collected</span><b id="rcColl">—</b></div>
-        <div class="line"><span>Eggs sold</span><b id="rcSold">—</b></div>
-        <div class="line"><span>Broken</span><b id="rcBroken">—</b></div>
-        <div class="line"><span>Unsold / on hand</span><b id="rcUnsold">—</b></div>
-        <div class="line"><span>Sales banked</span><b id="rcCash">—</b></div>
+        <div class="line"><span>Eggs on hand at the start of the month</span><b id="rcOpen">—</b></div>
+        <div class="line"><span>+ Eggs collected <span class="muted" id="rcDays"></span></span><b id="rcColl">—</b></div>
+        <div class="line"><span>− Eggs sold</span><b id="rcSold">—</b></div>
+        <div class="line"><span>− Broken</span><b id="rcBroken">—</b></div>
+        <div class="line"><span><b>= On hand at the end of the month</b></span><b id="rcUnsold">—</b></div>
+        <div class="line"><span>Sales recorded (cash and EFT)</span><b id="rcCash">—</b></div>
         <div class="line"><span>Average per egg</span><b id="rcPer">—</b></div>
         <div class="line"><span>Running costs</span><b id="rcOpex">—</b></div>
         <div class="line"><span><b>Net for the month</b></span><b id="rcNet">—</b></div>
@@ -1943,7 +1944,7 @@ nav#bottom button.create:active .plus{transform:scale(.92) rotate(90deg)}
    Owner: paste the Apps Script /exec link below, save, upload.
    ========================================================== */
 const FARM_URL = "https://script.google.com/macros/s/AKfycbzlbNrQGhDzznik74aCiFhxYZzTwHXK8xGJBaBMwItPAMzn-QlJRwAK66lzBWTG40xw/exec";
-const APP_VERSION = '3.9.3';
+const APP_VERSION = '3.9.4';
 
 const COUNTRIES = [
   ['ZA','🇿🇦','27','South Africa'], ['GB','🇬🇧','44','United Kingdom'], ['ZW','🇿🇼','263','Zimbabwe'],
@@ -2744,6 +2745,7 @@ function normalise(j){
 }
 
 let syncing = false;
+let NOSET = false;
 async function syncNow(quiet){
   if(!farmUrl() || !S.auth.token){ setBar('','Not signed in'); return; }
   if(syncing) return;
@@ -2761,15 +2763,35 @@ async function syncNow(quiet){
     }
     const body = {};
     Object.keys(S.q).forEach(k => body[k] = S.q[k].filter(x => !x.pending_photo));      // a snapshot of what is being sent
-    if(isAdmin() && S.settingsDirty) body.settings = S.settings;
+    /* send only the Setup values that changed, and never resend a change the farm sheet already refused */
+    let setBlockedNow = false;
+    if(isAdmin() && S.settingsDirty && !NOSET){
+      const base = S.srvSet || {}, diff = {};
+      Object.keys(S.settings).forEach(k => { if(String(S.settings[k] == null ? '' : S.settings[k]) !== String(base[k] == null ? '' : base[k])) diff[k] = S.settings[k]; });
+      const sig = JSON.stringify(diff);
+      if(!Object.keys(diff).length) S.settingsDirty = false;
+      else if(sig !== S.setBlocked) body.settings = diff;
+      else setBlockedNow = true;
+    }
     body.here = (document.querySelector('.view.on') || { id:'' }).id.replace('v-', '');
-    const j = await api('sync', body);
+    let j;
+    try{ j = await api('sync', body); }
+    catch(e1){
+      /* if the farm sheet refused because of a Setup change, sync everything else and say which change was refused */
+      if(!body.settings || /sign in again|removed/i.test(e1.message)) throw e1;
+      logErr('settings refused', new Error(e1.message + ' · ' + Object.keys(body.settings).join(', ')));
+      S.setBlocked = JSON.stringify(body.settings); S.setErr = e1.message + ' (' + Object.keys(body.settings).join(', ') + ')';
+      delete body.settings;
+      j = await api('sync', body);
+    }
     j.__sentSettings = !!body.settings;
+    if(body.settings){ S.setBlocked = ''; S.setErr = ''; }
     if(j.waiting){ S.auth.me = j.me; save(); showGate('pending'); syncing=false; return; }
     S.auth.me = j.me; S.auth.farm = j.farm;
     S.online = Array.isArray(j.online) ? j.online : null; renderOnline();
     checkBackend();
     normalise(j);
+    if(j.settings) S.srvSet = { ...j.settings };
     /* anything tapped while this sync was in flight stays queued and stays on screen.
        An older farm sheet ignores kinds of records it does not know (it sends no list back for them):
        those stay queued on this phone, and show, until the farm sheet is updated — they are never dropped. */
@@ -2788,18 +2810,19 @@ async function syncNow(quiet){
     /* try again soon only for records the farm sheet can take; held ones wait for the next normal sync */
     const retry = Object.keys(S.q).filter(k => heldKinds.indexOf(k) < 0).reduce((a,k) => a + S.q[k].filter(x => !x.pending_photo).length, 0);
     if(retry) setTimeout(() => syncNow(true), 1500);
-    if(body.settings) S.settingsDirty = false; else if(S.settingsDirty) setTimeout(() => syncNow(true), 1500);
+    if(body.settings) S.settingsDirty = false; else if(S.settingsDirty && !setBlockedNow && !S.setErr) setTimeout(() => syncNow(true), 1500);
     S.lastSync = Date.now(); S.pending = num(j.pending);
     save(); renderAll();
     setBar('ok','Synced ' + new Date().toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'}) +
       ' · <span class="rolechip">' + (ROLE[j.me.role]||'') + '</span>');
+    if(S.setErr) setBar('pend', 'Synced — but the farm sheet refused a Setup change: ' + esc(S.setErr));
     if(S.pending) setBar('pend', S.pending + ' ' + (S.pending===1?'person is':'people are') +
       ' waiting for a role · <span class="rolechip">tap Team</span>');
     if(!quiet) toast('Up to date');
     if(isAdmin()) loadTeam(true);
   }catch(e){
     if(/sign in again|removed/i.test(e.message)){ S.auth.token=''; save(); showGate('signin'); }
-    else { logErr('sync', e); } if(!/sign in again|removed/i.test(e.message)) setBar('off','Sync failed — ' + (queued()? queued()+' record(s) safe on this phone' : 'will retry'));
+    else { logErr('sync', e); } if(!/sign in again|removed/i.test(e.message)) setBar('off','Sync failed: ' + esc(String(e.message || e).slice(0, 120)) + (queued()? ' · ' + queued()+' record(s) safe on this phone' : ' · will retry'));
   }finally{ syncing = false; }
 }
 function queue(kind, item){
@@ -3380,8 +3403,14 @@ function bookFor(ym){
   const broke = recs.reduce((a,x)=>a+num(x.broken),0);
   const opex  = exps.filter(x=>x.kind!=='capital').reduce((a,x)=>a+costOf(x),0);
   const capex = exps.filter(x=>x.kind==='capital').reduce((a,x)=>a+costOf(x),0);
-  return { ym, sales, recs, exps, cash, sold, coll, broke, opex, capex,
-           net: cash - opex, unsold: coll - sold - broke,
+  /* eggs carry over: what was on hand at the end of last month is on hand at the start of this one */
+  const before = d => String(d).slice(0,7) < ym;
+  const open = openBal('open_eggs') - openBal('open_sold')
+    + S.records.filter(x => before(x.date)).reduce((a,x)=>a+num(x.eggs)-num(x.broken),0)
+    - S.sales.filter(x => before(x.date)).reduce((a,x)=>a+num(x.eggs),0);
+  const capLooking = exps.filter(x => x.kind !== 'capital' && ['livestock','land','structure','cages','utilities','housing'].indexOf(x.category) >= 0);
+  return { ym, sales, recs, exps, cash, sold, coll, broke, opex, capex, open, capLooking,
+           net: cash - opex, unsold: open + coll - sold - broke, made: coll - sold - broke,
            per: sold ? cash/sold : 0 };
 }
 
@@ -3448,6 +3477,11 @@ function renderBooks(){
   const ym = sel.value || today().slice(0,7);
   const b = bookFor(ym);
 
+  $('rcOpen').textContent   = b.open.toLocaleString();
+  const mStart = ym + '-01', mEnd = (() => { const d = d2(mStart); return ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)); })();
+  const fromM = mStart > farmStart() ? mStart : farmStart(), toM = mEnd < addD(today(), -1) ? mEnd : addD(today(), -1);
+  const missM = fromM <= toM ? missingDays(fromM, toM) : [];
+  $('rcDays').textContent = '· ' + b.recs.length + ' day' + (b.recs.length === 1 ? '' : 's') + ' recorded' + (missM.length ? ', ' + missM.length + ' missing' : '');
   $('rcColl').textContent   = b.coll.toLocaleString();
   $('rcSold').textContent   = b.sold.toLocaleString();
   $('rcBroken').textContent = b.broke.toLocaleString();
@@ -3458,14 +3492,29 @@ function renderBooks(){
   $('rcNet').textContent    = R2(b.net);
 
   const f = [];
-  if(b.sold > b.coll && b.coll > 0)
-    f.push(['red','🚨','<b>' + (b.sold - b.coll) + ' more eggs sold than collected.</b> ' +
-      'Usually a prepaid order entered twice — once when the money came in, once when the eggs left. ' +
-      'The sale belongs on the day the eggs LEAVE.']);
-  if(b.coll > 0 && b.unsold > b.coll * 0.25)
-    f.push(['gold','🥚','<b>' + b.unsold + ' eggs unsold this month</b> — ' +
-      Math.round(b.unsold / Math.max(1,b.coll) * 100) + '% of what was collected, about ' +
-      R(b.unsold * stN('tray_price') / stN('tray_size')) + ' that never became cash.']);
+  /* the egg count only fails to balance if more left the farm than was ever on hand */
+  if(b.unsold < 0)
+    f.push(['red','🚨','<b>The eggs do not balance: ' + (-b.unsold) + ' more eggs sold or broken than were on hand.</b> ' +
+      (missM.length ? missM.length + ' day' + (missM.length === 1 ? ' has' : 's have') + ' no egg record this month (' + missM.slice(0,8).map(fmtD).join(', ') + (missM.length > 8 ? '…' : '') + ') — type those in first. ' : '') +
+      'Otherwise look for a sale entered twice (a prepaid order belongs on the day the eggs leave) or a collection typed too low. ' +
+      '<a href="#" onclick="CAL_M=\'' + ym + '\';CAL_D=\'' + (missM[0] || '') + '\';jumpTo(\'rec:cal\');return false">Open the calendar</a>']);
+  else if(b.sold > b.coll && b.coll > 0)
+    f.push(['blue','📦','More eggs were sold than collected this month (' + b.sold.toLocaleString() + ' against ' + b.coll.toLocaleString() + '): ' + (b.sold - b.coll).toLocaleString() +
+      ' came out of last month\'s stock. That balances.']);
+  else if(missM.length)
+    f.push(['gold','📅','<b>' + missM.length + ' day' + (missM.length === 1 ? '' : 's') + ' with no egg record this month</b>, so the eggs collected are short. <a href="#" onclick="CAL_M=\'' + ym + '\';CAL_D=\'' + missM[0] + '\';jumpTo(\'rec:cal\');return false">Fill them in</a>']);
+  const perDay = b.recs.length ? b.coll / b.recs.length : 0;
+  if(b.unsold > 0 && perDay && b.unsold > perDay * 5)
+    f.push(['gold','🥚','<b>' + b.unsold.toLocaleString() + ' eggs on hand at the end of the month</b> — about ' + Math.round(b.unsold / perDay) +
+      ' days of laying, worth about ' + R(b.unsold * stN('tray_price') / stN('tray_size')) + '. Eggs older than about two weeks lose grade: sell the oldest first.']);
+  const bigRun = b.exps.filter(x => x.kind !== 'capital' && costOf(x) >= 5000 && b.capLooking.indexOf(x) < 0);
+  if(bigRun.length)
+    f.push(['gold','🔎','<b>Check ' + (bigRun.length === 1 ? 'this large running cost' : 'these large running costs') + ':</b> ' +
+      bigRun.slice(0,3).map(x => esc(x.description || CAT_NAME[x.category] || x.category) + ' ' + R2(costOf(x))).join(', ') +
+      '. An invoice that includes birds, cages or building work should be split: that part is capital, and only feed, wages and day-to-day costs belong in running costs.']);
+  if(b.capLooking.length)
+    f.push(['red','🏗️','<b>' + R2(b.capLooking.reduce((a,x)=>a+costOf(x),0)) + ' in running costs looks like capital</b> (' +
+      b.capLooking.map(x => esc(x.description || CAT_NAME[x.category] || x.category)).slice(0,3).join(', ') + '). Birds, cages, the building and the stand are capital, not a cost of the month — ✎ Edit the line in the Ledger and set Type to Capital.']);
   if(b.sales.length && !b.exps.length)
     f.push(['gold','🧾','Sales recorded but no costs at all this month. The net figure is not real until the costs are in.']);
   if(b.per && b.per < stN('tray_price')/stN('tray_size') - 0.15)
@@ -5821,7 +5870,7 @@ async function saveBatchesToFarm(want){
     logErr('batches', new Error('farm sheet did not keep the flock: sent ' + norm(want) + ' got ' + norm(batches())));
   }
   if(box) box.innerHTML = okFarm ? '<div class="alert green"><span class="ic">✅</span><div><b>Saved on the farm sheet.</b> Every phone gets these dates on its next sync.</div></div>'
-    : '<div class="alert red"><span class="ic">⚠️</span><div><b>Saved on this phone, but the farm sheet has not confirmed it yet.</b> ' + (navigator.onLine ? 'It will try again on the next sync. If this stays, send Setup → Data → Report for checking.' : 'No signal — it is sent when the phone is back online.') + '</div></div>';
+    : '<div class="alert red"><span class="ic">⚠️</span><div><b>Saved on this phone, but the farm sheet has not confirmed it yet.</b> ' + (S.setErr ? 'The farm sheet said: <i>' + esc(S.setErr) + '</i>. ' : '') + (navigator.onLine ? 'It will try again on the next sync. If this stays, send Setup → Data → Report for checking.' : 'No signal — it is sent when the phone is back online.') + '</div></div>';
   setTimeout(() => { if(box && okFarm) box.innerHTML = ''; }, 6000);
   return okFarm;
 }

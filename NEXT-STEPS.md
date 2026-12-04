@@ -1,4 +1,27 @@
-# Zondi Horizon Flock Tracker — app 3.9.3 (4 December 2026)
+# Zondi Horizon Flock Tracker — app 3.9.4 + farm sheet add-on 3.9.1 (4 December 2026)
+
+## Do both
+1. **App:** upload the 8 top-level files from this zip to GitHub together.
+2. **Farm sheet:** Extensions → Apps Script → open **ZH_Upgrade** → select all → delete → paste the new
+   `backend/ZH_Upgrade.gs` → Save → run **zhSetup** once → **Deploy → Manage deployments → ✏️ → New version**.
+   The farm address should then say `3.9.1 (add-on on Code.gs 3.4 …)`.
+
+## Fixed
+- **Sync kept failing after the batch dates were changed.** The old Code.gs refuses a sync that carries a
+  Setup value it does not know (the farm clock, VAT, the capital estimate are newer than it). Now:
+  the app sends only the Setup values that changed; if the farm sheet still refuses, everything else syncs
+  and the bar says which value was refused. The add-on gives Code.gs only the values it knows and keeps
+  the newer ones itself, so they reach every phone.
+- **"Sync failed" now says why.**
+- **Reconcile counts eggs the way a store does:** on hand at the start of the month + collected − sold −
+  broken = on hand at the end. Selling last month's eggs no longer shows as an error; a month that truly
+  does not balance says so, and lists its days with no egg record.
+- "Sales banked" was wrong wording — it is **sales recorded** (cash and EFT); banking is in Banking.
+- Reconcile flags running costs that look like capital, and any single running cost over R5,000 to check.
+
+---
+
+# Earlier: app 3.9.3 (4 December 2026)
 
 ## New in 3.9.3
 - **Look back on Home.** A bar above the target card: ‹ › steps back a week or a month at a time,
